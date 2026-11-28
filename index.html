@@ -720,6 +720,11 @@
   function fmtN(n){ return String(Math.round(n*100)/100); }
   function sv(s){ return s.w != null ? s.w : s.v; }
   function unitOf(m, s){ return (m.kind === 'weight' || s.w != null) ? 'kg' : 'pin'; }
+  function iso(x){ return '\u2068' + x + '\u2069'; }
+  function setTxt(a, r, bold){
+    var rr = bold ? '<b>'+r+'</b>' : String(r);
+    return LANG === 'ar' ? iso(a) + ' \u00b7 ' + iso(rr + ' ' + t('repsLow')) : a + ' \u00d7 ' + rr;
+  }
   function valTxt(m, s){ return unitOf(m,s) === 'kg' ? fmtN(sv(s))+' '+t('kg') : t('pin')+' '+s.v; }
   function setDesc(m, s){
     var kgv = unitOf(m,s) === 'kg';
@@ -727,12 +732,12 @@
     var extra = (kgv && m.kind === 'pin' && s.v != null) ? ' <small class="pn">'+t('pin')+' '+s.v+'</small>' : '';
     var fl = s.f ? ' <small class="pn">'+t('failure')+'</small>' : '';
     var nt = s.n ? ' <small class="pn">&ldquo;'+esc(s.n)+'&rdquo;</small>' : '';
-    return '<bdi>'+main+' &times; '+s.r+'</bdi>'+extra+fl+nt;
+    return '<bdi>'+setTxt(main, s.r)+'</bdi>'+extra+fl+nt;
   }
   function sessionLine(m, s){
     var b = bestSet(s);
     if(!b) return '';
-    return s.sets.length + ' ' + t('sets') + ' &middot; <b>'+valTxt(m,b)+'</b> &times; <b>'+b.r+'</b>';
+    return iso(t('nSets',{n:s.sets.length})) + ' &middot; ' + setTxt('<b>'+valTxt(m,b)+'</b>', b.r, true);
   }
   var MUSCLE_ORDER = ['chest','back','shoulders','arms','legs'];
   var MUSCLE_LABEL = {chest:'Chest', back:'Back', shoulders:'Shoulders', legs:'Legs'};
@@ -800,8 +805,8 @@
       if(b) badge = '<div class="tb">'+fmtN(sv(b))+' <small>'+(unitOf(m,b)==='kg'?t('kg'):t('pin'))+'</small></div>';
       var sub;
       if(last){
-        sub = '<div class="tlast">'+(b ? '<b>'+valTxt(m,b)+'</b> &times;'+b.r+' ' : '')+
-              '<span class="ago">&middot; '+whenLabel(last.d)+'</span></div>';
+        sub = '<div class="tlast">'+(b ? setTxt('<b>'+valTxt(m,b)+'</b>', b.r)+' ' : '')+
+              '<span class="ago">&middot; '+iso(whenLabel(last.d))+'</span></div>';
       } else {
         sub = '<div class="tnever">'+t('notLogged')+'</div>';
       }
@@ -833,7 +838,7 @@
     if(pr.d === shownD && all.length < 2){ el.hidden = true; return; }
     var isNew = pr.d === shownD;
     el.hidden = false;
-    el.textContent = (isNew ? t('newPr') : t('pr')) + ': ' + valTxt(m, pr.s) + ' \u00d7 ' + pr.s.r + ' ' + t('repsLow') + ' \u00b7 ' + whenLabel(pr.d);
+    el.textContent = (isNew ? t('newPr') : t('pr')) + ': ' + setTxt(valTxt(m, pr.s), pr.s.r) + ' \u00b7 ' + iso(whenLabel(pr.d));
   }
 
   function renderProgress(m){
@@ -923,7 +928,7 @@
       sessions(m.id).forEach(function(s){
         var b = null; s.sets.forEach(function(x){ if(!b || vol(x) > vol(b)) b = x; });
         if(!b) return;
-        if(best != null && vol(b) > vol(best)) out.push({d:s.d, n:m.name, txt:valTxt(m,b) + ' \u00d7 ' + b.r});
+        if(best != null && vol(b) > vol(best)) out.push({d:s.d, n:m.name, txt:setTxt(valTxt(m,b), b.r)});
         if(best == null || vol(b) > vol(best)) best = b;
       });
     });
@@ -1273,7 +1278,7 @@
     var differs = sd && (sd.w !== draft.w || sd.v !== draft.v || sd.r !== draft.r) && sd.w != null;
     bar.hidden = !differs;
     if(differs){
-      $('draftTxt').textContent = t('unfinished',{x: fmtN(sd.w)+' '+t('kg')+' \u00d7 '+sd.r+(sd.v!=null?' · '+t('pin')+' '+sd.v:'')});
+      $('draftTxt').textContent = t('unfinished',{x: setTxt(fmtN(sd.w)+' '+t('kg'), sd.r)+(sd.v!=null?' \u00b7 '+iso(t('pin')+' '+sd.v):'')});
       $('draftResume').onclick = function(){ draft.w = sd.w; draft.v = sd.v; draft.r = sd.r; bar.hidden = true; paintMachine(m); };
       $('draftDiscard').onclick = function(){ clearDraft(m); bar.hidden = true; };
     }
@@ -1333,7 +1338,7 @@
     btn.disabled = !ready;
     btn.classList.toggle('done', !ready);
     btn.textContent = ready
-      ? t('addSet') + ' \u00b7 ' + (draft.w != null ? fmtN(draft.w) + ' ' + t('kg') : t('pin') + ' ' + draft.v) + ' \u00d7 ' + (draft.r == null ? 10 : draft.r)
+      ? t('addSet') + ' \u00b7 ' + setTxt(draft.w != null ? fmtN(draft.w) + ' ' + t('kg') : t('pin') + ' ' + draft.v, draft.r == null ? 10 : draft.r)
       : t('setWeightFirst');
     paintLast(m);
     paintAgain(m);
@@ -1347,7 +1352,7 @@
     if(!last || draft.sets.length){ b.hidden = true; return; }
     var bs = bestSet(last);
     b.hidden = false;
-    b.textContent = t('sameAgain') + ' \u00b7 ' + valTxt(m, bs) + ' \u00d7 ' + bs.r + ' \u00b7 ' + t('nSets',{n:last.sets.length});
+    b.textContent = t('sameAgain') + ' \u00b7 ' + setTxt(valTxt(m, bs), bs.r) + ' \u00b7 ' + iso(t('nSets',{n:last.sets.length}));
   }
 
   function paintLast(m){
@@ -1361,8 +1366,8 @@
     }
     var b = bestSet(last);
     $('lastK').textContent = t('lastTime');
-    $('lastV').innerHTML = '<bdi>' + (unitOf(m,b)==='kg' ? '<span>'+fmtN(sv(b))+'</span> '+t('kg') : t('pin')+' <span>'+b.v+'</span>') +
-      ' &middot; ' + last.sets.length + '&times;' + b.r + '</bdi>';
+    $('lastV').innerHTML = '<bdi>' + setTxt(unitOf(m,b)==='kg' ? '<span>'+fmtN(sv(b))+'</span> '+t('kg') : t('pin')+' <span>'+b.v+'</span>', b.r) +
+      ' &middot; ' + iso(t('nSets',{n:last.sets.length})) + '</bdi>';
     $('lastWhen').textContent = whenLabel(last.d) + ' \u00b7 ' + fmtDate(last.d);
   }
 
@@ -1679,4 +1684,4 @@ if('serviceWorker' in navigator){
 <script src="assets-3.js" async onload="window.__glImgs&&window.__glImgs()"></script>
 <script src="assets-4.js" async onload="window.__glImgs&&window.__glImgs()"></script>
 </body>
-  </html>
+    </html>
