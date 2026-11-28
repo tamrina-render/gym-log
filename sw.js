@@ -1,5 +1,5 @@
-const CACHE = 'gymlog-v5';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
+const CACHE = 'gymlog-v6';
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './assets-1.js', './assets-2.js', './assets-3.js', './assets-4.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
