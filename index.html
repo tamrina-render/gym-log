@@ -111,7 +111,7 @@
   #save.done{background:#24272E;color:var(--text);box-shadow:none}
 
   /* history */
-  .hist{margin-top:2px}
+  .hist{margin-top:2px;padding-bottom:110px}
   .hist h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
     font-weight:800;margin:16px 2px 8px}
   .hrow{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid #1E2127}
@@ -1047,9 +1047,10 @@
   }
 
   function addSetNow(m){
-    if(draft.w == null) return;
+    if(draft.w == null && !(m.kind === 'pin' && draft.v != null)) return;
     var r = draft.r == null ? 10 : draft.r;
-    draft.sets.push(m.kind === 'weight' ? {v:draft.w, r:r} : {v:draft.v, w:draft.w, r:r});
+    if(m.kind === 'weight') draft.sets.push({v:draft.w, r:r});
+    else { var o = {v:draft.v, r:r}; if(draft.w != null) o.w = draft.w; draft.sets.push(o); }
     persistSets(m);
     clearDraft(m);
     $('draftBar').hidden = true;
@@ -1144,11 +1145,11 @@
       };
     });
     /* the one add-set action */
-    var btn = $('save'), ready = draft.w != null;
+    var btn = $('save'), ready = draft.w != null || (m.kind === 'pin' && draft.v != null);
     btn.disabled = !ready;
     btn.classList.toggle('done', !ready);
     btn.textContent = ready
-      ? t('addSet') + ' \u00b7 ' + fmtN(draft.w) + ' ' + t('kg') + ' \u00d7 ' + (draft.r == null ? 10 : draft.r)
+      ? t('addSet') + ' \u00b7 ' + (draft.w != null ? fmtN(draft.w) + ' ' + t('kg') : t('pin') + ' ' + draft.v) + ' \u00d7 ' + (draft.r == null ? 10 : draft.r)
       : t('setWeightFirst');
     paintLast(m);
     paintAgain(m);
@@ -1398,4 +1399,4 @@ if('serviceWorker' in navigator){
 }
 </script>
 </body>
-</html>
+        </html>
