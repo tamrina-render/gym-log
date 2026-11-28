@@ -1524,7 +1524,7 @@
     state.currentGym = state.gyms[0].id; save(); $('gymMenu').hidden = true; render();
   };
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ $('gymMenu').hidden = true; $('sessBox').hidden = true; $('machBox').hidden = true; $('histBox').hidden = true; } });
-  window.__gl = { get:function(){ return state; }, replace:function(st){ state = st; if(st && st.lang && st.lang !== LANG){ LANG = st.lang; try{ localStorage.setItem('gymlog.lang', LANG); }catch(e){} applyStatic(); } try{ if(store) store.setItem(KEY2, JSON.stringify(state)); }catch(e){} render(); }, toast:toast, t:t, setLang:setLang, lang:function(){ return LANG; } };
+  window.__gl = { apply:applyStatic, get:function(){ return state; }, replace:function(st){ state = st; if(st && st.lang && st.lang !== LANG){ LANG = st.lang; try{ localStorage.setItem('gymlog.lang', LANG); }catch(e){} applyStatic(); } try{ if(store) store.setItem(KEY2, JSON.stringify(state)); }catch(e){} render(); }, toast:toast, t:t, setLang:setLang, lang:function(){ return LANG; } };
 
   /* demo seeding for screenshots: ?demo=1 */
   (function demo(){
@@ -1586,6 +1586,7 @@
  <button class="sec" id="authClose" type="button" data-i18n="close">Close</button>
 </div></div>
 <script>
+(function(){ try { window.__gl && window.__gl.apply && window.__gl.apply(); } catch(e){} })();
 (function(){
   "use strict";
   var URL_='https://ounpnthdxpbnyxfiwvsa.supabase.co', KEY='sb_publishable_OnhRtyaUazhnpuaaBPAoQA_Ho0elK_A';
@@ -1684,4 +1685,4 @@ if('serviceWorker' in navigator){
 <script src="assets-3.js" async onload="window.__glImgs&&window.__glImgs()"></script>
 <script src="assets-4.js" async onload="window.__glImgs&&window.__glImgs()"></script>
 </body>
-    </html>
+      </html>
