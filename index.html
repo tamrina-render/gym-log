@@ -117,13 +117,24 @@
   .datepick label{font-size:13px;color:var(--muted);font-weight:700}
   .datepick input{min-height:44px;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:0 10px;font:inherit;color-scheme:dark}
   .step:disabled{opacity:.35}
+  .extra{display:flex;gap:8px;margin-top:12px}
+  .extra input{flex:1;min-width:0;min-height:44px;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:0 10px;font:inherit}
+  .fbtn{min-height:44px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit;font-weight:700}
+  .fbtn.on{background:#FF5CA8;border-color:#FF5CA8;color:#0E0F12}
+  .mact,.gymact{display:flex;gap:8px;margin-top:18px}
+  .mact{margin-bottom:120px}
+  .mact button{font-size:14px;padding:0 8px;line-height:1.1}
+  .gymact{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+  .mact button,.gymact button{flex:1;min-height:44px;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit;font-weight:700}
+  .mact .danger,.gymact .danger{color:#FF8FBF}
+  .gymact button:disabled{opacity:.35}
   .foot{margin:22px 0 0;padding:14px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13px;line-height:1.5}
   .foot .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
   .foot button{min-height:44px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit;font-weight:700}
   .pinnote{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid rgba(214,255,60,.35);font-size:13px;line-height:1.5;display:flex;gap:10px;align-items:center}
   .pinnote button{min-height:44px;padding:0 14px;border-radius:11px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:800;flex:none}
   .modal .setrow{margin-bottom:6px}
-  .modal button{display:block;width:100%;min-height:46px;margin-top:8px}
+  .modal .card > button{display:block;width:100%;min-height:46px;margin-top:8px}
   .hist h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
     font-weight:800;margin:16px 2px 8px}
   .hrow{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid #1E2127}
@@ -349,6 +360,7 @@
 
   <div class="gymmenu" id="gymMenu" hidden>
     <div id="gymList"></div>
+    <div class="gymact"><button id="gymRen" type="button" data-i18n="renameGym">Rename gym</button><button id="gymDel" type="button" class="danger" data-i18n="deleteGym">Delete gym</button></div>
     <div class="gymadd">
       <input id="gymName" type="text" data-i18n-ph="newGym" maxlength="24" autocomplete="off">
       <button id="gymAdd" type="button" data-i18n="add">Add</button>
@@ -412,6 +424,7 @@
       <div class="divider"></div>
       <div class="ctl-head"><span class="t" data-i18n="reps">Reps</span><span class="h"></span></div>
       <div class="reps" id="reps"></div>
+      <div class="extra"><button type="button" class="fbtn" id="failBtn" aria-pressed="false" data-i18n="failure">Failure</button><input id="noteIn" type="text" maxlength="60" data-i18n-ph="notePh" autocomplete="off"></div>
       <div class="datepick"><label for="dDate" data-i18n="dateLbl">Date</label><input type="date" id="dDate"></div>
       <div class="sets" id="sets"></div>
     </section>
@@ -431,6 +444,7 @@
     <section class="hist">
       <h2 data-i18n="yourLog">Your log</h2>
       <div id="hist"></div>
+      <div class="mact"><button type="button" id="mRename" data-i18n="renameMachine">Rename machine</button><button type="button" id="mDelete" class="danger" data-i18n="deleteMachine">Delete machine</button></div>
     </section>
   </div>
 </div>
@@ -586,7 +600,7 @@
   /* ================= strings (one table for every word the UI shows) ================= */
   var I18N = {
     en:{
-      appName:'Gym Log', dateLbl:'Date', max:'max', repsLow:'reps', addToDay:'Add sets to this day', delSess:'Delete session', delSessQ:'Delete this whole session?', exportBtn:'Export backup', importBtn:'Import backup', localNote:'Your data is saved in this browser. Sign in to sync it across devices, or export a backup.', impOk:'Backup imported', impBad:'That file is not a valid backup', pinNote:'Pin = the hole you put the pin in on the weight stack. It is a position, not a weight.', gotIt:'Got it', all:'All', mu_chest:'Chest', mu_back:'Back', mu_shoulders:'Shoulders', mu_legs:'Legs',
+      appName:'Gym Log', failure:'Failure', notePh:'Note (optional)', renameMachine:'Rename', deleteMachine:'Delete machine', deleteMachineQ:'Delete {n} and its log?', renameGym:'Rename gym', deleteGym:'Delete gym', deleteGymQ:'Delete {n} and all its logs?', dateLbl:'Date', max:'max', repsLow:'reps', addToDay:'Add sets to this day', delSess:'Delete session', delSessQ:'Delete this whole session?', exportBtn:'Export backup', importBtn:'Import backup', localNote:'Your data is saved in this browser. Sign in to sync it across devices, or export a backup.', impOk:'Backup imported', impBad:'That file is not a valid backup', pinNote:'Pin = the hole you put the pin in on the weight stack. It is a position, not a weight.', gotIt:'Got it', all:'All', mu_chest:'Chest', mu_back:'Back', mu_shoulders:'Shoulders', mu_legs:'Legs',
       thisWeek:'This week', nSets:'{n} sets', oneSet:'1 set', addMachine:'+ Add machine', addMachine2:'Add machine',
       machSub:'Pick what it trains and how you load it.', machName:'Machine name', save:'Save', close:'Close',
       typePin:'Pin stack machine', typeWeight:'Plates or free weight', nameNeeded:'Give it a name',
@@ -598,7 +612,7 @@
       rest:'Rest timer', restSaved:'saved per machine', tapStart:'tap to start', resting:'resting - tap to pause',
       paused:'paused - tap to resume', restDone:'Rest done - tap to restart', restOver:'Rest over - next set',
       yourLog:'Your log', histEmpty:'No sessions yet. Log your first set.', progress:'Progress',
-      progCap:'Volume per session (weight × reps) · last {n}', trendNeed:'Log one more session to see your trend.',
+      progCap:'Volume per session (weight × reps) · last {n}', trendNeed:'Log a set to see your progress.',
       pr:'PR', newPr:'New PR', addPhoto:'+ Add photo', photoSaved:'Photo saved', unfinished:'Unfinished set: {x}',
       resume:'Resume', discard:'Discard', copied:'Copied last session', sets:'sets',
       todayL:'today', yesterday:'yesterday', daysAgo:'{n} days ago', twoDays:'2 days ago', lastWeek:'last week', weeksAgo:'{n} weeks ago',
@@ -612,7 +626,7 @@
       srWeight:'Weight {n} kilograms', srPin:'Pin {n}'
     },
     ar:{
-      appName:'Gym Log', dateLbl:'التاريخ', max:'الحد الأقصى', repsLow:'عدّات', addToDay:'ضيف سيتات لليوم ده', delSess:'امسح التمرين', delSessQ:'تمسح التمرين ده كله؟', exportBtn:'صدّر نسخة احتياطية', importBtn:'استورد نسخة احتياطية', localNote:'بياناتك محفوظة في المتصفح ده. سجّل دخول عشان تتزامن على كل أجهزتك، أو صدّر نسخة احتياطية.', impOk:'النسخة اتاستوردت', impBad:'الملف ده مش نسخة صالحة', pinNote:'البن هو الخرم اللي بتحط فيه الدبوس في كتلة الأوزان. ده مكان مش وزن.', gotIt:'تمام', all:'الكل', mu_chest:'صدر', mu_back:'ضهر', mu_shoulders:'كتف', mu_legs:'رجل',
+      appName:'Gym Log', failure:'لحد الفشل', notePh:'ملاحظة (اختياري)', renameMachine:'غيّر اسم الجهاز', deleteMachine:'امسح الجهاز', deleteMachineQ:'تمسح {n} وسجلّه؟', renameGym:'غيّر اسم الجيم', deleteGym:'امسح الجيم', deleteGymQ:'تمسح {n} وكل سجلّاته؟', dateLbl:'التاريخ', max:'الحد الأقصى', repsLow:'عدّات', addToDay:'ضيف سيتات لليوم ده', delSess:'امسح التمرين', delSessQ:'تمسح التمرين ده كله؟', exportBtn:'صدّر نسخة احتياطية', importBtn:'استورد نسخة احتياطية', localNote:'بياناتك محفوظة في المتصفح ده. سجّل دخول عشان تتزامن على كل أجهزتك، أو صدّر نسخة احتياطية.', impOk:'النسخة اتاستوردت', impBad:'الملف ده مش نسخة صالحة', pinNote:'البن هو الخرم اللي بتحط فيه الدبوس في كتلة الأوزان. ده مكان مش وزن.', gotIt:'تمام', all:'الكل', mu_chest:'صدر', mu_back:'ضهر', mu_shoulders:'كتف', mu_legs:'رجل',
       thisWeek:'الأسبوع ده', nSets:'{n} سيت', oneSet:'سيت واحد', addMachine:'+ ضيف جهاز', addMachine2:'ضيف جهاز',
       machSub:'اختار الجهاز بيشغّل إيه وبتحمّله إزاي.', machName:'اسم الجهاز', save:'احفظ', close:'اقفل',
       typePin:'جهاز بدبوس', typeWeight:'أوزان أو حديد حر', nameNeeded:'اكتب اسم للجهاز',
@@ -624,7 +638,7 @@
       rest:'وقت الراحة', restSaved:'متسجل لكل جهاز', tapStart:'دوس عشان تبدأ', resting:'بتاخد راحة - دوس عشان توقّف',
       paused:'واقف - دوس عشان تكمّل', restDone:'الراحة خلصت - دوس عشان تبدأ تاني', restOver:'الراحة خلصت - السيت الجاي',
       yourLog:'السجل بتاعك', histEmpty:'لسه مفيش تمارين. سجّل أول سيت.', progress:'التقدم',
-      progCap:'الحجم في كل تمرينة (الوزن × العدّات) · آخر {n}', trendNeed:'سجّل تمرينة كمان عشان يظهر تقدمك.',
+      progCap:'الحجم في كل تمرينة (الوزن × العدّات) · آخر {n}', trendNeed:'سجّل سيت عشان يظهر تقدمك.',
       pr:'أعلى رقم', newPr:'رقم قياسي جديد', addPhoto:'+ ضيف صورة', photoSaved:'الصورة اتحفظت', unfinished:'فيه سيت مش مكتمل: {x}',
       resume:'كمّل', discard:'امسح', copied:'اتنسخت التمرينة اللي فاتت', sets:'سيت',
       todayL:'النهاردة', yesterday:'إمبارح', daysAgo:'من {n} أيام', twoDays:'من يومين', lastWeek:'الأسبوع اللي فات', weeksAgo:'من {n} أسابيع',
@@ -678,7 +692,9 @@
     var kgv = unitOf(m,s) === 'kg';
     var main = kgv ? '<span>'+fmtN(sv(s))+'</span> '+t('kg') : t('pin')+' <span>'+s.v+'</span>';
     var extra = (kgv && m.kind === 'pin' && s.v != null) ? ' <small class="pn">'+t('pin')+' '+s.v+'</small>' : '';
-    return '<bdi>'+main+' &times; '+s.r+'</bdi>'+extra;
+    var fl = s.f ? ' <small class="pn">'+t('failure')+'</small>' : '';
+    var nt = s.n ? ' <small class="pn">&ldquo;'+esc(s.n)+'&rdquo;</small>' : '';
+    return '<bdi>'+main+' &times; '+s.r+'</bdi>'+extra+fl+nt;
   }
   function sessionLine(m, s){
     var b = bestSet(s);
@@ -936,6 +952,7 @@
       html += '<button class="gymopt'+(g.id===state.currentGym?' on':'')+'" data-g="'+g.id+'" type="button">'+esc(g.name)+(g.id===state.currentGym?' &#10003;':'')+'</button>';
     });
     $('gymList').innerHTML = html;
+    $('gymDel').disabled = state.gyms.length < 2;
     Array.prototype.forEach.call(document.querySelectorAll('.gymopt'), function(el){
       el.addEventListener('click', function(){
         state.currentGym = el.getAttribute('data-g');
@@ -949,7 +966,7 @@
 
   /* ================= machine ================= */
   var draft = null; /* {w, v, r, sets:[{v,w?,r}]} */
-  function copySet(x){ var o = {v:x.v, r:x.r}; if(x.w != null) o.w = x.w; return o; }
+  function copySet(x){ var o = {v:x.v, r:x.r}; if(x.w != null) o.w = x.w; if(x.f) o.f = 1; if(x.n) o.n = x.n; return o; }
   function DKEY(mid){ return 'gymlog.draft.' + key(mid); }
   function readDraft(mid){ try { return JSON.parse(localStorage.getItem(DKEY(mid)) || 'null'); } catch(e){ return null; } }
   function writeDraft(m){ try { localStorage.setItem(DKEY(m.id), JSON.stringify({w:draft.w, v:draft.v, r:draft.r})); } catch(e){} }
@@ -1078,8 +1095,11 @@
   function addSetNow(m){
     if(draft.w == null && !(m.kind === 'pin' && draft.v != null)) return;
     var r = draft.r == null ? 10 : draft.r;
-    if(m.kind === 'weight') draft.sets.push({v:draft.w, r:r});
-    else { var o = {v:draft.v, r:r}; if(draft.w != null) o.w = draft.w; draft.sets.push(o); }
+    var fx = {};
+    if(draft.f) fx.f = 1; if(draft.n) fx.n = draft.n;
+    if(m.kind === 'weight'){ var o2 = {v:draft.w, r:r}; for(var k in fx) o2[k] = fx[k]; draft.sets.push(o2); }
+    else { var o = {v:draft.v, r:r}; if(draft.w != null) o.w = draft.w; for(var k2 in fx) o[k2] = fx[k2]; draft.sets.push(o); }
+    draft.f = false; draft.n = '';
     persistSets(m);
     clearDraft(m);
     $('draftBar').hidden = true;
@@ -1091,6 +1111,9 @@
   function renderMachine(m){
     curD = null;
     initDraft(m);
+    bindMachineActions(m);
+    $('failBtn').onclick = function(){ draft.f = !draft.f; paintMachine(m); };
+    $('noteIn').oninput = function(){ draft.n = this.value; };
     $('dDate').onchange = function(){ curD = this.value && this.value !== today() ? this.value : null; initDraft(m); paintMachine(m); };
     renderHero(m);
     var isPin = m.kind === 'pin';
@@ -1170,6 +1193,8 @@
             '<button class="x" data-i="'+i+'" type="button" aria-label="'+t('removeSet')+'">&times;</button></div>';
     });
     $('dDate').value = cd(); $('dDate').max = today();
+    $('failBtn').setAttribute('aria-pressed', draft.f ? 'true' : 'false'); $('failBtn').classList.toggle('on', !!draft.f);
+    if(document.activeElement !== $('noteIn')) $('noteIn').value = draft.n || '';
     $('sets').innerHTML = sh;
     Array.prototype.forEach.call(document.querySelectorAll('.setrow .x'), function(el){
       el.onclick = function(){
@@ -1239,6 +1264,20 @@
       var open = function(){ openSess(m, el.getAttribute('data-d')); };
       el.onclick = open; el.onkeydown = function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); } };
     });
+  }
+
+  /* ================= machine edit ================= */
+  function bindMachineActions(m){
+    $('mRename').onclick = function(){
+      var v = window.prompt(t('renameMachine'), m.name);
+      if(v && v.trim()){ m.name = v.trim().slice(0,30); save(); render(); }
+    };
+    $('mDelete').onclick = function(){
+      if(!window.confirm(t('deleteMachineQ',{n:m.name}))) return;
+      state.machines = state.machines.filter(function(x){ return x.id !== m.id; });
+      Object.keys(state.logs).forEach(function(k){ if(k.split(':')[1] === m.id) delete state.logs[k]; });
+      save(); go('#/');
+    };
   }
 
   /* ================= session detail ================= */
@@ -1336,6 +1375,19 @@
     if(!menu.hidden && !menu.contains(e.target) && e.target !== $('gymChip')) menu.hidden = true;
   });
   $('backHome').onclick = function(){ go('#/'); };
+  $('gymRen').onclick = function(){
+    var v = window.prompt(t('renameGym'), gym().name);
+    if(v && v.trim()){ gym().name = v.trim().slice(0,24); save(); $('gymMenu').hidden = true; render(); }
+  };
+  $('gymDel').onclick = function(){
+    if(state.gyms.length < 2) return;
+    if(!window.confirm(t('deleteGymQ',{n:gym().name}))) return;
+    var gid = state.currentGym;
+    state.gyms = state.gyms.filter(function(g){ return g.id !== gid; });
+    Object.keys(state.logs).forEach(function(k){ if(k.split(':')[0] === gid) delete state.logs[k]; });
+    state.currentGym = state.gyms[0].id; save(); $('gymMenu').hidden = true; render();
+  };
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ $('gymMenu').hidden = true; $('sessBox').hidden = true; $('machBox').hidden = true; } });
   window.__gl = { get:function(){ return state; }, replace:function(st){ state = st; if(st && st.lang && st.lang !== LANG){ LANG = st.lang; try{ localStorage.setItem('gymlog.lang', LANG); }catch(e){} applyStatic(); } try{ if(store) store.setItem(KEY2, JSON.stringify(state)); }catch(e){} render(); }, toast:toast, t:t, setLang:setLang, lang:function(){ return LANG; } };
 
   /* demo seeding for screenshots: ?demo=1 */
