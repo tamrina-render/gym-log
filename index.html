@@ -488,6 +488,14 @@
   </div>
 </div>
 
+<div id="pickBox" class="pick" hidden><div class="pk-in">
+  <div class="pk-top"><h2 data-i18n="pickTitle">Pick exercises</h2><button type="button" id="pkClose" class="pk-x" data-i18n-aria="close" aria-label="Close">&times;</button></div>
+  <div class="tabs" id="pkTabs"></div>
+  <div class="tabs pk-eq" id="pkEq"></div>
+  <div class="pk-grid" id="pkGrid"></div>
+  <div class="pk-bar"><button type="button" id="pkCustom" class="pk-sec" data-i18n="pickCustom">Custom</button><button type="button" id="pkAdd" class="pk-pri" disabled></button></div>
+</div></div>
+
 <div class="modal" id="machBox" hidden><div class="card">
   <h2 data-i18n="addMachine2">Add machine</h2>
   <p data-i18n="machSub">Pick what it trains and how you load it.</p>
@@ -844,7 +852,7 @@ if(typeof module !== 'undefined') module.exports = GLCore;
       email:'Email', pass:'Password (min 6)', createAccount:'Create account', signOut:'Sign out', language:'Language',
       enterCreds:'Enter email and a password of 6+ characters', signingIn:'Signing in...', creating:'Creating account...',
       confirmFirst:'Confirm your email first (check your inbox)', wrongCreds:'Wrong email or password',
-      google:'Continue with Google', or:'or', forgot:'Forgot password?', resetSent:'If that email has an account, a reset link is on its way. Check your inbox.', needEmail:'Type your email above first', newPassTitle:'Set a new password', newPass:'New password (min 6)', savePass:'Save password', passSaved:'Password updated', resetFail:'That reset link expired. Ask for a new one.',
+      google:'Continue with Google', or:'or', forgot:'Forgot password?', pickTitle:'Pick exercises', pickAdd:'Pick to add', pickAddN:'Add {n}', pickCustom:'Custom', pickAdded:'Added', pickAll:'All', pickMore:'Loading more exercises...', pickN:'{n} added', eq_all:'All gear', eq_machine:'Machine', eq_cable:'Cable', eq_barbell:'Barbell', eq_dumbbell:'Dumbbell', eq_bodyweight:'Bodyweight', eq_kettlebell:'Kettlebell', eq_ezbar:'EZ bar', pickNone:'Nothing here yet.', resetSent:'If that email has an account, a reset link is on its way. Check your inbox.', needEmail:'Type your email above first', newPassTitle:'Set a new password', newPass:'New password (min 6)', savePass:'Save password', passSaved:'Password updated', resetFail:'That reset link expired. Ask for a new one.',
       checkEmail:'Check your email to confirm, then sign in.', signedIn:'Signed in', signedOut:'Signed out',
       synced:'Synced {t}', syncedCloud:'Synced from cloud', offlineSync:'Offline, will sync later', restOk:'Rest done',
       srWeight:'Weight {n} kilograms', srPin:'Pin {n}'
@@ -871,7 +879,7 @@ if(typeof module !== 'undefined') module.exports = GLCore;
       email:'الإيميل', pass:'الباسورد (6 حروف على الأقل)', createAccount:'حساب جديد', signOut:'خروج', language:'اللغة',
       enterCreds:'اكتب الإيميل وباسورد 6 حروف على الأقل', signingIn:'بنسجّل دخولك...', creating:'بنعمل الحساب...',
       confirmFirst:'أكّد الإيميل الأول (بص في الإنبوكس)', wrongCreds:'الإيميل أو الباسورد غلط',
-      google:'كمّل بجوجل', or:'أو', forgot:'نسيت الباسورد؟', resetSent:'لو الإيميل ده عليه حساب، هيوصلك لينك تغيير الباسورد. بص في الإنبوكس.', needEmail:'اكتب الإيميل فوق الأول', newPassTitle:'حط باسورد جديد', newPass:'الباسورد الجديد (6 حروف على الأقل)', savePass:'احفظ الباسورد', passSaved:'الباسورد اتغيّر', resetFail:'لينك التغيير خلص. اطلب واحد جديد.',
+      google:'كمّل بجوجل', or:'أو', forgot:'نسيت الباسورد؟', pickTitle:'اختار التمارين', pickAdd:'اختار عشان تضيف', pickAddN:'ضيف {n}', pickCustom:'تمرين مخصص', pickAdded:'مضاف', pickAll:'الكل', pickMore:'بنحمّل تمارين أكتر...', pickN:'اتضاف {n}', eq_all:'كل الأدوات', eq_machine:'جهاز', eq_cable:'كابل', eq_barbell:'بار', eq_dumbbell:'دمبل', eq_bodyweight:'بوزن الجسم', eq_kettlebell:'كيتل بيل', eq_ezbar:'بار EZ', pickNone:'مفيش حاجة هنا لسه.', resetSent:'لو الإيميل ده عليه حساب، هيوصلك لينك تغيير الباسورد. بص في الإنبوكس.', needEmail:'اكتب الإيميل فوق الأول', newPassTitle:'حط باسورد جديد', newPass:'الباسورد الجديد (6 حروف على الأقل)', savePass:'احفظ الباسورد', passSaved:'الباسورد اتغيّر', resetFail:'لينك التغيير خلص. اطلب واحد جديد.',
       checkEmail:'بص على إيميلك وأكّد، وبعدين سجّل دخول.', signedIn:'تم تسجيل الدخول', signedOut:'تم تسجيل الخروج',
       synced:'اتزامن {t}', syncedCloud:'اتزامن من السيرفر', offlineSync:'مفيش نت، هيتزامن بعدين', restOk:'الراحة خلصت',
       srWeight:'الوزن {n} كيلو', srPin:'الدبوس {n}'
@@ -1630,7 +1638,6 @@ if(typeof module !== 'undefined') module.exports = GLCore;
 
   /* ================= add machine ================= */
   function openMachBox(){ $('mCat').value = ''; $('mName').value = ''; $('mMsg').textContent = ''; $('machBox').hidden = false; }
-  $('addMachine').onclick = openMachBox;
   $('mClose').onclick = function(){ $('machBox').hidden = true; };
   $('mCat').onchange = function(){
     var c = CATALOG.filter(function(x){ return x.id === $('mCat').value; })[0];
@@ -1650,6 +1657,71 @@ if(typeof module !== 'undefined') module.exports = GLCore;
     $('machBox').hidden = true;
     go('#/m/' + encodeURIComponent(id));
   };
+
+
+  /* ================= M14: gallery picker + exercise library ================= */
+  var LIBBASE = 'https://ounpnthdxpbnyxfiwvsa.supabase.co/storage/v1/object/public/exlib/', LIB = null, LIBP = null;
+  function libLoad(){
+    if(LIB) return Promise.resolve(LIB);
+    if(LIBP) return LIBP;
+    var cached = null; try { cached = JSON.parse(localStorage.getItem('gymlog.lib') || 'null'); } catch(e){}
+    LIBP = fetch(LIBBASE + 'lib.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
+      LIB = j.items || []; try { localStorage.setItem('gymlog.lib', JSON.stringify(j)); } catch(e){}
+      libMerge(); return LIB;
+    }).catch(function(){ LIBP = null; if(cached && cached.items){ LIB = cached.items; libMerge(); return LIB; } return []; });
+    return LIBP;
+  }
+  function libMerge(){ (LIB || []).forEach(function(o){ EN_NAME[o.id] = o.n; if(o.a) NAME_AR[o.id] = o.a; }); }
+  function pkItems(){
+    var base = CATALOG.map(function(c){ return {id:c.id, n:c.name, a:NAME_AR[c.id], mu:c.muscle, k:c.kind, eq:'machine', cat:1}; });
+    return base.concat(LIB || []);
+  }
+  function pkImg(o){ return o.cat ? ((window.__IMG || {})[IMGALIAS[o.id] || o.id] || '') : LIBBASE + o.id + '.webp'; }
+  var pkSel = {}, pkTab = 'all', pkEq = 'all';
+  function pkName(o){ return (LANG === 'ar' && o.a) ? o.a : o.n; }
+  function pkPaint(){
+    var tabs = ['all'].concat(MUSCLE_ORDER);
+    $('pkTabs').innerHTML = tabs.map(function(m){ return '<button class="tab'+(pkTab===m?' on':'')+'" data-m="'+m+'" type="button">'+esc(m==='all' ? t('pickAll') : ML(m))+'</button>'; }).join('');
+    var eqs = ['all','machine','cable','barbell','dumbbell','bodyweight','kettlebell'];
+    $('pkEq').innerHTML = eqs.map(function(q){ return '<button class="tab'+(pkEq===q?' on':'')+'" data-q="'+q+'" type="button">'+esc(t('eq_'+q)||q)+'</button>'; }).join('');
+    var items = pkItems().filter(function(o){ return (pkTab==='all' || o.mu===pkTab) && (pkEq==='all' || o.eq===pkEq || (pkEq==='barbell' && o.eq==='ezbar')); });
+    $('pkGrid').innerHTML = items.length ? items.map(function(o){
+      var had = !!machine(o.id), sel = !!pkSel[o.id];
+      return '<div role="button" tabindex="0" class="pk-t'+(had?' had':'')+(sel?' sel':'')+'" data-id="'+o.id+'"'+(had?' aria-disabled="true"':' aria-pressed="'+sel+'"')+'>'+
+        '<span class="ph"><img class="im" loading="lazy" decoding="async" alt="" src="'+pkImg(o)+'"></span>'+
+        '<span class="ck">'+(had?esc(t('pickAdded')):'')+'</span><span class="nm">'+esc(pkName(o))+'</span></div>';
+    }).join('') : '<div class="pk-empty">'+esc(t('pickNone'))+'</div>';
+    pkBar();
+  }
+  function pkBar(){
+    var n = Object.keys(pkSel).length;
+    $('pkAdd').disabled = !n; $('pkAdd').textContent = n ? t('pickAddN',{n:n}) : t('pickAdd');
+  }
+  function openPicker(){ pkSel = {}; $('pickBox').hidden = false; pkPaint(); libLoad().then(function(){ if(!$('pickBox').hidden) pkPaint(); }); }
+  $('addMachine').onclick = openPicker;
+  $('pkClose').onclick = function(){ $('pickBox').hidden = true; };
+  $('pkCustom').onclick = function(){ $('pickBox').hidden = true; openMachBox(); };
+  $('pkTabs').onclick = function(e){ var b = e.target.closest('[data-m]'); if(!b) return; pkTab = b.getAttribute('data-m'); pkPaint(); $('pkGrid').scrollTop = 0; };
+  $('pkEq').onclick = function(e){ var b = e.target.closest('[data-q]'); if(!b) return; pkEq = b.getAttribute('data-q'); pkPaint(); $('pkGrid').scrollTop = 0; };
+  $('pkGrid').onkeydown = function(e){ if(e.key === 'Enter' || e.key === ' '){ var b = e.target.closest('.pk-t'); if(b){ e.preventDefault(); b.click(); } } };
+  $('pkGrid').onclick = function(e){
+    var b = e.target.closest('.pk-t'); if(!b || b.classList.contains('had')) return;
+    var id = b.getAttribute('data-id');
+    if(pkSel[id]) delete pkSel[id]; else pkSel[id] = 1;
+    b.classList.toggle('sel', !!pkSel[id]); b.setAttribute('aria-pressed', !!pkSel[id]); pkBar();
+  };
+  $('pkAdd').onclick = function(){
+    var ids = Object.keys(pkSel), all = pkItems(), n = 0;
+    ids.forEach(function(id){
+      var o = all.filter(function(x){ return x.id === id; })[0]; if(!o || machine(id)) return;
+      var m = {id:id, name:o.n, muscle:o.mu, kind:o.k, photo:(o.cat ? null : LIBBASE + id + '.webp'), pin:null, rest:90};
+      if(o.k === 'pin') m.maxPin = 20; else m.step = 2.5;
+      state.machines.push(m); n++;
+    });
+    $('pickBox').hidden = true;
+    if(n){ save(); render(); window.__gl.toast(t('pickN',{n:n})); }
+  };
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !$('pickBox').hidden) $('pickBox').hidden = true; });
 
   /* ================= M13: sheets, undo, photos, notes, routines, body, plates, search, csv, help ================= */
   function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
@@ -2313,6 +2385,33 @@ html[dir=rtl] .tabs.moreS.moreE{-webkit-mask-image:linear-gradient(to left,trans
 .modal .pri{background:#D6FF3C;color:#0E0F12}
 .modal .sec{background:#1E2127;color:#F4F5F7}
 .modal .msg{min-height:18px;font-size:13.5px;color:#FFB4AE;margin:0 0 8px}
+
+.pick{position:fixed;inset:0;z-index:40;background:#0E0F12;overflow:hidden}
+.pick[hidden]{display:none}
+.pk-in{max-width:520px;margin:0 auto;height:100%;display:flex;flex-direction:column;position:relative}
+.pk-top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 6px}
+.pk-top h2{margin:0;font-size:20px}
+.pk-x{width:44px;height:44px;border-radius:12px;border:1px solid #2A2E36;background:#1E2127;color:#F4F5F7;font-size:24px;cursor:pointer}
+.pick .tabs{padding:4px 16px 8px;flex:none}
+.pick .pk-eq .tab{height:30px;font-size:12px;padding:0 11px}
+.pk-grid{flex:1;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 14px 110px;align-content:start;scrollbar-width:none;grid-auto-rows:calc((min(100vw,560px) - 38px)/2*1.3);-webkit-overflow-scrolling:touch}
+.pk-grid::-webkit-scrollbar{display:none}
+.pk-t{position:relative;border:2px solid #23262D;border-radius:16px;background:#15171B;padding:0;overflow:hidden;cursor:pointer;font:inherit;color:#F4F5F7;text-align:start;display:flex;flex-direction:column;width:100%;aspect-ratio:1/1.3}
+.pk-t .ph{display:block;position:relative;width:100%;flex:1;min-height:0;background:#1A1D22}
+.pk-t .im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pk-t .nm{display:block;flex:none;padding:8px 10px 10px;font-size:13px;font-weight:800;line-height:1.25;min-height:44px}
+.pk-t .ck{position:absolute;top:8px;inset-inline-end:8px;width:28px;height:28px;border-radius:50%;background:rgba(14,15,18,.65);border:2px solid #F4F5F7;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#0E0F12}
+.pk-t.sel{border-color:#D6FF3C}
+.pk-t.sel .ck{background:#D6FF3C;border-color:#D6FF3C}
+.pk-t.sel .ck:after{content:"\2713"}
+.pk-t.had{opacity:.4;cursor:default}
+.pk-t.had .ck{background:#2A2E36;border-color:#2A2E36;color:#A9AFBB;width:auto;border-radius:10px;padding:0 8px;font-size:11px}
+.pk-bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,#0E0F12 65%,rgba(14,15,18,0))}
+.pk-bar button{min-height:56px;border-radius:16px;border:0;font:inherit;font-size:16px;font-weight:900;cursor:pointer}
+.pk-pri{flex:1;background:#D6FF3C;color:#0E0F12}
+.pk-pri:disabled{background:#23262D;color:#8D93A0}
+.pk-sec{background:#1E2127;color:#F4F5F7;padding:0 16px}
+.pk-empty{grid-column:1/-1;color:#A9AFBB;padding:20px 4px;text-align:center}
 </style>
 <div id="authBox" class="modal" hidden><div class="card">
  <h2 id="authTitle" data-i18n="signIn">Sign in</h2>
@@ -2545,4 +2644,4 @@ if('serviceWorker' in navigator){
 <script src="assets-6.js" async onload="window.__glImgs&&window.__glImgs()"></script>
 <script src="assets-7.js" async onload="window.__glImgs&&window.__glImgs()"></script>
 </body>
-        </html>
+  </html>
