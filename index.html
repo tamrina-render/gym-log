@@ -112,6 +112,18 @@
 
   /* history */
   .hist{margin-top:2px;padding-bottom:110px}
+  .hrow2{cursor:pointer;min-height:44px}
+  .datepick{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+  .datepick label{font-size:13px;color:var(--muted);font-weight:700}
+  .datepick input{min-height:44px;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:0 10px;font:inherit;color-scheme:dark}
+  .step:disabled{opacity:.35}
+  .foot{margin:22px 0 0;padding:14px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13px;line-height:1.5}
+  .foot .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .foot button{min-height:44px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit;font-weight:700}
+  .pinnote{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid rgba(214,255,60,.35);font-size:13px;line-height:1.5;display:flex;gap:10px;align-items:center}
+  .pinnote button{min-height:44px;padding:0 14px;border-radius:11px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:800;flex:none}
+  .modal .setrow{margin-bottom:6px}
+  .modal button{display:block;width:100%;min-height:46px;margin-top:8px}
   .hist h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
     font-weight:800;margin:16px 2px 8px}
   .hrow{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid #1E2127}
@@ -350,7 +362,9 @@
       <h2 data-i18n="thisWeek">This week</h2>
       <div id="volRows"></div>
     </section>
+    <div class="pinnote" id="pinNote" hidden><span data-i18n="pinNote"></span><button id="pinNoteOk" type="button" data-i18n="gotIt">Got it</button></div>
     <div class="grid" id="grid"></div>
+    <div class="foot"><div data-i18n="localNote"></div><div class="row"><button id="expBtn" type="button" data-i18n="exportBtn">Export backup</button><button id="impBtn" type="button" data-i18n="importBtn">Import backup</button><input id="impFile" type="file" accept="application/json,.json" hidden></div></div>
     <button class="addbtn" id="addMachine" type="button" data-i18n="addMachine">+ Add machine</button>
   </div>
 
@@ -398,6 +412,7 @@
       <div class="divider"></div>
       <div class="ctl-head"><span class="t" data-i18n="reps">Reps</span><span class="h"></span></div>
       <div class="reps" id="reps"></div>
+      <div class="datepick"><label for="dDate" data-i18n="dateLbl">Date</label><input type="date" id="dDate"></div>
       <div class="sets" id="sets"></div>
     </section>
 
@@ -435,6 +450,14 @@
   <div id="mMsg" class="msg"></div>
   <button class="pri" id="mSave" type="button" data-i18n="save">Save</button>
   <button class="sec" id="mClose" type="button" data-i18n="close">Close</button>
+</div></div>
+
+<div class="modal" id="sessBox" hidden><div class="card">
+  <h2 id="sessTitle"></h2>
+  <div id="sessSets"></div>
+  <button class="pri" id="sessEdit" type="button" data-i18n="addToDay">Add sets to this day</button>
+  <button class="sec" id="sessDel" type="button" data-i18n="delSess">Delete session</button>
+  <button class="sec" id="sessClose" type="button" data-i18n="close">Close</button>
 </div></div>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -516,8 +539,10 @@
   function machine(id){ return state.machines.filter(function(m){ return m.id === id; })[0] || null; }
   function key(mid){ return state.currentGym + ':' + mid; }
   function sessions(mid){ return state.logs[key(mid)] || []; }
+  var curD = null;
+  function cd(){ return curD || today(); }
   function todaySession(mid){
-    var t = today();
+    var t = cd();
     return sessions(mid).filter(function(s){ return s.d === t; })[0] || null;
   }
   function lastSession(mid){
@@ -561,7 +586,7 @@
   /* ================= strings (one table for every word the UI shows) ================= */
   var I18N = {
     en:{
-      appName:'Gym Log', all:'All', mu_chest:'Chest', mu_back:'Back', mu_shoulders:'Shoulders', mu_legs:'Legs',
+      appName:'Gym Log', dateLbl:'Date', max:'max', repsLow:'reps', addToDay:'Add sets to this day', delSess:'Delete session', delSessQ:'Delete this whole session?', exportBtn:'Export backup', importBtn:'Import backup', localNote:'Your data is saved in this browser. Sign in to sync it across devices, or export a backup.', impOk:'Backup imported', impBad:'That file is not a valid backup', pinNote:'Pin = the hole you put the pin in on the weight stack. It is a position, not a weight.', gotIt:'Got it', all:'All', mu_chest:'Chest', mu_back:'Back', mu_shoulders:'Shoulders', mu_legs:'Legs',
       thisWeek:'This week', nSets:'{n} sets', oneSet:'1 set', addMachine:'+ Add machine', addMachine2:'Add machine',
       machSub:'Pick what it trains and how you load it.', machName:'Machine name', save:'Save', close:'Close',
       typePin:'Pin stack machine', typeWeight:'Plates or free weight', nameNeeded:'Give it a name',
@@ -573,7 +598,7 @@
       rest:'Rest timer', restSaved:'saved per machine', tapStart:'tap to start', resting:'resting - tap to pause',
       paused:'paused - tap to resume', restDone:'Rest done - tap to restart', restOver:'Rest over - next set',
       yourLog:'Your log', histEmpty:'No sessions yet. Log your first set.', progress:'Progress',
-      progCap:'Best weight per session · last {n} sessions', trendNeed:'Log one more session to see your trend.',
+      progCap:'Volume per session (weight × reps) · last {n}', trendNeed:'Log one more session to see your trend.',
       pr:'PR', newPr:'New PR', addPhoto:'+ Add photo', photoSaved:'Photo saved', unfinished:'Unfinished set: {x}',
       resume:'Resume', discard:'Discard', copied:'Copied last session', sets:'sets',
       todayL:'today', yesterday:'yesterday', daysAgo:'{n} days ago', twoDays:'2 days ago', lastWeek:'last week', weeksAgo:'{n} weeks ago',
@@ -587,7 +612,7 @@
       srWeight:'Weight {n} kilograms', srPin:'Pin {n}'
     },
     ar:{
-      appName:'Gym Log', all:'الكل', mu_chest:'صدر', mu_back:'ضهر', mu_shoulders:'كتف', mu_legs:'رجل',
+      appName:'Gym Log', dateLbl:'التاريخ', max:'الحد الأقصى', repsLow:'عدّات', addToDay:'ضيف سيتات لليوم ده', delSess:'امسح التمرين', delSessQ:'تمسح التمرين ده كله؟', exportBtn:'صدّر نسخة احتياطية', importBtn:'استورد نسخة احتياطية', localNote:'بياناتك محفوظة في المتصفح ده. سجّل دخول عشان تتزامن على كل أجهزتك، أو صدّر نسخة احتياطية.', impOk:'النسخة اتاستوردت', impBad:'الملف ده مش نسخة صالحة', pinNote:'البن هو الخرم اللي بتحط فيه الدبوس في كتلة الأوزان. ده مكان مش وزن.', gotIt:'تمام', all:'الكل', mu_chest:'صدر', mu_back:'ضهر', mu_shoulders:'كتف', mu_legs:'رجل',
       thisWeek:'الأسبوع ده', nSets:'{n} سيت', oneSet:'سيت واحد', addMachine:'+ ضيف جهاز', addMachine2:'ضيف جهاز',
       machSub:'اختار الجهاز بيشغّل إيه وبتحمّله إزاي.', machName:'اسم الجهاز', save:'احفظ', close:'اقفل',
       typePin:'جهاز بدبوس', typeWeight:'أوزان أو حديد حر', nameNeeded:'اكتب اسم للجهاز',
@@ -599,7 +624,7 @@
       rest:'وقت الراحة', restSaved:'متسجل لكل جهاز', tapStart:'دوس عشان تبدأ', resting:'بتاخد راحة - دوس عشان توقّف',
       paused:'واقف - دوس عشان تكمّل', restDone:'الراحة خلصت - دوس عشان تبدأ تاني', restOver:'الراحة خلصت - السيت الجاي',
       yourLog:'السجل بتاعك', histEmpty:'لسه مفيش تمارين. سجّل أول سيت.', progress:'التقدم',
-      progCap:'أعلى وزن في كل تمرينة · آخر {n} تمرينة', trendNeed:'سجّل تمرينة كمان عشان يظهر تقدمك.',
+      progCap:'الحجم في كل تمرينة (الوزن × العدّات) · آخر {n}', trendNeed:'سجّل تمرينة كمان عشان يظهر تقدمك.',
       pr:'أعلى رقم', newPr:'رقم قياسي جديد', addPhoto:'+ ضيف صورة', photoSaved:'الصورة اتحفظت', unfinished:'فيه سيت مش مكتمل: {x}',
       resume:'كمّل', discard:'امسح', copied:'اتنسخت التمرينة اللي فاتت', sets:'سيت',
       todayL:'النهاردة', yesterday:'إمبارح', daysAgo:'من {n} أيام', twoDays:'من يومين', lastWeek:'الأسبوع اللي فات', weeksAgo:'من {n} أسابيع',
@@ -689,11 +714,12 @@
     $('gymChip').textContent = (gym().name === 'My Gym' ? t('myGym') : gym().name);
     if(isMachine) renderMachine(machine(route.mid));
     else renderHome();
-    window.scrollTo(0,0);
+    window.scrollTo(0, isMachine ? 0 : homeY);
   }
+  window.addEventListener('scroll', function(){ if(!$('view-home').hidden) homeY = window.scrollY; }, {passive:true});
 
   /* ================= home ================= */
-  var homeTab = 'all';
+  var homeTab = (function(){ try { return localStorage.getItem('gymlog.tab') || 'all'; } catch(e){ return 'all'; } })(); var homeY = 0;
 
   function renderHome(){
     var muscles = MUSCLE_ORDER.filter(function(mu){
@@ -706,7 +732,7 @@
       return '<button class="tab'+(homeTab===t.id?' on':'')+'" data-t="'+t.id+'" type="button">'+esc(t.label)+'</button>';
     }).join('');
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(el){
-      el.addEventListener('click', function(){ homeTab = el.getAttribute('data-t'); renderHome(); });
+      el.addEventListener('click', function(){ homeTab = el.getAttribute('data-t'); try { localStorage.setItem('gymlog.tab', homeTab); } catch(e){} renderHome(); });
     });
 
     var list = state.machines.filter(function(m){ return homeTab==='all' || m.muscle===homeTab; });
@@ -740,35 +766,37 @@
   }
 
   /* ================= PR + progress (M5) ================= */
+  function vol(x){ return sv(x) * x.r; }
   function prFor(mid){
     var best = null;
     sessions(mid).forEach(function(s){
-      var b = bestSet(s);
-      if(b && (!best || sv(b) > sv(best.s) || (sv(b) === sv(best.s) && b.r > best.s.r))) best = {s:b, d:s.d};
+      s.sets.forEach(function(b){ if(!best || vol(b) > vol(best.s)) best = {s:b, d:s.d}; });
     });
     return best;
   }
 
   function renderPR(m){
     var all = sessions(m.id), el = $('prLine');
-    if(all.length < 2){ el.hidden = true; return; }
+    if(!all.length){ el.hidden = true; return; }
     var pr = prFor(m.id);
-    var isNew = pr.d === today();
+    var shownD = cd();
+    if(pr.d === shownD && all.length < 2){ el.hidden = true; return; }
+    var isNew = pr.d === shownD;
     el.hidden = false;
-    el.textContent = (isNew ? t('newPr') : t('pr')) + ' ' + valTxt(m, pr.s) + ' \u00d7' + pr.s.r + ' \u00b7 ' + whenLabel(pr.d);
+    el.textContent = (isNew ? t('newPr') : t('pr')) + ': ' + valTxt(m, pr.s) + ' \u00d7 ' + pr.s.r + ' ' + t('repsLow') + ' \u00b7 ' + whenLabel(pr.d);
   }
 
   function renderProgress(m){
     var arr = sessions(m.id).slice(-20);
     var svg = $('progChart');
-    if(arr.length < 2){
+    if(arr.length < 1){
       svg.style.display = 'none';
       $('progCap').textContent = t('trendNeed');
       return;
     }
     svg.style.display = '';
     var rtl = LANG === 'ar';
-    var vals = arr.map(function(s){ var b = bestSet(s); return b ? sv(b) : 0; });
+    var vals = arr.map(function(s){ return s.sets.reduce(function(a,x){ return a + sv(x)*x.r; }, 0); });
     var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
     if(mx === mn){ mx += 1; mn = Math.max(0, mn - 1); }
     var W = 340, H = 150, L = 38, R = 8, T = 14, B = 26;
@@ -1036,13 +1064,13 @@
   }
 
   function persistSets(m){
-    var tdy = today();
+    var tdy = cd();
     var arr = state.logs[key(m.id)] || (state.logs[key(m.id)] = []);
     var i = arr.findIndex(function(x){ return x.d === tdy; });
     if(!draft.sets.length){ if(i >= 0) arr.splice(i, 1); }
     else {
       var rec = {d:tdy, sets:draft.sets.map(copySet)};
-      if(i >= 0) arr[i] = rec; else arr.push(rec);
+      if(i >= 0) arr[i] = rec; else { arr.push(rec); arr.sort(function(a,b){ return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; }); }
     }
     save();
   }
@@ -1061,7 +1089,9 @@
   }
 
   function renderMachine(m){
+    curD = null;
     initDraft(m);
+    $('dDate').onchange = function(){ curD = this.value && this.value !== today() ? this.value : null; initDraft(m); paintMachine(m); };
     renderHero(m);
     var isPin = m.kind === 'pin';
     $('pinRow').hidden = !isPin;
@@ -1118,7 +1148,9 @@
     if(tx && draft.v != null && m.kind === 'pin') tx.textContent = String(draft.v);
     var wv = $('wVal');
     if(document.activeElement !== wv) wv.value = draft.w == null ? '' : fmtN(draft.w);
-    $('pVal').textContent = draft.v == null ? '-' : String(draft.v);
+    var pmax = m.maxPin || 20;
+    $('pVal').textContent = draft.v == null ? '-' : String(draft.v) + (draft.v >= pmax ? ' \u00b7 ' + t('max') : '');
+    $('pplus').disabled = draft.v != null && draft.v >= pmax;
     if(draft.w != null) sr(t('srWeight',{n:fmtN(draft.w)}));
     /* reps */
     var box = $('reps'); box.innerHTML = '';
@@ -1137,6 +1169,7 @@
             '<span class="desc">'+setDesc(m,x)+'</span>'+
             '<button class="x" data-i="'+i+'" type="button" aria-label="'+t('removeSet')+'">&times;</button></div>';
     });
+    $('dDate').value = cd(); $('dDate').max = today();
     $('sets').innerHTML = sh;
     Array.prototype.forEach.call(document.querySelectorAll('.setrow .x'), function(el){
       el.onclick = function(){
@@ -1198,11 +1231,45 @@
         if(dv > 0) dl = '<span class="dl up">+'+fmtN(dv)+' '+(unitOf(m,b)==='kg'?t('kg'):t('pin'))+'</span>';
         else if(dv < 0) dl = '<span class="dl">'+fmtN(dv)+' '+(unitOf(m,b)==='kg'?t('kg'):t('pin'))+'</span>';
       }
-      var chips = s.sets.map(function(x){ return '<span class="chip">'+(unitOf(m,x)==='kg'?fmtN(sv(x)):'P'+x.v)+'&times;'+x.r+'</span>'; }).join('');
-      html += '<div class="hrow2"><div class="top"><span class="d">'+(s.d === today() ? t('today') : fmtDate(s.d))+'</span>'+dl+'</div><div class="chips">'+chips+'</div></div>';
+      var chips = s.sets.map(function(x){ return '<span class="chip">'+(unitOf(m,x)==='kg'?fmtN(sv(x))+' '+t('kg'):t('pin')+' '+x.v)+' &times; '+x.r+'</span>'; }).join('');
+      html += '<div class="hrow2" role="button" tabindex="0" data-d="'+s.d+'"><div class="top"><span class="d">'+(s.d === today() ? t('today') : fmtDate(s.d))+'</span>'+dl+'</div><div class="chips">'+chips+'</div></div>';
     });
     $('hist').innerHTML = html;
+    Array.prototype.forEach.call(document.querySelectorAll('.hrow2'), function(el){
+      var open = function(){ openSess(m, el.getAttribute('data-d')); };
+      el.onclick = open; el.onkeydown = function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); } };
+    });
   }
+
+  /* ================= session detail ================= */
+  function openSess(m, d){
+    var s = sessions(m.id).filter(function(x){ return x.d === d; })[0];
+    if(!s) return;
+    $('sessTitle').textContent = fmtDate(d);
+    var h = '';
+    s.sets.forEach(function(x, i){
+      h += '<div class="setrow"><span class="n">'+(i+1)+'</span><span class="desc">'+setDesc(m,x)+'</span>'+
+           '<button class="x" data-i="'+i+'" type="button" aria-label="'+t('removeSet')+'">&times;</button></div>';
+    });
+    $('sessSets').innerHTML = h;
+    Array.prototype.forEach.call($('sessSets').querySelectorAll('.x'), function(el){
+      el.onclick = function(){
+        s.sets.splice(+el.getAttribute('data-i'), 1);
+        if(!s.sets.length){ var arr = state.logs[key(m.id)]; arr.splice(arr.indexOf(s), 1); $('sessBox').hidden = true; }
+        save(); if(d === cd()) initDraft(m);
+        paintMachine(m);
+        if(!$('sessBox').hidden) openSess(m, d);
+      };
+    });
+    $('sessEdit').onclick = function(){ $('sessBox').hidden = true; curD = d !== today() ? d : null; initDraft(m); paintMachine(m); window.scrollTo(0, 0); };
+    $('sessDel').onclick = function(){
+      if(!window.confirm(t('delSessQ'))) return;
+      var arr = state.logs[key(m.id)]; arr.splice(arr.indexOf(s), 1);
+      save(); $('sessBox').hidden = true; if(d === cd()) initDraft(m); paintMachine(m);
+    };
+    $('sessBox').hidden = false;
+  }
+  $('sessClose').onclick = function(){ $('sessBox').hidden = true; };
 
   /* ================= add machine ================= */
   function openMachBox(){ $('mName').value = ''; $('mMsg').textContent = ''; $('machBox').hidden = false; }
@@ -1220,6 +1287,31 @@
     $('machBox').hidden = true;
     go('#/m/' + encodeURIComponent(id));
   };
+
+  /* ================= backup + first run ================= */
+  $('expBtn').onclick = function(){
+    var blob = new Blob([JSON.stringify(state, null, 1)], {type:'application/json'});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'gym-log-backup-' + today() + '.json';
+    document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  };
+  $('impBtn').onclick = function(){ $('impFile').click(); };
+  $('impFile').onchange = function(){
+    var f = this.files && this.files[0]; if(!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){
+      try {
+        var o = JSON.parse(rd.result);
+        if(!o || !Array.isArray(o.machines) || !o.logs || !Array.isArray(o.gyms)) throw 0;
+        state = o; save(); render(); toast(t('impOk'));
+      } catch(e){ toast(t('impBad')); }
+    };
+    rd.readAsText(f); this.value = '';
+  };
+  (function(){
+    var seen = false; try { seen = localStorage.getItem('gymlog.pinnote') === '1'; } catch(e){}
+    $('pinNote').hidden = seen;
+    $('pinNoteOk').onclick = function(){ try { localStorage.setItem('gymlog.pinnote','1'); } catch(e){} $('pinNote').hidden = true; };
+  })();
 
   /* ================= boot ================= */
   $('brandHome').onclick = function(){ go('#/'); };
