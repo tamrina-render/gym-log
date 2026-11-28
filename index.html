@@ -183,6 +183,22 @@
   .gymadd button{background:var(--accent);color:var(--accent-ink);border:0;border-radius:9px;font:inherit;
     font-size:13px;font-weight:800;padding:0 14px;cursor:pointer}
 
+  /* PR + progress */
+  .prline{font-size:11.5px;color:var(--accent);font-weight:800;margin-top:4px}
+  .prog{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+  .prog h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:10px}
+  .prog svg{width:100%;height:110px;display:block}
+  .prog .progcap{font-size:11.5px;color:var(--dim);margin-top:8px}
+
+  /* weekly volume */
+  .vol{margin:2px 0 14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 14px}
+  .vol h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:10px}
+  .vrow{display:flex;align-items:center;gap:10px;padding:4px 0}
+  .vrow .vn{width:76px;font-size:12px;font-weight:800;color:var(--text)}
+  .vrow .vbar{flex:1;height:8px;border-radius:99px;background:var(--card2);overflow:hidden}
+  .vrow .vfill{display:block;height:100%;border-radius:99px;background:var(--accent)}
+  .vrow .vc{font-size:11px;color:var(--muted);font-weight:700;min-width:46px;text-align:right}
+
   /* toast */
   #toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,14px);
     background:#EAF1F8;color:#0A0E13;font-size:14px;font-weight:800;padding:11px 16px;
@@ -226,6 +242,10 @@
   <!-- ============ HOME ============ -->
   <div id="view-home">
     <div class="tabs" id="tabs"></div>
+    <section class="vol" id="volSec" hidden>
+      <h2>This week</h2>
+      <div id="volRows"></div>
+    </section>
     <div class="grid" id="grid"></div>
     <button class="addbtn" id="addMachine" type="button" hidden>+ Add machine</button>
   </div>
@@ -241,6 +261,7 @@
         <div class="k" id="lastK">Last time</div>
         <div class="v" id="lastV">Not logged yet</div>
         <div class="when" id="lastWhen"></div>
+        <div class="prline" id="prLine" hidden></div>
       </div>
       <button class="again" id="again">Same again</button>
     </section>
@@ -270,6 +291,12 @@
     <section class="hist">
       <h2>Your log</h2>
       <div id="hist"></div>
+    </section>
+
+    <section class="prog" id="progSec" hidden>
+      <h2>Progress</h2>
+      <svg id="progChart" viewBox="0 0 340 120" preserveAspectRatio="none"></svg>
+      <div class="progcap" id="progCap"></div>
     </section>
   </div>
 </div>
@@ -487,6 +514,69 @@
     Array.prototype.forEach.call(document.querySelectorAll('.tile[data-mid]'), function(el){
       el.addEventListener('click', function(){ go('#/m/'+encodeURIComponent(el.getAttribute('data-mid'))); });
     });
+    renderVolume();
+  }
+
+  /* ================= PR + progress (M5) ================= */
+  function prFor(mid){
+    var best = null;
+    sessions(mid).forEach(function(s){
+      var b = bestSet(s);
+      if(b && (!best || b.v > best.v || (b.v === best.v && b.r > best.r))) best = {v:b.v, r:b.r, d:s.d};
+    });
+    return best;
+  }
+
+  function renderPR(m){
+    var pr = prFor(m.id);
+    var el = $('prLine');
+    if(!pr){ el.hidden = true; return; }
+    el.hidden = false;
+    el.textContent = 'PR ' + (m.kind === 'weight' ? pr.v + ' kg' : 'Pin ' + pr.v) + ' \u00d7' + pr.r + ' \u00b7 ' + whenLabel(pr.d);
+  }
+
+  function renderProgress(m){
+    var arr = sessions(m.id).slice(-12);
+    var sec = $('progSec');
+    if(arr.length < 2){ sec.hidden = true; return; }
+    sec.hidden = false;
+    var vals = arr.map(function(s){ var b = bestSet(s); return b ? b.v : 0; });
+    var max = Math.max.apply(null, vals.concat([1]));
+    var W = 340, H = 120, pad = 6;
+    var bw = (W - pad*2) / vals.length;
+    var bars = '';
+    vals.forEach(function(v, i){
+      var h = Math.max(3, (v / max) * (H - 30));
+      var x = pad + i * bw + bw * 0.18;
+      var w = bw * 0.64;
+      var y = H - 10 - h;
+      bars += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3" fill="' + (v === max ? '#C9FA4B' : 'rgba(201,250,75,.28)') + '"/>';
+    });
+    $('progChart').innerHTML = bars;
+    $('progCap').textContent = 'Best ' + (m.kind === 'weight' ? 'weight (kg)' : 'pin') + ' per session \u00b7 last ' + vals.length + ' sessions';
+  }
+
+  /* ================= weekly volume (M6) ================= */
+  function renderVolume(){
+    var cut = new Date(); cut.setDate(cut.getDate() - 7);
+    var cutoff = dkey(cut);
+    var per = {};
+    state.machines.forEach(function(m){
+      var n = 0;
+      sessions(m.id).forEach(function(s){ if(s.d >= cutoff) n += s.sets.length; });
+      if(n) per[m.muscle] = (per[m.muscle] || 0) + n;
+    });
+    var sec = $('volSec');
+    var keys = MUSCLE_ORDER.filter(function(mu){ return per[mu]; });
+    if(!keys.length){ sec.hidden = true; return; }
+    sec.hidden = false;
+    var max = Math.max.apply(null, keys.map(function(k){ return per[k]; }));
+    $('volRows').innerHTML = keys.map(function(k){
+      var pct = Math.round(per[k] / max * 100);
+      return '<div class="vrow"><span class="vn">' + MUSCLE_LABEL[k] + '</span>' +
+        '<span class="vbar"><span class="vfill" style="width:' + pct + '%"></span></span>' +
+        '<span class="vc">' + per[k] + ' sets</span></div>';
+    }).join('');
   }
 
   /* ================= rest timer (M2) ================= */
@@ -652,6 +742,8 @@
     $('save').onclick = function(){ saveSession(m); };
     restInit(m);
     renderRest(m);
+    renderPR(m);
+    renderProgress(m);
     $('restBig').onclick = function(){ restToggle(m); };
     paintMachine(m);
   }
@@ -816,7 +908,10 @@
       var q = new URLSearchParams(location.search);
       if(!q.has('demo')) return;
       var off = function(n){ var d = new Date(); d.setDate(d.getDate()-n); return dkey(d); };
-      state.logs['g1:pec-deck'] = [{d:off(3), sets:[{v:5,r:10},{v:5,r:10},{v:5,r:10}]}];
+      state.logs['g1:pec-deck'] = [
+        {d:off(12), sets:[{v:4,r:10},{v:4,r:10},{v:4,r:8}]},
+        {d:off(7),  sets:[{v:4,r:12},{v:4,r:10},{v:4,r:10}]},
+        {d:off(3),  sets:[{v:5,r:10},{v:5,r:10},{v:5,r:10}]}];
       state.logs['g1:chest-press'] = [{d:off(5), sets:[{v:3,r:8},{v:3,r:8}]}];
       state.logs['g1:lat-pulldown'] = [{d:off(7), sets:[{v:7,r:12},{v:7,r:12},{v:7,r:10}]}];
       state.logs['g1:shoulder-press'] = [{d:off(14), sets:[{v:2,r:10}]}];
@@ -840,4 +935,4 @@ if('serviceWorker' in navigator){
 }
 </script>
 </body>
-</html>
+  </html>
