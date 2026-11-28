@@ -1,20 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0A0E13">
+<meta name="theme-color" content="#0E0F12">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Gym Log</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Changa:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0A0E13; --card:#141A22; --card2:#1B232E; --line:#243040;
-    --text:#EEF3F9; --muted:#8394AA; --dim:#5A6B82;
-    --accent:#C9FA4B; --accent-ink:#0A0E13; --red:#FF4757; --steel:#4A5A70;
+    --bg:#0E0F12; --card:#16181D; --card2:#1E2127; --line:#24272E;
+    --text:#F4F5F7; --muted:#A9AFBB; --dim:#8D93A0;
+    --accent:#D6FF3C; --accent-ink:#0E0F12; --red:#FF4757; --steel:#4A5A70;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0;background:#05080B;color:var(--text);
+  html,body{margin:0;padding:0;background:#08090B;color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;}
   body{display:flex;justify-content:center}
   .wrap{width:100%;max-width:430px;min-height:100vh;background:var(--bg);
@@ -37,7 +39,7 @@
   .last{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
     border-radius:16px;padding:10px 12px 10px 14px;margin-bottom:10px}
   .last .txt{flex:1;min-width:0}
-  .last .k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .last .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
   .last .v{font-size:17px;font-weight:800;margin-top:2px}
   .last .v span{color:var(--accent)}
   .last .when{font-size:12px;color:var(--muted);margin-top:1px}
@@ -47,7 +49,7 @@
 
   /* hero */
   .hero{position:relative;margin-top:0;background:
-      radial-gradient(120% 90% at 62% 30%, #1B2836 0%, #101821 60%, #0D141C 100%);
+      radial-gradient(120% 90% at 62% 30%, #1E2127 0%, #13151A 60%, #0E0F12 100%);
     border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:12px}
   .hero img.photo{display:block;width:100%;height:auto}
   .hero .ov{position:absolute;inset:0;width:100%;height:100%}
@@ -55,7 +57,7 @@
   .hero .badge{position:absolute;top:12px;right:14px;width:15%;z-index:2;
     filter:drop-shadow(0 6px 16px rgba(0,0,0,.6))}
   .hero .tag .n{font-size:15px;font-weight:800}
-  .hero .tag .m{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  .hero .tag .m{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
     color:#FFB3BA;background:rgba(255,71,87,.14);border:1px solid rgba(255,71,87,.35);
     padding:3px 7px;border-radius:999px}
   .hero.placeholder{height:230px;display:grid;place-items:center}
@@ -66,35 +68,35 @@
   .divider{height:1px;background:var(--line);margin:14px 0 12px}
   .ctl-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
   .ctl-head .t{font-size:13.5px;font-weight:800}
-  .ctl-head .h{font-size:11.5px;color:var(--muted)}
+  .ctl-head .h{font-size:12px;color:var(--muted)}
   .stepper{display:flex;align-items:center;gap:10px}
   .step{width:64px;height:52px;border-radius:14px;background:var(--card2);border:1px solid var(--line);
     color:var(--text);font:inherit;font-size:26px;font-weight:800;line-height:1;cursor:pointer}
   .step:active{transform:scale(.96)}
-  .val{flex:1;height:52px;border-radius:14px;background:#101820;border:1px solid var(--line);
+  .val{flex:1;height:52px;border-radius:14px;background:#13151A;border:1px solid var(--line);
     display:flex;align-items:baseline;justify-content:center;gap:7px}
   .val span{font-size:26px;font-weight:900;letter-spacing:.5px}
-  .val small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+  .val small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
   .reps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
   .rep{height:42px;border-radius:12px;background:var(--card2);border:1px solid var(--line);
     color:var(--text);font:inherit;font-size:15px;font-weight:800;cursor:pointer;transition:transform .12s ease}
   .rep:active{transform:scale(.94)}
-  .rep.on{background:#243141;border-color:#3B5470;color:var(--accent)}
+  .rep.on{background:#2A2D35;border-color:#4A505C;color:var(--accent)}
 
   /* sets */
   .sets{margin-top:12px;display:flex;flex-direction:column;gap:7px}
-  .setrow{display:flex;align-items:center;gap:10px;background:#101820;border:1px solid var(--line);
+  .setrow{display:flex;align-items:center;gap:10px;background:#13151A;border:1px solid var(--line);
     border-radius:12px;padding:9px 10px 9px 12px}
   .setrow .n{width:22px;height:22px;border-radius:7px;background:var(--card2);color:var(--muted);
-    font-size:11px;font-weight:800;display:grid;place-items:center;flex:none}
+    font-size:12px;font-weight:800;display:grid;place-items:center;flex:none}
   .setrow .desc{flex:1;font-size:14px;font-weight:700}
   .setrow .desc span{color:var(--accent)}
   .setrow .x{width:26px;height:26px;border-radius:8px;border:0;background:transparent;color:var(--dim);
     font-size:15px;font-weight:700;cursor:pointer;flex:none}
   .setrow .x:active{color:var(--red)}
-  .addset{margin-top:10px;width:100%;height:44px;border-radius:13px;border:1.5px dashed #2E3F53;
+  .addset{margin-top:10px;width:100%;height:44px;border-radius:13px;border:1.5px dashed #3A3E48;
     background:transparent;color:var(--muted);font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
-  .addset.ready{border-color:rgba(201,250,75,.5);color:var(--accent)}
+  .addset.ready{border-color:rgba(214,255,60,.5);color:var(--accent)}
   .addset:active{transform:scale(.99)}
 
   /* save bar */
@@ -104,21 +106,21 @@
   .savebar .inner{width:100%;max-width:430px;display:flex;gap:10px;align-items:center}
   #save{flex:1;height:56px;border-radius:16px;border:0;background:var(--accent);color:var(--accent-ink);
     font:inherit;font-size:16.5px;font-weight:900;letter-spacing:.2px;cursor:pointer;
-    box-shadow:0 8px 24px rgba(201,250,75,.18);transition:transform .12s ease}
+    box-shadow:0 8px 24px rgba(214,255,60,.18);transition:transform .12s ease}
   #save:active{transform:scale(.98)}
-  #save.done{background:#22303F;color:var(--text);box-shadow:none}
+  #save.done{background:#24272E;color:var(--text);box-shadow:none}
 
   /* history */
   .hist{margin-top:2px}
-  .hist h2{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  .hist h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
     font-weight:800;margin:16px 2px 8px}
-  .hrow{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid #1B232E}
+  .hrow{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid #1E2127}
   .hrow:last-child{border-bottom:0}
   .hrow .d{width:64px;font-size:12.5px;color:var(--muted);font-weight:600}
   .hrow .s{flex:1;font-size:14px;font-weight:700}
   .hrow .dl{font-size:12px;font-weight:800;color:var(--muted)}
   .hrow .dl.up{color:var(--accent)}
-  .hrow .dl.down{color:#7F8FA6}
+  .hrow .dl.down{color:#8D93A0}
   .empty{font-size:13.5px;color:var(--muted);padding:8px 2px 4px;line-height:1.5}
 
   /* home */
@@ -132,24 +134,24 @@
     text-align:left;padding:0;font:inherit;color:inherit;display:block;width:100%}
   .tile:active{transform:scale(.985)}
   .tile .ph{position:relative;aspect-ratio:1/1.04;
-    background:radial-gradient(120% 90% at 62% 30%, #1B2836 0%, #101821 60%, #0D141C 100%)}
+    background:radial-gradient(120% 90% at 62% 30%, #1E2127 0%, #13151A 60%, #0E0F12 100%)}
   .tile .ph img.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .tile .ph img.fbadge{position:absolute;left:50%;top:50%;width:62%;transform:translate(-50%,-50%);
     filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))}
   .tile .fbhint{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);white-space:nowrap;
-    font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+    font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
     background:rgba(10,14,19,.6);padding:3px 8px;border-radius:999px;border:1px solid var(--line)}
   .tile .tb{position:absolute;top:8px;right:8px;min-width:28px;height:22px;padding:0 7px;border-radius:999px;
-    background:rgba(10,14,19,.72);border:1px solid rgba(201,250,75,.45);color:var(--accent);
-    font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:3px}
-  .tile .tb small{font-size:8px;letter-spacing:.06em;font-weight:800;opacity:.8}
+    background:rgba(10,14,19,.72);border:1px solid rgba(214,255,60,.45);color:var(--accent);
+    font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:3px}
+  .tile .tb small{font-size:10px;letter-spacing:.06em;font-weight:800;opacity:.8}
   .tile .tinfo{padding:9px 11px 10px}
   .tile .tname{font-size:13.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .tile .tlast{font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tile .tlast{font-size:12px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .tile .tlast b{color:var(--text);font-weight:700}
   .tile .tlast .ago{color:var(--dim)}
-  .tile .tnever{font-size:11px;color:var(--dim);margin-top:3px}
-  .addbtn{margin-top:12px;width:100%;padding:14px;border-radius:16px;border:1.5px dashed #2E3F53;background:transparent;
+  .tile .tnever{font-size:12px;color:var(--dim);margin-top:3px}
+  .addbtn{margin-top:12px;width:100%;padding:14px;border-radius:16px;border:1.5px dashed #3A3E48;background:transparent;
     color:var(--muted);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
   .addbtn:active{background:var(--card)}
 
@@ -158,13 +160,13 @@
   .restbig{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:13px 14px;
     display:flex;align-items:baseline;justify-content:center;gap:10px;cursor:pointer;font:inherit;color:var(--text)}
   .restbig span{font-size:34px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-  .restbig small{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-  .restbig.run{border-color:rgba(201,250,75,.5);background:rgba(201,250,75,.08)}
+  .restbig small{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .restbig.run{border-color:rgba(214,255,60,.5);background:rgba(214,255,60,.08)}
   .restbig.run span{color:var(--accent)}
   .rpresets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
   .rpre{height:38px;border-radius:11px;background:var(--card2);border:1px solid var(--line);color:var(--muted);
     font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
-  .rpre.on{color:var(--accent);border-color:rgba(201,250,75,.45);background:rgba(201,250,75,.08)}
+  .rpre.on{color:var(--accent);border-color:rgba(214,255,60,.45);background:rgba(214,255,60,.08)}
 
   /* gym switcher */
   .hright{display:flex;align-items:center;gap:10px}
@@ -184,30 +186,134 @@
     font-size:13px;font-weight:800;padding:0 14px;cursor:pointer}
 
   /* PR + progress */
-  .prline{font-size:11.5px;color:var(--accent);font-weight:800;margin-top:4px}
+  .prline{font-size:12px;color:var(--accent);font-weight:800;margin-top:4px}
   .prog{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
-  .prog h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:10px}
+  .prog h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:10px}
   .prog svg{width:100%;height:110px;display:block}
-  .prog .progcap{font-size:11.5px;color:var(--dim);margin-top:8px}
+  .prog .progcap{font-size:12px;color:var(--dim);margin-top:8px}
 
   /* weekly volume */
   .vol{margin:2px 0 14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 14px}
-  .vol h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:10px}
+  .vol h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:10px}
   .vrow{display:flex;align-items:center;gap:10px;padding:4px 0}
   .vrow .vn{width:76px;font-size:12px;font-weight:800;color:var(--text)}
   .vrow .vbar{flex:1;height:8px;border-radius:99px;background:var(--card2);overflow:hidden}
   .vrow .vfill{display:block;height:100%;border-radius:99px;background:var(--accent)}
-  .vrow .vc{font-size:11px;color:var(--muted);font-weight:700;min-width:46px;text-align:right}
+  .vrow .vc{font-size:12px;color:var(--muted);font-weight:700;min-width:46px;text-align:right}
 
   /* toast */
   #toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,14px);
-    background:#EAF1F8;color:#0A0E13;font-size:14px;font-weight:800;padding:11px 16px;
+    background:#F4F5F7;color:#0E0F12;font-size:14px;font-weight:800;padding:11px 16px;
     border-radius:14px;opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease;z-index:9}
   #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---- Tamrina identity + UX pass ---- */
+  :root{--muted:#A9AFBB;--dim:#8D93A0}
+  html[lang=ar] body, html[lang=ar] button, html[lang=ar] input, html[lang=ar] select{font-family:"IBM Plex Sans Arabic","Changa",system-ui,sans-serif}
+  html[lang=en] body, html[lang=en] button, html[lang=en] input, html[lang=en] select{font-family:-apple-system,"Segoe UI",system-ui,sans-serif}
+  h1,.tname,.val input,.restbig span,.tb,.vc,#save,.last .v,.hero .tag .n{font-family:"Changa","IBM Plex Sans Arabic",system-ui,sans-serif}
+  body{background-image:radial-gradient(60% 30% at 50% 0%,rgba(214,255,60,.07),transparent 70%)}
+  .wrap{background:transparent;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:32px 32px}
+  header{margin-bottom:10px}
+  .brand{min-width:0;gap:8px}
+  .brand img.logo{width:34px;height:auto;display:block}
+  h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+  .hright{gap:6px}
+  .date{display:none}
+  .gymchip{height:44px;min-width:44px;max-width:112px;padding:0 13px;font-size:13px}
+  #acctChip{max-width:92px}
+  .backbtn{min-height:44px;padding:8px 10px 8px 4px;font-size:14px}
+  html[dir=rtl] .backbtn{padding:8px 4px 8px 10px}
+  .backbtn .chev{display:inline-block;font-size:20px;line-height:1}
+  html[dir=rtl] .backbtn .chev{transform:scaleX(-1)}
+  .tab{height:44px;padding:0 16px;font-size:14px}
+  .rep{height:48px;font-size:16px}
+  .rpre{height:44px;font-size:13px}
+  .step{width:64px;height:56px}
+  .val{height:56px}
+  .val input{width:100%;min-width:0;background:transparent;border:0;color:var(--text);font-size:28px;font-weight:700;text-align:center;padding:0;outline:none;-moz-appearance:textfield}
+  .val input::-webkit-outer-spin-button,.val input::-webkit-inner-spin-button{-webkit-appearance:none}
+  .val{align-items:center;gap:6px;padding:0 8px}
+  .val small{font-size:12px}
+  .stepper.small .step{width:56px;height:44px;font-size:22px}
+  .stepper.small .val{height:44px}
+  .stepper.small .val span{font-size:20px}
+  .ctl-head .t em{font-style:normal;color:var(--muted);font-weight:600;font-size:12px;margin-inline-start:6px}
+  .ctl-head .h{font-size:12.5px}
+  .last .when{font-size:13px}
+  .last .k{font-size:12px}
+  .setrow .x{width:44px;height:44px;font-size:20px}
+  .setrow{padding:4px 4px 4px 12px}
+  html[dir=rtl] .setrow{padding:4px 12px 4px 4px}
+  .setrow .desc{font-size:15px}
+  /* hero capped */
+  .hero.photo{height:200px}
+  .hero .hin{position:relative}
+  .hero.photo.cover .hin img.photo{height:200px;object-fit:cover}
+  .hero .tag{inset-inline-start:14px;left:auto}
+  html[dir=ltr] .hero .tag{left:14px}
+  html[dir=rtl] .hero .tag{right:14px;left:auto}
+  html[dir=rtl] .hero .badge{left:14px;right:auto}
+  .hero .tag .m{background:rgba(14,15,18,.78);color:#F4F5F7;border-color:rgba(255,255,255,.25)}
+  .hero .tag .n{text-shadow:0 1px 8px rgba(0,0,0,.8)}
+  .hero.placeholder{height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    background:#13151A;border:1px dashed #3A3E48}
+  .nophoto{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:0 10px}
+  .nophoto .nm{font-family:"Changa","IBM Plex Sans Arabic",sans-serif;font-size:20px;font-weight:700;letter-spacing:.02em}
+  .nophoto .mu{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .addphoto{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;
+    border:1px solid var(--line);background:transparent;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer}
+  .addphoto input{display:none}
+  .tile .ph.np{background:#13151A;display:flex;align-items:center;justify-content:center}
+  .tile .ph.np .nphoto{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 10px;text-align:center}
+  .tile .ph.np .nm{font-family:"Changa","IBM Plex Sans Arabic",sans-serif;font-size:17px;font-weight:700;line-height:1.15}
+  .tile .ph.np .ap{font-size:12px;color:var(--dim);font-weight:700}
+  .tile .tb{height:24px;font-size:12px}
+  .tile .tname{font-size:15px}
+  .tile .tlast,.tile .tnever{font-size:12.5px}
+  .sameagain{width:100%;height:56px;border-radius:16px;border:1.5px solid rgba(214,255,60,.5);background:rgba(214,255,60,.08);
+    color:var(--accent);font:inherit;font-size:16px;font-weight:700;cursor:pointer;margin:0 0 12px;
+    clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+  .sameagain:active{transform:scale(.98)}
+  .draftbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid rgba(214,255,60,.4);border-radius:14px;padding:8px 12px;margin:0 0 12px;font-size:13.5px}
+  .draftbar span{flex:1;min-width:140px}
+  .draftbar button{min-height:44px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+  .draftbar button.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  /* log */
+  .hrow2{padding:12px 2px;border-bottom:1px solid #1E2127}
+  .hrow2 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+  .hrow2 .d{font-size:13.5px;font-weight:700}
+  .hrow2 .dl{font-size:13px;font-weight:700;color:var(--muted)}
+  .hrow2 .dl.up{color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:13.5px;font-weight:700;background:#1E2127;border:1px solid var(--line);border-radius:9px;padding:5px 9px;font-variant-numeric:tabular-nums;direction:ltr}
+  .hist h2,.vol h2,.prog h2{font-size:12px}
+  .prog svg{height:auto}
+  .prog{margin-bottom:6px}
+  /* save bar */
+  #save{height:58px;font-size:17px;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);border-radius:0}
+  #save[disabled]{opacity:1}
+  /* rest done */
+  .restbig.done{border-color:var(--accent);background:rgba(214,255,60,.14)}
+  .restbig.done span{color:var(--accent)}
+  .restbig small{font-size:12px}
+  /* toast top */
+  #toast{bottom:auto;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-14px)}
+  #toast.show{transform:translate(-50%,0)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .gymmenu{top:64px}
+  html[dir=rtl] .gymmenu{right:auto;left:14px}
+  .gymopt{min-height:44px}
+  .vrow .vn{width:84px;font-size:13px}
+  .vrow .vc{font-size:12px;min-width:54px;text-align:end}
+  .addbtn{min-height:52px}
+  .langrow{display:flex;gap:8px;margin:0 0 12px}
+  .langrow button{flex:1;min-height:44px;margin:0 !important}
+  .langrow button.on{background:var(--accent) !important;color:var(--accent-ink) !important}
   [hidden]{display:none !important}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0A0E13">
+<meta name="theme-color" content="#0E0F12">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -215,27 +321,24 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 </head>
 <body>
+<div class="sr" id="sr" aria-live="polite"></div>
 <div class="wrap" id="wrap">
   <header>
     <div class="brand" id="brandHome">
-      <span class="mark">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A0E13" stroke-width="2.4" stroke-linecap="round">
-          <path d="M4 9v6M20 9v6M7 7v10M17 7v10M7 12h10"/>
-        </svg>
-      </span>
-      Gym Log
+      <img class="logo" id="logoImg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAACiCAYAAADhqUfOAAAoxElEQVR42u29eZxlVXW3/6y9z7nzrakHGpBmUGRUwXZCBFrQSEBFTYg4hbzGEEycEmI08QVijNFEoj8QTeL7CjjF2G0UEEkQxGYMIh0UEBlt3m6Gnmq88z1n7/X749xbXd12N91NzXXW53MoqrqGe/d+zjrftfbeawmpTZqpqgATLwDWrkVg7Tx/9yuAtaxYsUIB1qyBlStRwIuITtVflRS75wytAUxnonw6Iru8se1UjFEK8L5PiAF04oRs2bKlnMv1HCqhLlfnDjeYXlVfNsYWvEcVPy/HWzCKQfBEqm5ExNaNkV+ryhOFQvhrEdm6w/gFgJsMz5wCvPfwWhFx3c8bjcbzrQ1/W9W/th25V4HuXyrm03EF2pHDObcFkQdE5FYft68vFot3TxzL5yox0oHeO6mgIqKqahrt9u9Y5Ped96fmc9kCQBR72u02qtoFXBfiWInI+FMqDEPJZgIAWq0I0LvVyDcb1erXBwYGRnfmFFKAp9Dr1mrN37FWPprNZl4J0Gi2iWPnJBlJ05nAdFy3jZ0CvnMzB8ViHgFarfZ6jPzL4JYtlx544IH1VatW2bPPPnuvvXE60HuQVRARX6m0jslk5B8zmfAMBWq1RtdjmBTYvRpTr6qay+VsGBhaUfyAi9wnisXctd0n3d4EeiYd0t3Ci4j4sVrjjzNZ89NMJjyjWmu4arXhRcR2rhTevZMXxhhjm82mVmuNOLTBsflC9ppms3X5nXeuz4uI72jj1AM/F70rIv6ee+4Jjz72xV/OZ8P3JVIhdsYYm47Q5HpkgFIxb9px/NNaFP3eQKGwfk91cQrwLuBV1VK90fz3Qj53ZrXWiIHU206hee/jcqkQtNvRulqtddbAQPn+PYE4lRC/KRtUVXP1Zuu6Qj53ZqVaj0UkSOGdWjPGBJVqIw7D8NBCMXvD4GDlGBFxq55FTqSTsj28BqDRaH43n8+9pVprRCISpqMzrZ7YFYsFG0fROufilYVETuwysEs98ISxEBE3Wqn9YwrvjHpiW6vVXSYTHuqR/1DV7OrVq6UbVKceeOfe14qIGxurvbVYyn+v2WzH3vtU884CTTxWaXypt6fwgV3pYUnhTVbYqtXqUmvD+621i9tRpCKSPp1mdl7UGONy2UzQqNRPL/WVbtgZxOkkJQsV6rF/l89nl7SjyKXwzo5Jcc4ZVVUJ7f+nqoUO15ICPEE6AL7Wbr8sG9r31hstR7LtL7XZoYdNo9lyhULuyFqt8aci4tesWWNTgDu2evVqRER92/1VNpsx3ntNde/s47gdxYrIB7ds2VJeuXKlm+iFF+xkdVMzlUrl2CDMrnXOhaqabsSZlQGdunIpb+v15geKxfyXVDUQkXhBe+A1a9aY5DEV/H4uG2ZU1aXwzlYpIXiPOq9/0PG+bkF7YFUVEdH169fn+wcW35/LZZ/fbLZ8GrzN7mkLAuvjSF9RKmX/p/sEXagTZgD6+ha/LJvNPr/ZbKVps9nvdFw2E1qPe9PEOVyokybJo4mTwsAw8ZGU2uyds2Snu67sfO4WMsCddfXxwUi17xx4akaRw4i8aHR0dFH3aNeCA7ijf72qZhE51HlNAZ4L7ldE2u22WhsMBEH+0O6XF6zuG2o0loIc2G5HKcBz6MmZy4biiA4BWLNmYQIsAFZ1qbU2771Pc79zTUuIfQHAypULUwMnsHrfHwTB+JGW1OaGAuzIwCITUxELVFPljEkd79xMR0gvwNq1axeuhEBNX4dfTZGYa86H7IL3wKnNYR2h25xOMOs84xRnBFavXm0A044i8T5LJ4hbKLJpu4/zwYIZhNV0Pk4sPTTlj/R3vvMdbYDF/T0tgGKxyELgVxWcc+OX957O7juMMXMW6ukEeLyObufacfk2LBaXDljbLFlr81MFcm/v4mDr1meiq77+zcNe+fKXUW+05j3Aqkomk6FcLtPT00OpVCITbtsX3o4crVYL7z3GGMwcWt+aaoDH6+hOAJdyubxIbfYYUfcKUY5C5ChVlonEPWCLzkt2qgAeGh5ETKgf+fBHTMfrzPsTGKpKGIYUCgWKxSJLly7hsMMO4/DDD+e4447n6KOP4qCDnocRcB7q9TqqOic8czDF4Lqup+3v7z/Ie/sGxb8ZeIWg+4mYHRSvTpTAUzZynfKfeL9wUsDNZpN6vc6mTZt49NFHuWXNLYASZrLst98yjjvuxbz2tafyutedxjHHHIM1SeXNKIpmNchT8arsBHkQ9PUtOsPD76P6WyJS7nqEDq2u8ypEEq4EIfnPdLz3hZYG1u1jZRHB+6SmcbPZxDtH/8AAJ554Iuec83bOOOMM+vt6xkG2dmYfVqoal4r5oFZr/WuplDv/nnvuCSfTA3eFkwPC3t6B9yh8SOEl3UitW/hZBCNJUdJAvRLH4GLFOcU78D5NzU56ACKCsWADwQZCECQTIQKZTEg2m0UQojji+uuv57rrruNFL3oR5/3R+3jXu99Nf18P1VpjXFrMNw887nX7+had5dGLBTm+c9ckGQbBWCMCSrutNOuK80oQCL39lp4By8DigN4BS6nHpttrJtPrCjSqjpEhx+DmmMqwZ3QoJooUI0I2L2SyXY/MOKD1ep1Wq8Wxxx7LBRf8Ge9617uxxlCp1QhmwBvvzAPLJNwABnC9vb2HqpjPCeZ32OZtkyyNFeJIqVc9Ciw7MODol+Z5ySsLHLUiz0HPz7DkgIBc3hAiBCm9k+6lYpQIpdlUtm6MeGpdxMP3NvjFTxs8cE+dp9dHeKcUSoYwY/BOEUkyErVajVarxemnn87f//2nOf64F1Op1gFhOpfjJxtgM55V6Fv0boN+AWTxjuBGLU+16ulfZDnhtDKvf1sPLz+lyAHLMmQQXGdgYzRJBmtypTbZgWtyGSBACBEsQoSyeShi7e11bvyPUe64scrmZyLyeUOusA1kEWF0dJSenh4uuugiPvyhD9KOItrt9rRp48kEuCsZMuXegUuNyPmdwMwB1lohjpXKmGPZgSFnndvPW9/TzxFH5ggQGnjaXlGv0I3epKMaUuc7xRAkskJVUQUxQmiEPAYF1v2/Fj/41jDf+9owTzzSotjxyM4p1lriOKYyNso573gnX/zipfT391Or1acF4skC2AKuWNxvqbXRt8WYU1W968QJYqxQGXYUew1vP28R7/6TRRy2PEsLT8NrJwgQ0h24swtq7xUBstaQx7BxKOLbXxni65dtYXBjTE+/Jdl4KlhrGRoc5KUrXsq/feubvPCIFzI2ViUIgmkH2OwLvOXy4sNtEN0iRk5V9TFgjUG8h5HBmNf8dplv3fJ8LvrsAey/PGQ4jml4xRiwNoV3NsoLawVjhbYqwy6mPGD5s4/vx6rbX8Ab39VPZcQTx2AMxHHMwKJF/OIX9/GG089g7dqf09tTIo7j6c+u7OX3up6eJS8Q428UkSNVNQYCG0CznsiBT1x6AF+97hCOflGe4TimrYoNBJPue5tTMMeqDMUxBx2W4bJvLOezVz2PQtlQG3MEgRBFMb29vWzcuJE3vvFM7rjzrhmB2OzF9/n8okUHKO5HInJwF94gECojngMODfnqfx3K+z+0lKZX6t5jg9TbzmWQg0BoeqXqPe94zyK+efNhHP2yPMODMUEoxHFMoVBkeHiEd5zzDn7xi/vpKZdwzs0qgAVgyZIlpUys1xojh06Ed3gw5rgTC3zzx8/nla8qMhjHiCH1uPPETGcuh+KYw4/McdWPDuP1v9PLyGCMDQTnYkqlEhs3buT33n4O6zc8ST6Xm7ZlerMH8FrAt1rxlYisGJcNoTAyFHPymWX+z7WHst8BAaMuebykNv8sCISacxTKhi+tOpg3vaeP4Q7EcRxR7unh0Uce4b3v/UOiOMIa090yMKMAGyAu9/Z/VIz53W2aVxgbcrz8tSW+tPoQSr2GulMCm8I7n81aoe0VJ8olVy3nje/qY2QwJggMUZQEdjf/+EYuvPAiCoXp8cLm2TIOvb29KwT5dGeBwlor1CqOI16S4/JVB5PNC02n2LQs9IKRFLGCF/jclQdx4htKjI44glCIooi+/kVcdtkXufqaH9BTLhLHbkYA7u6/Cb3a/9Pt1iMGidpKT5/lC99ZzuJFAU3nU3gXJMRKGAqXfGM5B78gQ6Pmx+OeILB87GMfZ9PmrWSz4aRLCZmwj9DsLuvQ29v/EWPk+I50sAI0m56L//VAjjk8T8U5bCobFizEdefZf0nIp698HtaC9+C9p1Ao8sjDD/GZz3yGXDYz6VJCVWsAK1asULMreAuLF+/vkU90dpNZGwijw463nz/AW97Sz3Acp5p3oQd2VhiNHSefUOaPL1zK2KjrBHUxPb19XPHVK/jZ2nspFvOTCrGKr+3OAwugQeQ+bkR6AS8GadY9hxye5cOfXEbDOySFN7VOYDfqHO/7yBJe+uoitYrrrLhaqrUal3zuc0ziBpfOsWo7vCuADeD7+/uXg7xPE/FijQitpuf8i5dywEBIU5W0qE1qHT2KQyllLR/69H7jx1ycc/T09PCDa6/jv//7LoqFPH6SFjiM8ijAmjU7B1i9N+eLSAFwxopUK46XnVTirHP6GfMOm9Kb2g5eeMzFrFxZ5tSzehIpYZON8Y1GnSuvvBJj5Dmf0hURW2+0fEvj9QArV7JdiwEB4iVLlpRU/bmdyNFAIs7f82eLKFiDU02Xh1PbpZ37F4vJ5sx4QFcql/nhD6/nscfXPacVOlXVTCaDd7rJNYq/7n55IsAWoBXHZ4gxBwDeGEyj5jl2RZ5Tz+yhpqn3TW0Xj3UrVL3nFa8o8urXl6iNecQkx/k3bdzINddcSxja55JS80k7CL1nyRKpdJq8bAdwcms4cw6dOg5ihFbLc+a7++gNLbHTdMN5arvzkgQIZ53bv40TVYIw5JprrqHZbGP2fdGgQ77ePDF+MxPkgy+V9l+soqckZfixUVtZsl/IaW/poYknLUea2m69sBHqeE58fYmDD8/QaiiKks/nue/++/jVQw+Tz2X3WkaoqlprbbPVbgSB+cFEh2sm0izSOMGIDHS8rzRqnpeeVOCwg7I0vZI2okrt2TISkfMsKYW86rQyzYZHDARBwOjICHfccQfWyL6UTfD5XIYodrfn8/nHuz3idvTAiMhruz8gkhwzOeH1JUKV5PxaaqntmcvkpN8uYa2Ma15BuPPOO5NT/rLXv05UEbx+ZSKvEwHuVMiRV3a/wcVKqWw5/oQCbVEklQ+p7aGMaIly9Io8i5cFRO3kFGkmm+XBBx9kZKRCGO75/ghV9YVCVqr1xv3lcuHqTpcpNxFgAbS/v78XOFxVEYOJ2sqy5SHLD8/Sxs/4woUqqN/NpQvGuc3qcRCBSJX99gs4+PAs7WYH4EyGDRs28PTTT+0VwIBaY8Qrn+00+N5OyHZLnqKqhwCLOi9C2m3lkMOz9OQMzjNj2QfnkuPfGRGyZtdX2Kkq4+dpz83uewueZRwySfEjnNMZa57gvJIXw/OPzhLHSebKWkO1WmXdunUEE6TF7t+zd6Vi3tbqjZt7S/lvd7TvdjMcTEDzIBExna7t1jnl4BdmyGKo+3ja87/d8n+9NqCFZ+OmKAkKdiKgVJVSj2XZQIgAVe/n1ZEm76FgDBbYNBYzNhTvXEiqkska9ts/pGwtFVxS+2G6nY+CQTjsqOz4PWSMpd1qsmHDhvE5e7bMQxgGtNpRKwzsh0VEV61a9RuzOn6Q32OXT3yfAiw7KJyxx6Qh8brf/49hVv3rEE883KLV9HQczHavUxUKJcNRx+f5/Q8v5jUnlah6Py+yJt5D2RjuvbfOlZ/fyn1316mM/uZjpjsOmaxw4KEZ3nJuP2e/dwCVZO/utEIsSY5r2UHhuLft/v2nn366IzXkWaSIxLlsJhyt1j/cVy4+oKp2R++7HcCgizrOWNUr1giLlwV4plc+qCZdnY0KF37wKf7tnwcJAyGTk92+6Xot5qbvjXLztWNc8NllnP/nS+e8J/ZeKRvL6m8Pc/F5T9KoenIFg9nNTsBG3bN1Y52f3Vrltv+s8I9XHUQmb3BMH8SC4FH6F1syWUkKolgFDIODg3sSuEWlYj6s1Jrf6SsXv7QreLcH2Gv/dpGaQLFk0WkWUt5Dr7V87lPP8G//vJX+xSHqlWdrR2itkB0I8E757AXPsGx5yNt+t5/RObrp3jsoWcttt1X56z/YQCZr6FsUJNr2WfAJM0LZWP7ruyP0Lg747D8/j9p0NrORJK1V6g0IQkkCz87XK5Xqs+neuFwqhPV685ZyMXeuqo7X4Ntp1qPrX1WkuN0/WCj3m051Tpk2ePNW+NXjDb7+hUF6egN8nNQM7hb9293l4iTdl8sZvvzJzQzVHaGROZmhEANtr3z5bzfjHYSZpN7cnoyDdxBFSv9AwNVXDHHXT6sUjZ32AHfnMl1363nLpULQbMV3RVHrrSLS6sgJ3R3A28VNz/YCplQ+eCWH4Y4bqowNJ0e29xY+75RcQXji4Rb33l0nL2bOLcJ4D3kxPPJIk/vvrlMoGVys+0RQq63cfHWFEJmWY+67C+xEDENDQ7+hgX3ywuJSMR+2Wu2bGvXK6X19fcMTV9z2BOBZ4HaSu2j9o63neOcLUaQ8+Xgbwxz0wJpsDXzq122adY+x+/57jCTjGTM7tgLseBOpahwGgRQLuaDRiq7YvHnTmwcGBkb3BN4dgrhZM3fE0eQQ56K5ubqhKIJQHfM8l6NkSlIJtNnwROisatSiqk5VpVTMB+0oHhmrNS/oLeWv6Pyb7Am8M+KBvU+S7C7e+eUnc9EkXf2eIM/Y5ZiPj/v0gKuAlstFWyjkTbPZ/m6jHr+8t5S/YtWqVbYD7x57nmD67rjkyhshg90pW3GgFNL2zVNiWSPkTLDT0VUgQml0Uj1T5ahVPZlMRgBa7eh6591lpXz+hg7Yu0yVzTjAqklRiZwYfvlQg/t/1qBeTfZXdDvDqUKQgVefXE495ySPvTHCY+ta3H1bjWZt22JQd9yzeeGo4/O8+CUFHEp7Cg7teu99LpczGzas/zXwh/lsZk0H3M5WXtmnHEkwLfACUVP5u798iquvGqZe87vMDPQtDigUDcWy3bfIO7UJGRnIFwy/urfBOSc8xtZN8XjJpe10ZKdT0aln9XDxFw+kb5GlPcmrd6qquVyOB3/10GMisuaUU04J1qxZo/sK7vR5YFVCY/mr96/n+1cN0dsX0Nu367A6bisjzSSFRsrvczYTQHXUg0DfQLDb7MB13x5meDDmK9cciskkqweTDDG5XDbTalStiDxneKc8iPMOSsay5sdjXPO1EQYWJXsrnNNdXsYkpTxTeCcvrWMCsHb34+49LFoScsePKlz978OUjJ2ShpPqdVLAnRaAVRWDcOt1laQrDs++XzVtszU1EO/JmHqXNDu5/T8reHROhCJTKiFEwJM0OBwPd6c5gEnqE4DMoX3C3iflS9VPN+fJE3B0yNFkbpzCmZYsxEysACnJ1sKSMUQZs4vE3ew0Z5UShmw+lVKzAuCZ8LyBFTY83uautTWqcbzbLYizzwMrRRuw7qEWJmCeQSx0lonnEMDTDUCn5+83LxvkG5duhZ0mj2b3JNNZ+s0XzLStkk392xLiuO1FxJ933nnhV77yFZcCvLsI1XRgmIs9bFXm2VwYU61WdOXKlStu/NF/vU5EblLVoHNQc3ZmIWZTFD7nrnlmIiJx7CgUCn3AdVuHh98qIrGqBinAqc0RiI00my0PZIu5wqpKpf57zxXiFODUpl1KAOq8s7l89jvVauMPngvEKcCpzYgzjmNHFEU+m8tcOTJWe/8EiCUFOLXZrIWTEFXEO+dptyPfWy58ebRS/3MRiX/yk59Y1T2PYIN0SFObTnijOIqAsKdctPVGC+99VG+0fE8p/09j1Xqxp1T4lKpaVfV7srE99cCpTYs551y5XGLtz9beCZzSaDavEZG4VMyHxpigVm+0y8X839Zqjb/tbPYxe+KJU4BTm1aL49iJyK2FfP4t3kUva7bjywTdUizkM1HsKBRyF1ZrjX/qQCzPBnEKcGrTrCMQVbXnnXdeWCqVfpHPhh+O4+glrVb00ShyD6lCsZD782q9fnn3YOfFF6tJNXBqs0kLO0iOE61ZgymV5BngknXr1l2+//7PeyOif1TM5/+0Xm8sB97yyU+K39Vhz2B+DxRzuiXYfN8b3fGwviMTjIg0ge8C363V2q8KAvvxarXx1Uql8nFg884gDuYzvO2WJvVpYe7t5SGp95bJzf8tlR0oXRdkwIvIXcBbarX2ChEOAzYvGAlhLNTGPO/4wCJ+64291NpuTnVY8l4pZiy331zhiku2UCjOox1pewByV14kX5K1u/uZYJ4OBFGsHPmSHGee1ssw8dza0I7SR8BIJSaOWJBlBroBXAdk3VVOeNrqQszEU7jVUEadoxJ77By6VZ0DsY5GfYba+ursA3lGPHBS0ljI5jp7cqd5MsQkOtIoc+pEhqLJ6zbTfdMLXqFYtmQQIvWzqp7aTuXidEzGy08tdcprktosjx2cU175+hIBMu2HSmcdwLbTAPoNb+zl5DPLDG2NsIEkl93JFUhyktmnME22hBNJ6m3satyDUBjcEnP0S/O87d391NXNiafW1JeWEjAh/MOVB/GJ9z3JLT+sELvfrDkgJJVgsjlDudfQamjqsScJ3kxWaNQ8o3W303HXTuD7ipOL/P0VB9HbY2j4udEbe8oBFoG2KgNLAv75mkO4/aYKP7+rzuigS4KVCWNU7jOceFKZa787zOqvDNHbvyc9IVLbnSSojnqOP7HEH398KT+9tcrIVpfUyZBtAPf0W45ekWflmWWyRmjo3GnsPi2xuel0b0TgtNf18Fuv68XtItQtYfmvH4wkmYvUA09aMLvy5DInn1zG72TcDYKiVPE0vM6pnPm0JZe6d3zF+e36hk20OFZ8wJwIHuaWjoCq87R20Xas6yyskTnXlmzas6NJv4ed3+G2E/iltg28yRx3a2TexRWz7n6TSYR4rjY5TAIrpVA2SVku3dffk6TCslmTpMXmYTgxu6a402L2Obe41eQmWLY8M95gb24RLDhg/4NDcrnnAJ6AV+WAg8OZb7M1DQDP+DSLEZooJ55eSjaw7EMGwhhoNT0HHprhpScUqDO3NvJ0g96mel54ZI4XHJOjUdd9fipZK5z8pjLx7FkfHpoSgAVtbOfEPFTH/PjjbFomzkDDO158TIG3vneA0ZGYMLPngYWxyU1QrzvOvWAxS3tCIjcH88kCzivF0PBHf7WEqO3xfs8hFkk6ew4Pxrz2zT2c9NoyNe9nR3whk1vodpvCEhmaOIDqoTbqpt0tiwhN7/nLzyzj9W/tY3BLTKup4xMjZoePEzatN6qe4cGY916wlHPPX0zFuzkbFForVLznzLP6uOCz+1MZ9VTH3PiS/HbjYLYfj6itDG6JWfGaIp/6lwOn3/d2pGB11BFH4w5Ek4yH1qYqCzG07QYWvFeGtrikT7JOJ8AQA7mi4bLVy7nq0kGuvmqIp/9fRLulO30tYpLVpiOPz/OeDy7mbe/qp6l+zp/4MwZq3vOBjy3lhS/KccU/beHhXzRp1v3OU42StBJY9ryQ3z6njz/66BJKJUNTdVoDWkWxCCODjqitZHKCuq7HlC2TKVnHq8+KypPjv1KSZd2NT0YzIoy7Cx/Gwgf+fCnv/NMBnni0zcjWGNeVBJ3cpSoEobB4WcAhL8hSMoaK+m1FKee4iSHZT3JGDyvPKPPEuhabnoyJ2n7bOEx4epX7LQcfnmG/UkgNl8A73QPR8cCbnoqI4m6H0O4LlfVT4oFVebKT0jaoYgXWP9qmPUOl5kXAK4z4mGxWeNGxeQy/Wem3+7lDaZHs/51vuWRjoOIcYoTDDs3ywkNzu6x47EmaFo64GGOEGYlfOw7wiUdaiRPRbfGWMW7DZAPc0SbtdUg4LDCgioZZI+seblGNHGEoMxLDiiRa0CnU1e9eykjiuefrQkh3Z1jLK03VbY+gnYyDzPA4GCO08Pz6ly2sFbTjGFXVB4F9ZMK9NilBnAekUqkMgjwmIniPhhnhmfVtNjzeJoPM6BZHkcQLGbuby7Ag9k7I+DjILsdhJrMuqpARYfPWiF8/1CKbE3TbBoynBoNgwzahMXlpNJt8ov/TvTuCQBgddtz30zoZNbvsrJlaatsB7CGD8NC9TbY8ExFmBFW0c7Lj52zaVNsu+zVJAHdTHLdMjBDFwH/fVMOJzkinodTmIMCdDMRPb67Sjsbjp4Qv5LYduJtcgINAbvPeVwHrvWo+b7jn1hpPbY3IGJM2IEztWeVDYIShZswdN1TJZQ3qVQGrqmqIb5xM/TsRYA+YoaGhp0TkNhFRVXwma9i4vs0tPxgjz74t7aa2sORDAcPdt9d45IEmuUIST0miHx4YHR29n0luGWV2/H+F1V0JoarYULj2GyPUvU8i4ZTh1HYZYSoqcM2Vw518vYx7W0W/T1K0xE4VwMlaiY+uVdVBwHiPFkuGe++ocdftVYpicGkwl9pOzHsoiOWXjzS49foKpZLtHgezqtrG229NtnzYEWAFbKVSGVT4947b95AU2rjyH7bg0FlfJyC1mdK/SiDCNz6/lcqoxwYCEHc4uqFS2foI29K2UwLwthcTyOWq2u564VKv5fYfVbnxP8foMTY9aJna9t7XQcla7v55lR98c4RSj+kyYpKjkPKFrsiY7L+9I8AOsNXBwYcUXT3uhVWxFi6/cBOj9ZhAJM1IpDb+3BaSpfwvfmIzreb4tk8nIkZV14yODv6kw5qbaoC7UkI0MH+nqg1AvEcLJcsDaxt85ZItqRdObdxip/Ray7e/OsSt149R7t2ODbXGXDRV3pdORLgzgG270diSyeXLRuQkwKlicjnDz26pcezJBY48NEfd+Tl32iG1yTPnlbK1PPhwk79854bkQEGCgxMR61W/MzY6+PkOZ24qXsOuVkQ8YDKBfNqr/hoIULx0smgX/eGTPLkpomAtLj0CvzB1b2fPQ6Xu+Ov/tYGx0c6mL0321nh0OLT8BZOc991TgBWQwcHBiijv7+bzvEfzBcP6x9t89D0biNqejEhay2zBZRxAPGTE8L/Pf4qf/3edco/FdRKxImKM8hdDQ0NPTUXm4dkkxHZSotVqPJbN5XtE5EQgVo8tFA2PPtBkw/qI08/qTc5wpdUnFwy8eKXHBlx0wVOs/tch+hYFuKSVQywigVddNTY69ImplA57AvD497SajZuymfxKMXIYEHuPKZQsP7+rzpMb2rzhrF7ECLHTVBPPZ9ngwQoUjOUzFz7DFf+whb6B8fp1DpEA9Q+HVt7caDQipmHddk8AFsDZcvEGifVtxsgiwGkX4jvrPPZQi1PP6KGQNbTiFOJ5GbA5JWsNVoWLPvQUV16ylb4Bi3fjMZMVGHaG08eGh5+cau27NwArYKJ6vVLIZ3+CytkgpYkQP/CzOnffVuOVp5Q4cFGGhksqe6eSYn5IBueUviBgy5aYj7xrPT/4xgj9i4KJ8ArgBHlzZWTo7g5X0xIZ2T19H4BtNpsbs9n8LWJ4G0hxIsTrH21zw/fG2O+QgJccXcQLtDsbOlKQ567XDYzQawJuubXCh85+gnvvqE/UvN3NOV6Qs0dHB/+T5Jiam67XaPfmZgSCVquxIZsp3IzRt4pIqRPYmVzeUBtzXP+dUZ58KuLFLy+wXzkkEh3fmZSCPDc8rvfJRvReYxmreD7/yY383QefZmzQUerdBq+IWKBmRN4+Ojp4TQfeeDpfr93L7/edzMRTYSH/Q/GcJiJLgVgVsaFIJiOsvb3GDd8bhRCOODZHfybASbJqg8r4wcPUZgu1SV7X+8Tj9piA2MHV3x7hY3+wgR99b5RCwRBmpCsbYhEJVPUZb/TNYyNDN84EvN0AbV/Bd6XSsiXGtr8qIm/SpHKcB6wNhFbD06h7jjouzzl/vIjT397D/v0ZHEoD34E5KQUlKdDT7mWTK4mxrBVyGDIIW2sxN10zxnf+ZZD/uaNOmBHyRdP1uh6gs8fhTjQ+d2xs7LGZgve5ADwOMSA9PQOfQPgbEbGqGgNWBDEm6c3QanmWvyDLaWf18Lqzejj2FQX6sknrwQglQnEo3nXqsHXAnonyqOoTTzRfTzhbKxggRAgxCFCJHQ//osmPrxnjhu+N8viDTYJAKJRN4p2TU8VORILODXDp2Gj/x+CxFtOQ650qgCf+vJZK/ScayyUi5lWdOzsGrDGIiNBqeup1Ty5neP6RWY5/TYHjTyxy+LE5DlgeUuwxFDCYpJgVLZQmfto46mq/vDXkMPPy4IkCdTy1qmPTUxGP/7LFz++ss/b2Go892KJaceRyhnzBoKrj4AKBJDsQf6VGPloZ3vrDzq+c0lW26QB4R28c9PQNnI/Kx0U4sAOyS546GGMF75RWQ2m1EjhLvZaBJQH7HRQysNjSvyTAezjhtBJv/N2+TrecaYi2rdCD5cF1Tb5/5TCVUYe186NbvIgQtTwjQ46RrTEbN8QMbo6ojHqcVzIZIZc32CCpiace3wEzEBG86rAIl2ZD+09btmypTkiTzfjoTKaDG78bi8X9lpog/qDA/xLhwMTDafduNh2vLF144qhzxYqxQhzHvOtPlvLZLx3EiIunrMpMdw9HjzGM1h1fv3yQr31hK5s3RpNXuGA2gQzjPeGCcFtfPvWK3watpTs56JDClaLu8tHR0Sd2cFazwiazR0Y3oW1rtU2bgQtLpdKlJsi8Q5VzBVZ0NZT3Ckm9QgUkzIhksiIiIjYQhocgX5y6x3hXLhSsxQDXXzPK5Z/axANrG5RKloFFwbzdsK+qqoqqot6Nv8sAESPdg73qH1SVb1urXxseHt4wAVw/m+CdbIC7MivuglytVrcCXwQuL/X1nWQwb8bzeoRjOznECVFxp96XoC7WrneUyWdXfUYMeWvl/gfrXPY3m7jx+2NYA/2LkqXROJ539E6oO5okMSdmfVQV1D8I5sfA1WOjw7cB0QRwdbaBO1UA7wxkA7jqyMitwK0AAwMDR0VOXymqxyFyvMKBqC4VkTJTFP8r6lExvRLazaMRl35+M9/60lbGhh09fbajhTszPM8yENueJgpoXZXNwNMK9xn0XiP605GRkV/ukAqblR53ugCeOGJuAsgAbmho6FfAr7rfdDAH5yoDlcXtNj09ZVkyjHOvPr34TkHeb2R8uXJfX4CC+gKBdaKMxfG3/vGvn/nhv3/5mahUyjOwv9F2VafE3c8Sz+uMmCFAo8gPhaFWsrnM1k1JjbKdBePMBXCnIojbm7/ZBbpbJ3Q8FWNscsr1GT3pD2Ps/60QxSD7dKN51GUwtoClibvLoRceIbfflORD6W7AXqjWnQOZkFGYc9ppJkr2dYGNO3e5nzCY5k8//4IsYLdErvAc5IIDtI/QAhtruA9uwJx0hNx+k+rZ9uxVZ1vnkr6KC+wyE6DtPh3j2ZISm40SYm+gVoC3fehA98UPP+aCUPw+/BIPqiUC28L7Gu5fHHzqaLntGYBVerYVWb2w/e48s3lRNDVZ2tc4gzFlQtvE/6QFJx0ht/3J0XLbMz/RUwIU+b0U3nlnwdyHV51BbA9hUMc90cD9zRFy29eS6PtsC6u9yC1xOtWpB55t4HpQVyawFpoV4ktaRCuOkNu+poqoXmxEVjuRtJ5m6oFnmVwAdTlsYBEa+OsUPnGk3H5f1+smOveTKbipB559csEi0kcYOPShJvHbj5Db3nSk3H7fT/SUQBVJg7TUA89SuQA9hLaJq9Rwn6sz+vnj5L6aanITpjo3BXiWygXiPDYHUMetUszFR8otD20vF1JLJcQsM0FdgEiRIOfQeyM48wi57e1Hyi0PpXIhtVkPsEdKEb5Ww13wJObVR8it16tebFQxr5Vb4jS7kNqstIs7mvZX+poV9+kJR47LCT3bpqOT2pwz1bOtKumZ5dTmGriYboYhtdR2Zf8//SA3rZYHDo0AAAAASUVORK5CYII=" alt="">
+      <h1 data-i18n="appName">Gym Log</h1>
     </div>
     <div class="hright">
+      <button class="gymchip" id="acctChip" type="button" data-i18n="signIn">Sign in</button>
       <button class="gymchip" id="gymChip" type="button">My Gym</button>
-      <div class="date" id="date"></div>
     </div>
   </header>
 
   <div class="gymmenu" id="gymMenu" hidden>
     <div id="gymList"></div>
     <div class="gymadd">
-      <input id="gymName" type="text" placeholder="New gym name" maxlength="24" autocomplete="off">
-      <button id="gymAdd" type="button">Add</button>
+      <input id="gymName" type="text" data-i18n-ph="newGym" maxlength="24" autocomplete="off">
+      <button id="gymAdd" type="button" data-i18n="add">Add</button>
     </div>
   </div>
 
@@ -243,71 +346,97 @@
   <div id="view-home">
     <div class="tabs" id="tabs"></div>
     <section class="vol" id="volSec" hidden>
-      <h2>This week</h2>
+      <h2 data-i18n="thisWeek">This week</h2>
       <div id="volRows"></div>
     </section>
     <div class="grid" id="grid"></div>
-    <button class="addbtn" id="addMachine" type="button" hidden>+ Add machine</button>
+    <button class="addbtn" id="addMachine" type="button" data-i18n="addMachine">+ Add machine</button>
   </div>
 
   <!-- ============ MACHINE ============ -->
   <div id="view-machine" hidden>
     <div class="backrow">
-      <button class="backbtn" id="backHome" type="button">&#8249; <b>Machines</b></button>
+      <button class="backbtn" id="backHome" type="button"><span class="chev" aria-hidden="true">&#8249;</span> <b data-i18n="machines">Machines</b></button>
     </div>
 
     <section class="last">
       <div class="txt">
-        <div class="k" id="lastK">Last time</div>
-        <div class="v" id="lastV">Not logged yet</div>
+        <div class="k" id="lastK"></div>
+        <div class="v" id="lastV"></div>
         <div class="when" id="lastWhen"></div>
         <div class="prline" id="prLine" hidden></div>
       </div>
-      <button class="again" id="again">Same again</button>
     </section>
 
     <section class="hero" id="hero"></section>
 
+    <button class="sameagain" id="again" type="button" hidden></button>
+
+    <div class="draftbar" id="draftBar" hidden>
+      <span id="draftTxt"></span>
+      <button class="pri" id="draftResume" type="button" data-i18n="resume">Resume</button>
+      <button id="draftDiscard" type="button" data-i18n="discard">Discard</button>
+    </div>
+
     <section class="ctl">
-      <div class="ctl-head"><span class="t" id="valLabel">Pin position</span><span class="h" id="valHint">tap the plate on the machine</span></div>
+      <div class="ctl-head"><span class="t" data-i18n="weight">Weight</span><span class="h" data-i18n="holdFaster">Hold + or - to go faster</span></div>
       <div class="stepper">
-        <button class="step" id="minus" type="button" aria-label="Lower">&minus;</button>
-        <div class="val"><span id="pinVal">-</span><small id="valUnit">pin</small></div>
-        <button class="step" id="plus" type="button" aria-label="Higher">+</button>
+        <button class="step" id="minus" type="button" data-i18n-al="lower" aria-label="Lower">&minus;</button>
+        <div class="val"><input id="wVal" type="text" inputmode="decimal" autocomplete="off" placeholder="-" data-i18n-al="weightIn"><small data-i18n="kg">kg</small></div>
+        <button class="step" id="plus" type="button" data-i18n-al="higher" aria-label="Higher">+</button>
+      </div>
+      <div id="pinRow" hidden>
+        <div class="divider"></div>
+        <div class="ctl-head"><span class="t"><span data-i18n="pinPos">Pin position</span><em data-i18n="optional">optional</em></span><span class="h" id="pinHint"></span></div>
+        <div class="stepper small">
+          <button class="step" id="pminus" type="button" data-i18n-al="lower" aria-label="Lower">&minus;</button>
+          <div class="val"><span id="pVal">-</span></div>
+          <button class="step" id="pplus" type="button" data-i18n-al="higher" aria-label="Higher">+</button>
+        </div>
       </div>
       <div class="divider"></div>
-      <div class="ctl-head"><span class="t">Reps</span><span class="h"></span></div>
+      <div class="ctl-head"><span class="t" data-i18n="reps">Reps</span><span class="h"></span></div>
       <div class="reps" id="reps"></div>
       <div class="sets" id="sets"></div>
-      <button class="addset" id="addSet" type="button">Pick pin + reps to add a set</button>
     </section>
 
     <section class="rest">
-      <div class="ctl-head"><span class="t">Rest timer</span><span class="h">saved per machine</span></div>
-      <button class="restbig" id="restBig" type="button"><span id="restTime">1:30</span><small id="restState">tap to start</small></button>
+      <div class="ctl-head"><span class="t" data-i18n="rest">Rest timer</span><span class="h" data-i18n="restSaved">saved per machine</span></div>
+      <button class="restbig" id="restBig" type="button"><span id="restTime" role="timer">1:30</span><small id="restState" aria-live="polite"></small></button>
       <div class="rpresets" id="rpresets"></div>
     </section>
 
-    <section class="hist">
-      <h2>Your log</h2>
-      <div id="hist"></div>
+    <section class="prog" id="progSec">
+      <h2 data-i18n="progress">Progress</h2>
+      <svg id="progChart" viewBox="0 0 340 150" role="img"></svg>
+      <div class="progcap" id="progCap"></div>
     </section>
 
-    <section class="prog" id="progSec" hidden>
-      <h2>Progress</h2>
-      <svg id="progChart" viewBox="0 0 340 120" preserveAspectRatio="none"></svg>
-      <div class="progcap" id="progCap"></div>
+    <section class="hist">
+      <h2 data-i18n="yourLog">Your log</h2>
+      <div id="hist"></div>
     </section>
   </div>
 </div>
 
 <div class="savebar" id="savebar" hidden>
   <div class="inner">
-    <button id="save" type="button">Add a set first</button>
+    <button id="save" type="button"></button>
   </div>
 </div>
 
-<div id="toast"></div>
+<div class="modal" id="machBox" hidden><div class="card">
+  <h2 data-i18n="addMachine2">Add machine</h2>
+  <p data-i18n="machSub">Pick what it trains and how you load it.</p>
+  <input id="mName" type="text" maxlength="30" data-i18n-ph="machName" autocomplete="off">
+  <select id="mMuscle"></select>
+  <select id="mKind"></select>
+  <div id="mMsg" class="msg"></div>
+  <button class="pri" id="mSave" type="button" data-i18n="save">Save</button>
+  <button class="sec" id="mClose" type="button" data-i18n="close">Close</button>
+</div></div>
+
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -379,6 +508,7 @@
   var state = load();
   function save(){
     try { if(store) store.setItem(KEY2, JSON.stringify(state)); } catch(e){}
+    if(window.__glDirty) window.__glDirty();
   }
 
   function gym(){ return state.gyms.filter(function(g){ return g.id === state.currentGym; })[0] || state.gyms[0]; }
@@ -396,7 +526,7 @@
   function bestSet(s){
     if(!s || !s.sets || !s.sets.length) return null;
     var b = s.sets[0];
-    s.sets.forEach(function(x){ if(x.v > b.v || (x.v === b.v && x.r > b.r)) b = x; });
+    s.sets.forEach(function(x){ if(sv(x) > sv(b) || (sv(x) === sv(b) && x.r > b.r)) b = x; });
     return b;
   }
   function photoSrc(m){ return m.photo === 'builtin:hero' ? BUILTIN_PHOTOS.hero : m.photo; }
@@ -409,13 +539,14 @@
   function daysBetween(a,b){ return Math.round((parseKey(b).getTime()-parseKey(a).getTime())/86400000); }
   function whenLabel(k){
     var n = daysBetween(k, today());
-    if(n <= 0) return 'today';
-    if(n === 1) return 'yesterday';
-    if(n < 7) return n + ' days ago';
-    if(n < 14) return 'last week';
-    return Math.floor(n/7) + ' weeks ago';
+    if(n <= 0) return t('todayL');
+    if(n === 1) return t('yesterday');
+    if(n === 2) return t('twoDays');
+    if(n < 7) return t('daysAgo',{n:n});
+    if(n < 14) return t('lastWeek');
+    return t('weeksAgo',{n:Math.floor(n/7)});
   }
-  function fmtDate(k){ return parseKey(k).toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'}); }
+  function fmtDate(k){ return parseKey(k).toLocaleDateString(LANG==='ar' ? 'ar-EG-u-nu-latn' : 'en-US', {weekday:'short', month:'short', day:'numeric'}); }
 
   /* ================= helpers ================= */
   var $ = function(id){ return document.getElementById(id); };
@@ -425,17 +556,108 @@
     var t = $('toast'); t.textContent = msg; t.classList.add('show');
     clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove('show'); }, 2100);
   }
-  function valWord(m){ return m.kind === 'weight' ? 'kg' : 'Pin'; }
+
+  /* ================= strings (one table for every word the UI shows) ================= */
+  var I18N = {
+    en:{
+      appName:'Gym Log', all:'All', mu_chest:'Chest', mu_back:'Back', mu_shoulders:'Shoulders', mu_legs:'Legs',
+      thisWeek:'This week', nSets:'{n} sets', oneSet:'1 set', addMachine:'+ Add machine', addMachine2:'Add machine',
+      machSub:'Pick what it trains and how you load it.', machName:'Machine name', save:'Save', close:'Close',
+      typePin:'Pin stack machine', typeWeight:'Plates or free weight', nameNeeded:'Give it a name',
+      notLogged:'Not logged yet', machines:'Machines', lastTime:'Last time', today:'Today', nothingYet:'Nothing yet',
+      addFirst:'Add your first set below', firstSession:'First session', sameAgain:'Same again', sameAgainSub:'{w} · {n}',
+      weight:'Weight', kg:'kg', pin:'Pin', holdFaster:'Hold + or - to go faster', pinPos:'Pin position', optional:'optional',
+      tapPlate:'or tap the plate on the photo', reps:'Reps', addSet:'+ Add set', setWeightFirst:'Set a weight to add a set',
+      setSaved:'Set {n} saved', removeSet:'Remove set', lower:'Lower', higher:'Higher', weightIn:'Weight in kg',
+      rest:'Rest timer', restSaved:'saved per machine', tapStart:'tap to start', resting:'resting - tap to pause',
+      paused:'paused - tap to resume', restDone:'Rest done - tap to restart', restOver:'Rest over - next set',
+      yourLog:'Your log', histEmpty:'No sessions yet. Log your first set.', progress:'Progress',
+      progCap:'Best weight per session · last {n} sessions', trendNeed:'Log one more session to see your trend.',
+      pr:'PR', newPr:'New PR', addPhoto:'+ Add photo', photoSaved:'Photo saved', unfinished:'Unfinished set: {x}',
+      resume:'Resume', discard:'Discard', copied:'Copied last session', sets:'sets',
+      todayL:'today', yesterday:'yesterday', daysAgo:'{n} days ago', twoDays:'2 days ago', lastWeek:'last week', weeksAgo:'{n} weeks ago',
+      myGym:'My Gym', newGym:'New gym name', add:'Add', added:'Added {n}',
+      signIn:'Sign in', account:'Account', accountSub:'Your log syncs across devices. It still works offline.',
+      email:'Email', pass:'Password (min 6)', createAccount:'Create account', signOut:'Sign out', language:'Language',
+      enterCreds:'Enter email and a password of 6+ characters', signingIn:'Signing in...', creating:'Creating account...',
+      confirmFirst:'Confirm your email first (check your inbox)', wrongCreds:'Wrong email or password',
+      checkEmail:'Check your email to confirm, then sign in.', signedIn:'Signed in', signedOut:'Signed out',
+      synced:'Synced {t}', syncedCloud:'Synced from cloud', offlineSync:'Offline, will sync later', restOk:'Rest done',
+      srWeight:'Weight {n} kilograms', srPin:'Pin {n}'
+    },
+    ar:{
+      appName:'Gym Log', all:'الكل', mu_chest:'صدر', mu_back:'ضهر', mu_shoulders:'كتف', mu_legs:'رجل',
+      thisWeek:'الأسبوع ده', nSets:'{n} سيت', oneSet:'سيت واحد', addMachine:'+ ضيف جهاز', addMachine2:'ضيف جهاز',
+      machSub:'اختار الجهاز بيشغّل إيه وبتحمّله إزاي.', machName:'اسم الجهاز', save:'احفظ', close:'اقفل',
+      typePin:'جهاز بدبوس', typeWeight:'أوزان أو حديد حر', nameNeeded:'اكتب اسم للجهاز',
+      notLogged:'لسه متسجلش', machines:'الأجهزة', lastTime:'آخر مرة', today:'النهاردة', nothingYet:'لسه مفيش',
+      addFirst:'سجّل أول سيت تحت', firstSession:'أول تمرينة', sameAgain:'زي المرة اللي فاتت', sameAgainSub:'{w} · {n}',
+      weight:'الوزن', kg:'كجم', pin:'دبوس', holdFaster:'دوس مطوّل على + أو - عشان تزيد أسرع', pinPos:'مكان الدبوس', optional:'اختياري',
+      tapPlate:'أو دوس على الشريحة في الصورة', reps:'العدّات', addSet:'+ ضيف سيت', setWeightFirst:'حدد الوزن الأول عشان تضيف سيت',
+      setSaved:'السيت {n} اتسجل', removeSet:'امسح السيت', lower:'أقل', higher:'أكتر', weightIn:'الوزن بالكيلو',
+      rest:'وقت الراحة', restSaved:'متسجل لكل جهاز', tapStart:'دوس عشان تبدأ', resting:'بتاخد راحة - دوس عشان توقّف',
+      paused:'واقف - دوس عشان تكمّل', restDone:'الراحة خلصت - دوس عشان تبدأ تاني', restOver:'الراحة خلصت - السيت الجاي',
+      yourLog:'السجل بتاعك', histEmpty:'لسه مفيش تمارين. سجّل أول سيت.', progress:'التقدم',
+      progCap:'أعلى وزن في كل تمرينة · آخر {n} تمرينة', trendNeed:'سجّل تمرينة كمان عشان يظهر تقدمك.',
+      pr:'أعلى رقم', newPr:'رقم قياسي جديد', addPhoto:'+ ضيف صورة', photoSaved:'الصورة اتحفظت', unfinished:'فيه سيت مش مكتمل: {x}',
+      resume:'كمّل', discard:'امسح', copied:'اتنسخت التمرينة اللي فاتت', sets:'سيت',
+      todayL:'النهاردة', yesterday:'إمبارح', daysAgo:'من {n} أيام', twoDays:'من يومين', lastWeek:'الأسبوع اللي فات', weeksAgo:'من {n} أسابيع',
+      myGym:'الجيم بتاعي', newGym:'اسم جيم جديد', add:'ضيف', added:'اتضاف {n}',
+      signIn:'سجّل دخول', account:'الحساب', accountSub:'سجلك بيتزامن على كل أجهزتك، وبيشتغل من غير نت كمان.',
+      email:'الإيميل', pass:'الباسورد (6 حروف على الأقل)', createAccount:'حساب جديد', signOut:'خروج', language:'اللغة',
+      enterCreds:'اكتب الإيميل وباسورد 6 حروف على الأقل', signingIn:'بنسجّل دخولك...', creating:'بنعمل الحساب...',
+      confirmFirst:'أكّد الإيميل الأول (بص في الإنبوكس)', wrongCreds:'الإيميل أو الباسورد غلط',
+      checkEmail:'بص على إيميلك وأكّد، وبعدين سجّل دخول.', signedIn:'تم تسجيل الدخول', signedOut:'تم تسجيل الخروج',
+      synced:'اتزامن {t}', syncedCloud:'اتزامن من السيرفر', offlineSync:'مفيش نت، هيتزامن بعدين', restOk:'الراحة خلصت',
+      srWeight:'الوزن {n} كيلو', srPin:'الدبوس {n}'
+    }
+  };
+  var LANG = 'en';
+  function t(k, v){
+    var s = (I18N[LANG] && I18N[LANG][k] != null) ? I18N[LANG][k] : (I18N.en[k] != null ? I18N.en[k] : k);
+    if(v){ Object.keys(v).forEach(function(n){ s = s.split('{'+n+'}').join(v[n]); }); }
+    return s;
+  }
+  function ML(mu){ return t('mu_'+mu); }
+  function pickLang(){
+    var l = null;
+    try { l = localStorage.getItem('gymlog.lang'); } catch(e){}
+    if(!l && state && state.lang) l = state.lang;
+    if(l === 'ar' || l === 'en') return l;
+    var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    for(var i=0;i<langs.length;i++){ if(String(langs[i]).toLowerCase().indexOf('ar') === 0) return 'ar'; }
+    return 'en';
+  }
+  function applyStatic(){
+    document.documentElement.lang = LANG;
+    document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function(el){ el.textContent = t(el.getAttribute('data-i18n')); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-ph]'), function(el){ el.placeholder = t(el.getAttribute('data-i18n-ph')); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-al]'), function(el){ el.setAttribute('aria-label', t(el.getAttribute('data-i18n-al'))); });
+    var mm = $('mMuscle'), mk = $('mKind');
+    if(mm){ mm.innerHTML = MUSCLE_ORDER.map(function(k){ return '<option value="'+k+'">'+ML(k)+'</option>'; }).join(''); }
+    if(mk){ mk.innerHTML = '<option value="pin">'+t('typePin')+'</option><option value="weight">'+t('typeWeight')+'</option>'; }
+  }
+  function setLang(l){
+    LANG = l; state.lang = l;
+    try { localStorage.setItem('gymlog.lang', l); } catch(e){}
+    applyStatic(); save(); render();
+    if(window.__glLang) window.__glLang();
+  }
+  function fmtN(n){ return String(Math.round(n*100)/100); }
+  function sv(s){ return s.w != null ? s.w : s.v; }
+  function unitOf(m, s){ return (m.kind === 'weight' || s.w != null) ? 'kg' : 'pin'; }
+  function valTxt(m, s){ return unitOf(m,s) === 'kg' ? fmtN(sv(s))+' '+t('kg') : t('pin')+' '+s.v; }
   function setDesc(m, s){
-    return m.kind === 'weight'
-      ? '<span>'+s.v+'</span> kg &times; '+s.r
-      : 'Pin <span>'+s.v+'</span> &times; '+s.r;
+    var kgv = unitOf(m,s) === 'kg';
+    var main = kgv ? '<span>'+fmtN(sv(s))+'</span> '+t('kg') : t('pin')+' <span>'+s.v+'</span>';
+    var extra = (kgv && m.kind === 'pin' && s.v != null) ? ' <small class="pn">'+t('pin')+' '+s.v+'</small>' : '';
+    return '<bdi>'+main+' &times; '+s.r+'</bdi>'+extra;
   }
   function sessionLine(m, s){
     var b = bestSet(s);
     if(!b) return '';
-    return s.sets.length + (s.sets.length === 1 ? ' set' : ' sets') + ' &middot; ' +
-      (m.kind === 'weight' ? '<b>'+b.v+'</b> kg' : 'Pin <b>'+b.v+'</b>') + ' &times; <b>'+b.r+'</b>';
+    return s.sets.length + ' ' + t('sets') + ' &middot; <b>'+valTxt(m,b)+'</b> &times; <b>'+b.r+'</b>';
   }
   var MUSCLE_ORDER = ['chest','back','shoulders','legs'];
   var MUSCLE_LABEL = {chest:'Chest', back:'Back', shoulders:'Shoulders', legs:'Legs'};
@@ -463,7 +685,7 @@
     $('view-machine').hidden = !isMachine;
     $('savebar').hidden = !isMachine;
     $('wrap').classList.toggle('home', !isMachine);
-    $('gymChip').textContent = gym().name;
+    $('gymChip').textContent = (gym().name === 'My Gym' ? t('myGym') : gym().name);
     if(isMachine) renderMachine(machine(route.mid));
     else renderHome();
     window.scrollTo(0,0);
@@ -477,8 +699,8 @@
       return state.machines.some(function(m){ return m.muscle === mu; });
     });
     if(homeTab !== 'all' && muscles.indexOf(homeTab) < 0) homeTab = 'all';
-    var tabs = [{id:'all', label:'All'}];
-    muscles.forEach(function(mu){ tabs.push({id:mu, label:MUSCLE_LABEL[mu]}); });
+    var tabs = [{id:'all', label:t('all')}];
+    muscles.forEach(function(mu){ tabs.push({id:mu, label:ML(mu)}); });
     $('tabs').innerHTML = tabs.map(function(t){
       return '<button class="tab'+(homeTab===t.id?' on':'')+'" data-t="'+t.id+'" type="button">'+esc(t.label)+'</button>';
     }).join('');
@@ -494,20 +716,19 @@
       if(m.photo){
         ph = '<img class="cover" src="'+photoSrc(m)+'" alt="'+esc(m.name)+'">';
       } else {
-        ph = '<img class="fbadge" src="'+badgeSrc(m)+'" alt="">'+
-             '<div class="fbhint">No photo yet</div>';
+        ph = '<div class="nphoto"><span class="nm">'+esc(m.name)+'</span><span class="ap">'+t('addPhoto')+'</span></div>';
       }
       var badge = '';
       var b = last ? bestSet(last) : null;
-      if(b) badge = '<div class="tb"><small>'+(m.kind==='weight'?'KG':'PIN')+'</small>'+b.v+'</div>';
+      if(b) badge = '<div class="tb"><small>'+(unitOf(m,b)==='kg'?t('kg'):t('pin'))+'</small>'+fmtN(sv(b))+'</div>';
       var sub;
       if(last){
-        sub = '<div class="tlast">'+(b ? '<b>'+(m.kind==='weight'?b.v+' kg':'Pin '+b.v)+'</b> &times;'+b.r+' ' : '')+
+        sub = '<div class="tlast">'+(b ? '<b>'+valTxt(m,b)+'</b> &times;'+b.r+' ' : '')+
               '<span class="ago">&middot; '+whenLabel(last.d)+'</span></div>';
       } else {
-        sub = '<div class="tnever">Not logged yet</div>';
+        sub = '<div class="tnever">'+t('notLogged')+'</div>';
       }
-      html += '<button class="tile" data-mid="'+m.id+'" type="button"><div class="ph">'+ph+badge+'</div>'+
+      html += '<button class="tile" data-mid="'+m.id+'" type="button"><div class="ph'+(m.photo?'':' np')+'">'+ph+badge+'</div>'+
               '<div class="tinfo"><div class="tname">'+esc(m.name)+'</div>'+sub+'</div></button>';
     });
     $('grid').innerHTML = html;
@@ -522,38 +743,52 @@
     var best = null;
     sessions(mid).forEach(function(s){
       var b = bestSet(s);
-      if(b && (!best || b.v > best.v || (b.v === best.v && b.r > best.r))) best = {v:b.v, r:b.r, d:s.d};
+      if(b && (!best || sv(b) > sv(best.s) || (sv(b) === sv(best.s) && b.r > best.s.r))) best = {s:b, d:s.d};
     });
     return best;
   }
 
   function renderPR(m){
+    var all = sessions(m.id), el = $('prLine');
+    if(all.length < 2){ el.hidden = true; return; }
     var pr = prFor(m.id);
-    var el = $('prLine');
-    if(!pr){ el.hidden = true; return; }
+    var isNew = pr.d === today();
     el.hidden = false;
-    el.textContent = 'PR ' + (m.kind === 'weight' ? pr.v + ' kg' : 'Pin ' + pr.v) + ' \u00d7' + pr.r + ' \u00b7 ' + whenLabel(pr.d);
+    el.textContent = (isNew ? t('newPr') : t('pr')) + ' ' + valTxt(m, pr.s) + ' \u00d7' + pr.s.r + ' \u00b7 ' + whenLabel(pr.d);
   }
 
   function renderProgress(m){
-    var arr = sessions(m.id).slice(-12);
-    var sec = $('progSec');
-    if(arr.length < 2){ sec.hidden = true; return; }
-    sec.hidden = false;
-    var vals = arr.map(function(s){ var b = bestSet(s); return b ? b.v : 0; });
-    var max = Math.max.apply(null, vals.concat([1]));
-    var W = 340, H = 120, pad = 6;
-    var bw = (W - pad*2) / vals.length;
-    var bars = '';
-    vals.forEach(function(v, i){
-      var h = Math.max(3, (v / max) * (H - 30));
-      var x = pad + i * bw + bw * 0.18;
-      var w = bw * 0.64;
-      var y = H - 10 - h;
-      bars += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3" fill="' + (v === max ? '#C9FA4B' : 'rgba(201,250,75,.28)') + '"/>';
+    var arr = sessions(m.id).slice(-20);
+    var svg = $('progChart');
+    if(arr.length < 2){
+      svg.style.display = 'none';
+      $('progCap').textContent = t('trendNeed');
+      return;
+    }
+    svg.style.display = '';
+    var rtl = LANG === 'ar';
+    var vals = arr.map(function(s){ var b = bestSet(s); return b ? sv(b) : 0; });
+    var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+    if(mx === mn){ mx += 1; mn = Math.max(0, mn - 1); }
+    var W = 340, H = 150, L = 38, R = 8, T = 14, B = 26;
+    var pw = W - L - R, ph = H - T - B;
+    function X(i){ var x = L + (arr.length === 1 ? pw/2 : i * pw/(arr.length-1)); return rtl ? W - x : x; }
+    function Y(v){ return T + ph - (v - mn) / (mx - mn) * ph; }
+    var pts = vals.map(function(v,i){ return X(i).toFixed(1)+','+Y(v).toFixed(1); });
+    var anchor = rtl ? 'start' : 'end', ax = rtl ? W - L + 6 : L - 6;
+    var g = '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(mx)+'" y2="'+Y(mx)+'" stroke="#24272E"/>'+
+            '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(mn)+'" y2="'+Y(mn)+'" stroke="#24272E"/>'+
+            '<text x="'+ax+'" y="'+(Y(mx)+4)+'" text-anchor="'+anchor+'" font-size="11" fill="#A9AFBB">'+fmtN(mx)+'</text>'+
+            '<text x="'+ax+'" y="'+(Y(mn)+4)+'" text-anchor="'+anchor+'" font-size="11" fill="#A9AFBB">'+fmtN(mn)+'</text>';
+    g += '<polyline points="'+pts.join(' ')+'" fill="none" stroke="#D6FF3C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+    vals.forEach(function(v,i){
+      g += '<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="'+(v===Math.max.apply(null,vals)?5:3.5)+'" fill="'+(i===vals.length-1||v===Math.max.apply(null,vals)?'#D6FF3C':'#0E0F12')+'" stroke="#D6FF3C" stroke-width="2"/>';
     });
-    $('progChart').innerHTML = bars;
-    $('progCap').textContent = 'Best ' + (m.kind === 'weight' ? 'weight (kg)' : 'pin') + ' per session \u00b7 last ' + vals.length + ' sessions';
+    var d0 = fmtDate(arr[0].d).replace(/^[^,\u060c]*[,\u060c]\s*/,''), d1 = fmtDate(arr[arr.length-1].d).replace(/^[^,\u060c]*[,\u060c]\s*/,'');
+    g += '<text x="'+X(0)+'" y="'+(H-6)+'" text-anchor="'+(rtl?'end':'start')+'" font-size="11" fill="#A9AFBB">'+d0+'</text>'+
+         '<text x="'+X(arr.length-1)+'" y="'+(H-6)+'" text-anchor="'+(rtl?'start':'end')+'" font-size="11" fill="#A9AFBB">'+d1+'</text>';
+    svg.innerHTML = g;
+    $('progCap').textContent = t('progCap',{n:arr.length});
   }
 
   /* ================= weekly volume (M6) ================= */
@@ -573,21 +808,32 @@
     var max = Math.max.apply(null, keys.map(function(k){ return per[k]; }));
     $('volRows').innerHTML = keys.map(function(k){
       var pct = Math.round(per[k] / max * 100);
-      return '<div class="vrow"><span class="vn">' + MUSCLE_LABEL[k] + '</span>' +
+      return '<div class="vrow"><span class="vn">' + ML(k) + '</span>' +
         '<span class="vbar"><span class="vfill" style="width:' + pct + '%"></span></span>' +
-        '<span class="vc">' + per[k] + ' sets</span></div>';
+        '<span class="vc">' + t('nSets',{n:per[k]}) + '</span></div>';
     }).join('');
   }
 
   /* ================= rest timer (M2) ================= */
-  var rest = { left:90, dur:90, run:false, tick:null };
+  var rest = { left:90, dur:90, run:false, tick:null, end:0, done:false, lock:null };
 
   function fmtSec(s){ var m = Math.floor(s/60), ss = s%60; return m + ':' + (ss<10?'0':'') + ss; }
+  var restM = null;
+  function wake(on){
+    try {
+      if(on && navigator.wakeLock){ navigator.wakeLock.request('screen').then(function(l){ rest.lock = l; }).catch(function(){}); }
+      else if(!on && rest.lock){ rest.lock.release(); rest.lock = null; }
+    } catch(e){}
+  }
+  document.addEventListener('visibilitychange', function(){
+    if(rest.run && restM){ tickRest(restM); if(!document.hidden) wake(true); }
+  });
 
   function renderRest(m){
     $('restTime').textContent = fmtSec(rest.left);
     $('restBig').classList.toggle('run', rest.run);
-    $('restState').textContent = rest.run ? 'resting - tap to pause' : (rest.left < rest.dur ? 'paused - tap to resume' : 'tap to start');
+    $('restBig').classList.toggle('done', rest.done && !rest.run);
+    $('restState').textContent = rest.run ? t('resting') : (rest.done ? t('restDone') : (rest.left < rest.dur ? t('paused') : t('tapStart')));
     var box = $('rpresets'); box.innerHTML = '';
     [60,90,120,180].forEach(function(sec){
       var b = document.createElement('button');
@@ -595,48 +841,62 @@
       b.type = 'button';
       b.textContent = fmtSec(sec);
       b.onclick = function(){
-        m.rest = sec; rest.dur = sec; rest.left = sec;
+        m.rest = sec; rest.dur = sec; rest.left = sec; rest.done = false;
+        if(rest.run) rest.end = Date.now() + sec*1000;
         save(); renderRest(m);
       };
       box.appendChild(b);
     });
   }
 
+  function finishRest(m){
+    rest.run = false; rest.done = true;
+    if(rest.tick){ clearInterval(rest.tick); rest.tick = null; }
+    rest.left = rest.dur;
+    wake(false);
+    renderRest(m);
+    toast(t('restOver'));
+    try { if(navigator.vibrate) navigator.vibrate([200,80,200,80,200]); } catch(e){}
+  }
+  function tickRest(m){
+    rest.left = Math.max(0, Math.ceil((rest.end - Date.now())/1000));
+    if(rest.left <= 0) finishRest(m);
+    else $('restTime').textContent = fmtSec(rest.left);
+  }
+
   function restToggle(m){
+    restM = m;
     if(rest.run){
-      rest.run = false;
-      if(rest.tick){ clearInterval(rest.tick); rest.tick = null; }
+      tickRest(m);
+      if(rest.run){
+        rest.run = false;
+        if(rest.tick){ clearInterval(rest.tick); rest.tick = null; }
+        wake(false);
+      }
     } else {
-      if(rest.left <= 0) rest.left = rest.dur;
+      if(rest.left <= 0 || rest.done) rest.left = rest.dur;
+      rest.done = false;
+      rest.end = Date.now() + rest.left*1000;
       rest.run = true;
+      wake(true);
       if(rest.tick) clearInterval(rest.tick);
-      rest.tick = setInterval(function(){
-        rest.left--;
-        if(rest.left <= 0){
-          rest.run = false;
-          clearInterval(rest.tick); rest.tick = null;
-          rest.left = rest.dur;
-          renderRest(m);
-          toast('Rest over - next set');
-          try { if(navigator.vibrate) navigator.vibrate([120,60,120]); } catch(e){}
-        } else {
-          $('restTime').textContent = fmtSec(rest.left);
-        }
-      }, 1000);
+      rest.tick = setInterval(function(){ tickRest(m); }, 250);
     }
     renderRest(m);
   }
 
   function restInit(m){
+    restM = m;
     if(rest.tick){ clearInterval(rest.tick); rest.tick = null; }
-    rest.run = false;
+    wake(false);
+    rest.run = false; rest.done = false;
     rest.dur = m.rest || 90;
     rest.left = rest.dur;
   }
 
   function restRestart(m){
-    rest.left = rest.dur;
-    if(rest.run){ $('restTime').textContent = fmtSec(rest.left); }
+    rest.done = false; rest.left = rest.dur;
+    if(rest.run){ rest.end = Date.now() + rest.dur*1000; $('restTime').textContent = fmtSec(rest.left); renderRest(m); }
     else restToggle(m);
   }
 
@@ -659,12 +919,27 @@
   }
 
   /* ================= machine ================= */
-  var draft = null; /* {v, r, sets:[{v,r}]} */
-
-  function initDraft(m){
-    var ex = todaySession(m.id);
-    draft = { v:null, r:null, sets: ex ? ex.sets.map(function(s){ return {v:s.v, r:s.r}; }) : [] };
+  var draft = null; /* {w, v, r, sets:[{v,w?,r}]} */
+  function copySet(x){ var o = {v:x.v, r:x.r}; if(x.w != null) o.w = x.w; return o; }
+  function DKEY(mid){ return 'gymlog.draft.' + key(mid); }
+  function readDraft(mid){ try { return JSON.parse(localStorage.getItem(DKEY(mid)) || 'null'); } catch(e){ return null; } }
+  function writeDraft(m){ try { localStorage.setItem(DKEY(m.id), JSON.stringify({w:draft.w, v:draft.v, r:draft.r})); } catch(e){} }
+  function clearDraft(m){ try { localStorage.removeItem(DKEY(m.id)); } catch(e){} }
+  function kgOf(m, x){ return m.kind === 'weight' ? x.v : (x.w != null ? x.w : null); }
+  function baseSet(m){
+    var b = todaySession(m.id) || lastSession(m.id);
+    return (b && b.sets.length) ? b.sets[b.sets.length-1] : null;
   }
+  function initDraft(m){
+    var ex = todaySession(m.id), b = baseSet(m);
+    draft = {
+      w: b ? kgOf(m, b) : null,
+      v: (m.kind === 'pin' && b && b.v != null) ? b.v : null,
+      r: b ? b.r : 10,
+      sets: ex ? ex.sets.map(copySet) : []
+    };
+  }
+  function sr(msg){ $('sr').textContent = msg; }
 
   function plateY(m, i){
     if(m.pin && m.pin.holes) return m.pin.holes[i-1];
@@ -677,11 +952,11 @@
     if(!m.pin || m.kind !== 'pin') return g;
     var hx = m.pin.x;
     g += '<g id="pinG">'+
-         '<rect x="'+(hx-30)+'" y="-4" width="48" height="8" rx="4" fill="#C9FA4B"/>'+
-         '<rect x="'+(hx-30)+'" y="3" width="48" height="4" rx="2" fill="#0A0E13" opacity=".18"/>'+
-         '<rect x="'+(hx-84)+'" y="-13" width="56" height="26" rx="13" fill="#C9FA4B"/>'+
-         '<rect x="'+(hx-84)+'" y="6" width="56" height="7" rx="3.5" fill="#0A0E13" opacity=".15"/>'+
-         '<text id="pinTxt" x="'+(hx-56)+'" y="4.5" text-anchor="middle" font-size="14" font-weight="800" fill="#0A0E13" font-family="system-ui,sans-serif"></text></g>';
+         '<rect x="'+(hx-30)+'" y="-4" width="48" height="8" rx="4" fill="#D6FF3C"/>'+
+         '<rect x="'+(hx-30)+'" y="3" width="48" height="4" rx="2" fill="#0E0F12" opacity=".18"/>'+
+         '<rect x="'+(hx-84)+'" y="-13" width="56" height="26" rx="13" fill="#D6FF3C"/>'+
+         '<rect x="'+(hx-84)+'" y="6" width="56" height="7" rx="3.5" fill="#0E0F12" opacity=".15"/>'+
+         '<text id="pinTxt" x="'+(hx-56)+'" y="4.5" text-anchor="middle" font-size="14" font-weight="800" fill="#0E0F12" font-family="system-ui,sans-serif"></text></g>';
     for(i=1;i<=N;i++){
       var step = m.pin.holes ? (i>1 ? m.pin.holes[i-1]-m.pin.holes[i-2] : 24.6) : m.pin.step;
       g += '<rect class="hot" data-i="'+i+'" x="'+(hx-130)+'" y="'+(plateY(m,i)-step/2)+'" width="206" height="'+step+'" fill="transparent"/>';
@@ -689,193 +964,260 @@
     return g;
   }
 
+  function addPhoto(m, file){
+    var fr = new FileReader();
+    fr.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var sc = Math.min(1, 720/Math.max(img.width, img.height));
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.width*sc); c.height = Math.round(img.height*sc);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        m.photo = c.toDataURL('image/jpeg', 0.72);
+        save(); render(); toast(t('photoSaved'));
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
+
   function renderHero(m){
     var h = $('hero');
     if(m.photo){
-      h.className = 'hero';
+      var hasArt = !!(m.pin && m.kind === 'pin');
+      h.className = 'hero photo' + (hasArt ? '' : ' cover');
       h.innerHTML =
-        '<img class="photo" src="'+photoSrc(m)+'" alt="'+esc(m.name)+'">'+
-        '<svg id="art" class="ov" viewBox="0 0 900 900" preserveAspectRatio="none"></svg>'+
-        '<div class="tag"><span class="n">'+esc(m.name)+'</span><span class="m">'+MUSCLE_LABEL[m.muscle]+'</span></div>'+
-        '<img class="badge" src="'+badgeSrc(m)+'" alt="Target muscle: '+m.muscle+'">';
-      $('art').innerHTML = art(m);
-      $('art').addEventListener('click', function(e){
-        var t = e.target;
-        if(t && t.classList && t.classList.contains('hot')){
-          draft.v = +t.getAttribute('data-i');
-          paintMachine(m);
-        }
-      });
+        '<div class="hin"'+(hasArt ? ' style="margin-top:-45%"' : '')+'><img class="photo" src="'+photoSrc(m)+'" alt="'+esc(m.name)+'">'+
+        (hasArt ? '<svg id="art" class="ov" viewBox="0 0 900 900" preserveAspectRatio="none"></svg>' : '')+'</div>'+
+        '<div class="tag"><span class="n">'+esc(m.name)+'</span><span class="m">'+ML(m.muscle)+'</span></div>';
+      if(hasArt){
+        $('art').innerHTML = art(m);
+        $('art').addEventListener('click', function(e){
+          var tg = e.target;
+          if(tg && tg.classList && tg.classList.contains('hot')){
+            draft.v = +tg.getAttribute('data-i');
+            writeDraft(m); paintMachine(m);
+          }
+        });
+      }
     } else {
       h.className = 'hero placeholder';
       h.innerHTML =
-        '<img class="bigbadge" src="'+badgeSrc(m)+'" alt="">'+
-        '<div class="tag"><span class="n">'+esc(m.name)+'</span><span class="m">'+MUSCLE_FIX(m.muscle)+'</span></div>'+
-        '<img class="badge" src="'+badgeSrc(m)+'" alt="">';
+        '<div class="nophoto"><div class="nm">'+esc(m.name)+'</div><div class="mu">'+ML(m.muscle)+'</div></div>'+
+        '<label class="addphoto">'+t('addPhoto')+'<input type="file" accept="image/*" id="photoIn"></label>';
+      $('photoIn').onchange = function(){ if(this.files && this.files[0]) addPhoto(m, this.files[0]); };
     }
   }
-  function MUSCLE_FIX(mu){ return MUSCLE_LABEL[mu] || mu; }
+
+  function hold(btn, fn){
+    var tm = null, iv = null, n = 0;
+    function stop(){ clearTimeout(tm); clearInterval(iv); tm = iv = null; }
+    btn.onpointerdown = function(e){
+      e.preventDefault(); n = 0; fn(1);
+      tm = setTimeout(function(){ iv = setInterval(function(){ n++; fn(n > 10 ? 5 : (n > 5 ? 2 : 1)); }, 110); }, 420);
+    };
+    btn.onpointerup = stop; btn.onpointerleave = stop; btn.onpointercancel = stop;
+    btn.onkeydown = function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fn(1); } };
+    btn.onclick = null;
+  }
+
+  function stepW(m, d){
+    var step = m.step || 2.5;
+    var cur = draft.w == null ? 0 : draft.w;
+    draft.w = Math.max(0, Math.min(500, Math.round((cur + d*step)*100)/100));
+    if(draft.r == null) draft.r = 10;
+    writeDraft(m); paintMachine(m);
+  }
+  function stepPin(m, d){
+    var max = m.maxPin || 20, cur = draft.v == null ? 0 : draft.v;
+    draft.v = Math.max(1, Math.min(max, cur + d));
+    writeDraft(m); paintMachine(m);
+  }
+
+  function persistSets(m){
+    var tdy = today();
+    var arr = state.logs[key(m.id)] || (state.logs[key(m.id)] = []);
+    var i = arr.findIndex(function(x){ return x.d === tdy; });
+    if(!draft.sets.length){ if(i >= 0) arr.splice(i, 1); }
+    else {
+      var rec = {d:tdy, sets:draft.sets.map(copySet)};
+      if(i >= 0) arr[i] = rec; else arr.push(rec);
+    }
+    save();
+  }
+
+  function addSetNow(m){
+    if(draft.w == null) return;
+    var r = draft.r == null ? 10 : draft.r;
+    draft.sets.push(m.kind === 'weight' ? {v:draft.w, r:r} : {v:draft.v, w:draft.w, r:r});
+    persistSets(m);
+    clearDraft(m);
+    $('draftBar').hidden = true;
+    restRestart(m);
+    paintMachine(m);
+    toast(t('setSaved',{n:draft.sets.length}));
+  }
 
   function renderMachine(m){
     initDraft(m);
     renderHero(m);
-    $('valLabel').textContent = m.kind === 'weight' ? 'Weight' : 'Pin position';
-    $('valHint').textContent = (m.kind === 'pin' && m.photo && m.pin) ? 'tap the plate on the machine' : '';
-    $('valUnit').textContent = m.kind === 'weight' ? 'kg' : 'pin';
-    $('minus').onclick = function(){ nudge(m, -1); };
-    $('plus').onclick = function(){ nudge(m, +1); };
+    var isPin = m.kind === 'pin';
+    $('pinRow').hidden = !isPin;
+    $('pinHint').textContent = (isPin && m.photo && m.pin) ? t('tapPlate') : '';
+    hold($('minus'), function(k){ stepW(m, -k); });
+    hold($('plus'), function(k){ stepW(m, +k); });
+    hold($('pminus'), function(k){ stepPin(m, -1); });
+    hold($('pplus'), function(k){ stepPin(m, +1); });
+    var wv = $('wVal');
+    wv.onchange = function(){
+      var n = parseFloat(String(wv.value).replace(',', '.'));
+      draft.w = isNaN(n) ? null : Math.max(0, Math.min(500, n));
+      writeDraft(m); paintMachine(m);
+    };
+    wv.onfocus = function(){ try { wv.select(); } catch(e){} };
+    /* same again: copy last session into today */
     $('again').onclick = function(){
-      var last = lastSession(m.id);
+      var last = lastBefore(m.id);
       if(!last) return;
-      draft.sets = last.sets.map(function(s){ return {v:s.v, r:s.r}; });
-      var b = bestSet(last);
-      if(b){ draft.v = b.v; draft.r = b.r; }
+      draft.sets = last.sets.map(copySet);
+      persistSets(m);
+      var b = last.sets[last.sets.length-1];
+      draft.w = kgOf(m, b); draft.v = isPin ? b.v : null; draft.r = b.r;
+      clearDraft(m);
       paintMachine(m);
-      toast('Copied last session');
+      toast(t('copied'));
     };
-    $('addSet').onclick = function(){
-      if(draft.v == null || draft.r == null) return;
-      draft.sets.push({v:draft.v, r:draft.r});
-      restRestart(m);
-      paintMachine(m);
-    };
-    $('save').onclick = function(){ saveSession(m); };
+    $('save').onclick = function(){ addSetNow(m); };
+    /* unfinished set from a previous visit */
+    var sd = readDraft(m.id), bar = $('draftBar');
+    var differs = sd && (sd.w !== draft.w || sd.v !== draft.v || sd.r !== draft.r) && sd.w != null;
+    bar.hidden = !differs;
+    if(differs){
+      $('draftTxt').textContent = t('unfinished',{x: fmtN(sd.w)+' '+t('kg')+' \u00d7 '+sd.r+(sd.v!=null?' · '+t('pin')+' '+sd.v:'')});
+      $('draftResume').onclick = function(){ draft.w = sd.w; draft.v = sd.v; draft.r = sd.r; bar.hidden = true; paintMachine(m); };
+      $('draftDiscard').onclick = function(){ clearDraft(m); bar.hidden = true; };
+    }
     restInit(m);
     renderRest(m);
-    renderPR(m);
-    renderProgress(m);
     $('restBig').onclick = function(){ restToggle(m); };
     paintMachine(m);
   }
-
-  function nudge(m, d){
-    if(draft.v == null){ draft.v = m.kind === 'weight' ? (m.step*4) : 1; }
-    else {
-      var step = m.kind === 'weight' ? (m.step || 5) : 1;
-      var max = m.kind === 'weight' ? 400 : (m.maxPin || 20);
-      draft.v = Math.max(m.kind==='weight'?step:1, Math.min(max, draft.v + d*step));
-    }
-    if(draft.r == null) draft.r = 10;
-    paintMachine(m);
+  function lastBefore(mid){
+    var tdy = today(), arr = sessions(mid).filter(function(x){ return x.d < tdy; });
+    return arr.length ? arr[arr.length-1] : null;
   }
 
   function paintMachine(m){
-    /* hero pin */
-    var g = $('pinG'), t = $('pinTxt');
+    var g = $('pinG'), tx = $('pinTxt');
     if(g){
       if(draft.v == null || m.kind !== 'pin'){ g.style.display = 'none'; }
-      else { g.style.display=''; g.setAttribute('transform','translate(0,'+plateY(m,draft.v)+')'); }
+      else { g.style.display = ''; g.setAttribute('transform','translate(0,'+plateY(m,draft.v)+')'); }
     }
-    if(t && draft.v != null && m.kind === 'pin') t.textContent = String(draft.v);
-    /* stepper */
-    $('pinVal').textContent = draft.v == null ? '-' : String(draft.v);
-    $('minus').disabled = false; $('plus').disabled = false;
+    if(tx && draft.v != null && m.kind === 'pin') tx.textContent = String(draft.v);
+    var wv = $('wVal');
+    if(document.activeElement !== wv) wv.value = draft.w == null ? '' : fmtN(draft.w);
+    $('pVal').textContent = draft.v == null ? '-' : String(draft.v);
+    if(draft.w != null) sr(t('srWeight',{n:fmtN(draft.w)}));
     /* reps */
     var box = $('reps'); box.innerHTML = '';
     [6,8,10,12,15].forEach(function(r){
       var b = document.createElement('button');
       b.className = 'rep' + (r === draft.r ? ' on' : '');
       b.type = 'button'; b.textContent = String(r);
-      b.onclick = function(){ draft.r = r; paintMachine(m); };
+      b.setAttribute('aria-pressed', r === draft.r ? 'true' : 'false');
+      b.onclick = function(){ draft.r = r; writeDraft(m); paintMachine(m); };
       box.appendChild(b);
     });
-    /* sets list */
+    /* today's sets (saved as you add them) */
     var sh = '';
-    draft.sets.forEach(function(s, i){
+    draft.sets.forEach(function(x, i){
       sh += '<div class="setrow"><span class="n">'+(i+1)+'</span>'+
-            '<span class="desc">'+setDesc(m,s)+'</span>'+
-            '<button class="x" data-i="'+i+'" type="button" aria-label="Remove set">&times;</button></div>';
+            '<span class="desc">'+setDesc(m,x)+'</span>'+
+            '<button class="x" data-i="'+i+'" type="button" aria-label="'+t('removeSet')+'">&times;</button></div>';
     });
     $('sets').innerHTML = sh;
     Array.prototype.forEach.call(document.querySelectorAll('.setrow .x'), function(el){
       el.onclick = function(){
         draft.sets.splice(+el.getAttribute('data-i'), 1);
+        persistSets(m);
         paintMachine(m);
       };
     });
-    /* add-set button */
-    var as = $('addSet');
-    var ready = draft.v != null && draft.r != null;
-    as.classList.toggle('ready', ready);
-    as.textContent = ready
-      ? '+ Add set: ' + (m.kind==='weight' ? draft.v+' kg' : 'Pin '+draft.v) + ' \u00D7 ' + draft.r
-      : 'Pick ' + (m.kind==='weight' ? 'weight' : 'pin') + ' + reps to add a set';
-    /* last time card */
+    /* the one add-set action */
+    var btn = $('save'), ready = draft.w != null;
+    btn.disabled = !ready;
+    btn.classList.toggle('done', !ready);
+    btn.textContent = ready
+      ? t('addSet') + ' \u00b7 ' + fmtN(draft.w) + ' ' + t('kg') + ' \u00d7 ' + (draft.r == null ? 10 : draft.r)
+      : t('setWeightFirst');
     paintLast(m);
-    /* save button */
-    paintSave(m);
-    /* history */
+    paintAgain(m);
+    renderPR(m);
+    renderProgress(m);
     paintHist(m);
   }
 
+  function paintAgain(m){
+    var last = lastBefore(m.id), b = $('again');
+    if(!last || draft.sets.length){ b.hidden = true; return; }
+    var bs = bestSet(last);
+    b.hidden = false;
+    b.textContent = t('sameAgain') + ' \u00b7 ' + valTxt(m, bs) + ' \u00d7 ' + bs.r + ' \u00b7 ' + t('nSets',{n:last.sets.length});
+  }
+
   function paintLast(m){
-    var ex = todaySession(m.id), last = lastSession(m.id);
-    var base = ex || last;
-    if(!base){
-      $('lastK').textContent = 'Last time';
-      $('lastV').textContent = 'Nothing yet';
-      $('lastWhen').textContent = 'Add your first set below';
-      $('again').style.display = 'none';
+    var last = lastBefore(m.id);
+    if(!last){
+      var ex = todaySession(m.id);
+      $('lastK').textContent = t('lastTime');
+      $('lastV').textContent = ex ? t('firstSession') : t('nothingYet');
+      $('lastWhen').textContent = ex ? t('todayL') : t('addFirst');
       return;
     }
-    $('again').style.display = '';
-    var b = bestSet(base);
-    $('lastK').textContent = ex ? 'Saved today' : 'Last time';
-    $('lastV').innerHTML = (m.kind==='weight' ? '<span>'+b.v+'</span> kg' : 'Pin <span>'+b.v+'</span>') +
-      ' &middot; '+base.sets.length+'&times;'+b.r;
-    $('lastWhen').textContent = ex ? 'Tap save to update' : (whenLabel(base.d)+' · '+fmtDate(base.d));
-  }
-
-  function paintSave(m){
-    var ex = todaySession(m.id);
-    var btn = $('save');
-    if(!draft.sets.length){
-      btn.textContent = 'Add a set first';
-      btn.classList.add('done');
-      return;
-    }
-    var same = ex && JSON.stringify(ex.sets) === JSON.stringify(draft.sets);
-    if(same){ btn.textContent = 'Saved today \u2713'; btn.classList.add('done'); }
-    else if(ex){ btn.textContent = 'Update today ('+draft.sets.length+(draft.sets.length===1?' set':' sets')+')'; btn.classList.remove('done'); }
-    else { btn.textContent = 'Save today ('+draft.sets.length+(draft.sets.length===1?' set':' sets')+')'; btn.classList.remove('done'); }
-  }
-
-  function saveSession(m){
-    if(!draft.sets.length) return;
-    var t = today();
-    var arr = state.logs[key(m.id)] || (state.logs[key(m.id)] = []);
-    var i = arr.findIndex(function(s){ return s.d === t; });
-    var rec = {d:t, sets:draft.sets.map(function(s){ return {v:s.v, r:s.r}; })};
-    if(i >= 0) arr[i] = rec; else arr.push(rec);
-    save();
-    paintMachine(m);
-    toast('Saved');
+    var b = bestSet(last);
+    $('lastK').textContent = t('lastTime');
+    $('lastV').innerHTML = '<bdi>' + (unitOf(m,b)==='kg' ? '<span>'+fmtN(sv(b))+'</span> '+t('kg') : t('pin')+' <span>'+b.v+'</span>') +
+      ' &middot; ' + last.sets.length + '&times;' + b.r + '</bdi>';
+    $('lastWhen').textContent = whenLabel(last.d) + ' \u00b7 ' + fmtDate(last.d);
   }
 
   function paintHist(m){
-    var arr = sessions(m.id).slice(-8).reverse();
-    if(!arr.length){
-      $('hist').innerHTML = '<div class="empty">No sessions yet. Today is the first one.</div>';
+    var all = sessions(m.id);
+    if(!all.length){
+      $('hist').innerHTML = '<div class="empty">'+t('histEmpty')+'</div>';
       return;
     }
     var html = '';
-    arr.forEach(function(s, i){
-      var b = bestSet(s);
-      var prevBest = null;
-      var idx = sessions(m.id).length - 1 - i;
-      for(var j = idx-1; j >= 0; j--){ prevBest = bestSet(sessions(m.id)[j]); break; }
+    all.slice(-30).reverse().forEach(function(s){
+      var idx = all.indexOf(s), b = bestSet(s), prev = idx > 0 ? bestSet(all[idx-1]) : null;
       var dl = '';
-      if(prevBest && b){
-        var dv = b.v - prevBest.v;
-        if(dv > 0) dl = '<span class="dl up">+'+dv+(m.kind==='weight'?' kg':' pin')+'</span>';
-        else if(dv < 0) dl = '<span class="dl down">'+dv+(m.kind==='weight'?' kg':' pin')+'</span>';
-        else dl = '<span class="dl">same</span>';
+      if(prev && b && unitOf(m,b) === unitOf(m,prev)){
+        var dv = Math.round((sv(b) - sv(prev))*100)/100;
+        if(dv > 0) dl = '<span class="dl up">+'+fmtN(dv)+' '+(unitOf(m,b)==='kg'?t('kg'):t('pin'))+'</span>';
+        else if(dv < 0) dl = '<span class="dl">'+fmtN(dv)+' '+(unitOf(m,b)==='kg'?t('kg'):t('pin'))+'</span>';
       }
-      html += '<div class="hrow"><span class="d">'+fmtDate(s.d)+'</span>'+
-              '<span class="s">'+s.sets.length+' sets &middot; '+(m.kind==='weight'?'<b>'+b.v+' kg</b>':'Pin <b>'+b.v+'</b>')+' &times; '+b.r+'</span>'+dl+'</div>';
+      var chips = s.sets.map(function(x){ return '<span class="chip">'+(unitOf(m,x)==='kg'?fmtN(sv(x)):'P'+x.v)+'&times;'+x.r+'</span>'; }).join('');
+      html += '<div class="hrow2"><div class="top"><span class="d">'+(s.d === today() ? t('today') : fmtDate(s.d))+'</span>'+dl+'</div><div class="chips">'+chips+'</div></div>';
     });
     $('hist').innerHTML = html;
   }
+
+  /* ================= add machine ================= */
+  function openMachBox(){ $('mName').value = ''; $('mMsg').textContent = ''; $('machBox').hidden = false; }
+  $('addMachine').onclick = openMachBox;
+  $('mClose').onclick = function(){ $('machBox').hidden = true; };
+  $('mSave').onclick = function(){
+    var nm = $('mName').value.trim();
+    if(!nm){ $('mMsg').textContent = t('nameNeeded'); return; }
+    var id = 'm' + Date.now().toString(36);
+    var kind = $('mKind').value;
+    var m = {id:id, name:nm, muscle:$('mMuscle').value, kind:kind, photo:null, pin:null, rest:90};
+    if(kind === 'pin') m.maxPin = 20; else m.step = 2.5;
+    state.machines.push(m);
+    save();
+    $('machBox').hidden = true;
+    go('#/m/' + encodeURIComponent(id));
+  };
 
   /* ================= boot ================= */
   $('brandHome').onclick = function(){ go('#/'); };
@@ -893,14 +1235,14 @@
     save();
     $('gymMenu').hidden = true;
     render();
-    toast('Added ' + v);
+    toast(t('added',{n:v}));
   };
   document.addEventListener('click', function(e){
     var menu = $('gymMenu');
     if(!menu.hidden && !menu.contains(e.target) && e.target !== $('gymChip')) menu.hidden = true;
   });
   $('backHome').onclick = function(){ go('#/'); };
-  $('date').textContent = new Date().toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'});
+  window.__gl = { get:function(){ return state; }, replace:function(st){ state = st; if(st && st.lang && st.lang !== LANG){ LANG = st.lang; try{ localStorage.setItem('gymlog.lang', LANG); }catch(e){} applyStatic(); } try{ if(store) store.setItem(KEY2, JSON.stringify(state)); }catch(e){} render(); }, toast:toast, t:t, setLang:setLang, lang:function(){ return LANG; } };
 
   /* demo seeding for screenshots: ?demo=1 */
   (function demo(){
@@ -920,11 +1262,132 @@
       var p = q.get('pin');
       if(p){ location.hash = '#/m/pec-deck'; }
       render();
-      if(p && route.mid === 'pec-deck'){ draft.v = +p; draft.r = 10; paintMachine(machine('pec-deck')); }
+      if(p && route.mid === 'pec-deck'){ draft.v = +p; draft.r = 10; draft.w = 40; paintMachine(machine('pec-deck')); }
     } catch(e){}
   })();
 
+  LANG = pickLang(); applyStatic();
   render();
+})();
+</script>
+<style>
+.modal{position:fixed;inset:0;z-index:50;background:rgba(8,9,11,.82);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.modal[hidden]{display:none}
+.modal .card{width:100%;max-width:340px;background:#16181D;border:1px solid #24272E;border-radius:18px;padding:22px;color:#F4F5F7}
+.modal h2{margin:0 0 4px;font-size:21px;font-family:"Changa","IBM Plex Sans Arabic",sans-serif}
+.modal p{margin:0 0 14px;color:#A9AFBB;font-size:13.5px;line-height:1.5}
+.modal input,.modal select{width:100%;box-sizing:border-box;margin:0 0 10px;padding:12px;min-height:48px;border-radius:10px;border:1px solid #2A2D35;background:#0E0F12;color:#F4F5F7;font-size:16px;font-family:inherit}
+.modal button{width:100%;min-height:48px;padding:12px;border-radius:10px;border:0;font-size:15px;font-weight:700;margin:0 0 8px;cursor:pointer;font-family:inherit}
+.modal .pri{background:#D6FF3C;color:#0E0F12}
+.modal .sec{background:#1E2127;color:#F4F5F7}
+.modal .msg{min-height:18px;font-size:13.5px;color:#FFB4AE;margin:0 0 8px}
+</style>
+<div id="authBox" class="modal" hidden><div class="card">
+ <h2 id="authTitle" data-i18n="signIn">Sign in</h2>
+ <p data-i18n="accountSub">Your log syncs across devices. It still works offline.</p>
+ <div class="langrow" role="group" aria-label="Language">
+  <button class="sec" id="langEn" type="button">English</button>
+  <button class="sec" id="langAr" type="button">عربي</button>
+ </div>
+ <div id="authForm">
+  <input id="authEmail" type="email" data-i18n-ph="email" autocomplete="email">
+  <input id="authPass" type="password" data-i18n-ph="pass" autocomplete="current-password">
+  <div id="authMsg" class="msg" aria-live="polite"></div>
+  <button class="pri" id="authIn" type="button" data-i18n="signIn">Sign in</button>
+  <button class="sec" id="authUp" type="button" data-i18n="createAccount">Create account</button>
+ </div>
+ <div id="authOut" hidden>
+  <div id="authWho" style="margin:0 0 12px;font-size:14px"></div>
+  <div id="authSync" style="margin:0 0 12px;font-size:13px;color:#A9AFBB" aria-live="polite"></div>
+  <button class="sec" id="authSignOut" type="button" data-i18n="signOut">Sign out</button>
+ </div>
+ <button class="sec" id="authClose" type="button" data-i18n="close">Close</button>
+</div></div>
+<script>
+(function(){
+  "use strict";
+  var URL_='https://ounpnthdxpbnyxfiwvsa.supabase.co', KEY='sb_publishable_OnhRtyaUazhnpuaaBPAoQA_Ho0elK_A';
+  var AK='gymlog.auth', SK='gymlog.sync';
+  function $(i){return document.getElementById(i);}
+  function T(k,v){return window.__gl.t(k,v);}
+  function lsg(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
+  function lss(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  var auth=lsg(AK), timer=null, pushing=false, syncing=false, lastSync='';
+  function req(path,opt){
+    opt=opt||{}; var h={apikey:KEY,'Content-Type':'application/json'};
+    if(opt.tok) h.Authorization='Bearer '+opt.tok;
+    if(opt.prefer) h.Prefer=opt.prefer;
+    return fetch(URL_+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined}).then(function(r){
+      return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null;}catch(e){} if(!r.ok){var er=new Error((j&&(j.msg||j.message||j.error_description))||('HTTP '+r.status));er.status=r.status;throw er;} return j;});
+    });
+  }
+  function setSession(r){
+    auth={access:r.access_token,refresh:r.refresh_token,exp:Date.now()+(r.expires_in||3600)*1000-60000,uid:r.user.id,email:r.user.email};
+    lss(AK,auth);
+  }
+  function token(){
+    if(!auth) return Promise.reject(new Error('signed out'));
+    if(Date.now()<auth.exp) return Promise.resolve(auth.access);
+    return req('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:auth.refresh}}).then(function(r){setSession(r);return auth.access;});
+  }
+  function status(k,v){ lastSync=k?T(k,v):''; if($('authSync')) $('authSync').textContent=lastSync; }
+  function ui(){
+    var on=!!auth;
+    $('acctChip').textContent=on?(auth.email.split('@')[0].slice(0,10)):T('signIn');
+    $('authForm').hidden=on; $('authOut').hidden=!on;
+    $('authTitle').textContent=on?T('account'):T('signIn');
+    $('authWho').textContent=on?auth.email:'';
+    var l=window.__gl.lang();
+    $('langEn').classList.toggle('pri',l==='en'); $('langEn').classList.toggle('sec',l!=='en');
+    $('langAr').classList.toggle('pri',l==='ar'); $('langAr').classList.toggle('sec',l!=='ar');
+  }
+  window.__glLang=function(){ ui(); if(lastSync) $('authSync').textContent=''; };
+  function pull(){
+    return token().then(function(t){
+      return req('/rest/v1/app_state?select=data,updated_at&user_id=eq.'+auth.uid,{tok:t}).then(function(rows){
+        if(rows&&rows.length){ window.__gl.replace(rows[0].data); lss(SK,{at:rows[0].updated_at}); status('syncedCloud'); ui(); return; }
+        return push();
+      });
+    });
+  }
+  function push(){
+    if(!auth||pushing) return Promise.resolve();
+    pushing=true;
+    return token().then(function(t){
+      return req('/rest/v1/app_state?on_conflict=user_id',{method:'POST',tok:t,prefer:'resolution=merge-duplicates',body:{user_id:auth.uid,data:window.__gl.get(),updated_at:new Date().toISOString()}});
+    }).then(function(){lss(SK,{at:new Date().toISOString()});lss('gymlog.dirty',0);status('synced',{t:new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})});})
+    .catch(function(e){lss('gymlog.dirty',1);status('offlineSync');})
+    .then(function(){pushing=false;});
+  }
+  window.__glDirty=function(){
+    if(!auth||syncing) return; lss('gymlog.dirty',1);
+    clearTimeout(timer); timer=setTimeout(push,1500);
+  };
+  function msg(k,good){ $('authMsg').textContent=k?T(k):''; $('authMsg').style.color=good?'#D6FF3C':'#FFB4AE'; }
+  function creds(){return {email:$('authEmail').value.trim(),password:$('authPass').value};}
+  $('acctChip').onclick=function(){ui();msg('');$('authBox').hidden=false;};
+  $('authClose').onclick=function(){$('authBox').hidden=true;};
+  $('langEn').onclick=function(){window.__gl.setLang('en');ui();};
+  $('langAr').onclick=function(){window.__gl.setLang('ar');ui();};
+  $('authIn').onclick=function(){
+    var c=creds(); if(!c.email||c.password.length<6){msg('enterCreds');return;}
+    msg('signingIn',true);
+    req('/auth/v1/token?grant_type=password',{method:'POST',body:c}).then(function(r){
+      setSession(r); ui(); msg(''); syncing=true; return pull().then(function(){syncing=false;$('authBox').hidden=true;window.__gl.toast(T('signedIn'));});
+    }).catch(function(e){syncing=false;msg(/confirm/i.test(e.message)?'confirmFirst':(/invalid/i.test(e.message)?'wrongCreds':'wrongCreds'));});
+  };
+  $('authUp').onclick=function(){
+    var c=creds(); if(!c.email||c.password.length<6){msg('enterCreds');return;}
+    msg('creating',true);
+    req('/auth/v1/signup',{method:'POST',body:c}).then(function(r){
+      if(r&&r.access_token){setSession(r);ui();syncing=true;return pull().then(function(){syncing=false;$('authBox').hidden=true;});}
+      msg('checkEmail',true);
+    }).catch(function(e){syncing=false;$('authMsg').textContent=e.message;});
+  };
+  $('authSignOut').onclick=function(){auth=null;lss(AK,null);lss(SK,null);ui();$('authBox').hidden=true;window.__gl.toast(T('signedOut'));};
+  window.addEventListener('online',function(){if(auth&&lsg('gymlog.dirty'))push();});
+  ui();
+  if(auth){ if(lsg('gymlog.dirty')) push(); else { syncing=true; pull().catch(function(){}).then(function(){syncing=false;}); } }
 })();
 </script>
 <script>
@@ -935,4 +1398,4 @@ if('serviceWorker' in navigator){
 }
 </script>
 </body>
-  </html>
+</html>
