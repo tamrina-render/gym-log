@@ -117,6 +117,10 @@
   .datepick label{font-size:13px;color:var(--muted);font-weight:700}
   .datepick input{min-height:44px;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:0 10px;font:inherit;color-scheme:dark}
   .step:disabled{opacity:.35}
+  .vh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .vh button{min-height:44px;padding:0 12px;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit;font-size:13px;font-weight:700}
+  .blist{font-size:12.5px;margin-top:8px;color:var(--muted)}
+  #repeatAll{margin:0 0 12px}
   .extra{display:flex;gap:8px;margin-top:12px}
   .extra input{flex:1;min-width:0;min-height:44px;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:0 10px;font:inherit}
   .fbtn{min-height:44px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit;font-weight:700}
@@ -371,12 +375,13 @@
   <div id="view-home">
     <div class="tabs" id="tabs"></div>
     <section class="vol" id="volSec" hidden>
-      <h2 data-i18n="thisWeek">This week</h2>
+      <div class="vh"><h2 data-i18n="thisWeek">This week</h2><button id="tgtBtn" type="button"></button></div>
       <div id="volRows"></div>
     </section>
+    <button class="sameagain" id="repeatAll" type="button" hidden></button>
     <div class="pinnote" id="pinNote" hidden><span data-i18n="pinNote"></span><button id="pinNoteOk" type="button" data-i18n="gotIt">Got it</button></div>
     <div class="grid" id="grid"></div>
-    <div class="foot"><div data-i18n="localNote"></div><div class="row"><button id="expBtn" type="button" data-i18n="exportBtn">Export backup</button><button id="impBtn" type="button" data-i18n="importBtn">Import backup</button><input id="impFile" type="file" accept="application/json,.json" hidden></div></div>
+    <div class="foot"><div data-i18n="localNote"></div><div class="row"><button id="bodyBtn" type="button"></button></div><div id="bodyList" class="blist"></div><div class="row"><button id="expBtn" type="button" data-i18n="exportBtn">Export backup</button><button id="impBtn" type="button" data-i18n="importBtn">Import backup</button><input id="impFile" type="file" accept="application/json,.json" hidden></div></div>
     <button class="addbtn" id="addMachine" type="button" data-i18n="addMachine">+ Add machine</button>
   </div>
 
@@ -600,7 +605,7 @@
   /* ================= strings (one table for every word the UI shows) ================= */
   var I18N = {
     en:{
-      appName:'Gym Log', failure:'Failure', notePh:'Note (optional)', renameMachine:'Rename', deleteMachine:'Delete machine', deleteMachineQ:'Delete {n} and its log?', renameGym:'Rename gym', deleteGym:'Delete gym', deleteGymQ:'Delete {n} and all its logs?', dateLbl:'Date', max:'max', repsLow:'reps', addToDay:'Add sets to this day', delSess:'Delete session', delSessQ:'Delete this whole session?', exportBtn:'Export backup', importBtn:'Import backup', localNote:'Your data is saved in this browser. Sign in to sync it across devices, or export a backup.', impOk:'Backup imported', impBad:'That file is not a valid backup', pinNote:'Pin = the hole you put the pin in on the weight stack. It is a position, not a weight.', gotIt:'Got it', all:'All', mu_chest:'Chest', mu_back:'Back', mu_shoulders:'Shoulders', mu_legs:'Legs',
+      appName:'Gym Log', target:'Weekly target', repeatAll:'Same as last workout', nMach:'{n} machines', oneMach:'1 machine', repeated:'Copied {n} machines to today', bodyW:'Body weight', failure:'Failure', notePh:'Note (optional)', renameMachine:'Rename', deleteMachine:'Delete machine', deleteMachineQ:'Delete {n} and its log?', renameGym:'Rename gym', deleteGym:'Delete gym', deleteGymQ:'Delete {n} and all its logs?', dateLbl:'Date', max:'max', repsLow:'reps', addToDay:'Add sets to this day', delSess:'Delete session', delSessQ:'Delete this whole session?', exportBtn:'Export backup', importBtn:'Import backup', localNote:'Your data is saved in this browser. Sign in to sync it across devices, or export a backup.', impOk:'Backup imported', impBad:'That file is not a valid backup', pinNote:'Pin = the hole you put the pin in on the weight stack. It is a position, not a weight.', gotIt:'Got it', all:'All', mu_chest:'Chest', mu_back:'Back', mu_shoulders:'Shoulders', mu_legs:'Legs',
       thisWeek:'This week', nSets:'{n} sets', oneSet:'1 set', addMachine:'+ Add machine', addMachine2:'Add machine',
       machSub:'Pick what it trains and how you load it.', machName:'Machine name', save:'Save', close:'Close',
       typePin:'Pin stack machine', typeWeight:'Plates or free weight', nameNeeded:'Give it a name',
@@ -626,7 +631,7 @@
       srWeight:'Weight {n} kilograms', srPin:'Pin {n}'
     },
     ar:{
-      appName:'Gym Log', failure:'لحد الفشل', notePh:'ملاحظة (اختياري)', renameMachine:'غيّر اسم الجهاز', deleteMachine:'امسح الجهاز', deleteMachineQ:'تمسح {n} وسجلّه؟', renameGym:'غيّر اسم الجيم', deleteGym:'امسح الجيم', deleteGymQ:'تمسح {n} وكل سجلّاته؟', dateLbl:'التاريخ', max:'الحد الأقصى', repsLow:'عدّات', addToDay:'ضيف سيتات لليوم ده', delSess:'امسح التمرين', delSessQ:'تمسح التمرين ده كله؟', exportBtn:'صدّر نسخة احتياطية', importBtn:'استورد نسخة احتياطية', localNote:'بياناتك محفوظة في المتصفح ده. سجّل دخول عشان تتزامن على كل أجهزتك، أو صدّر نسخة احتياطية.', impOk:'النسخة اتاستوردت', impBad:'الملف ده مش نسخة صالحة', pinNote:'البن هو الخرم اللي بتحط فيه الدبوس في كتلة الأوزان. ده مكان مش وزن.', gotIt:'تمام', all:'الكل', mu_chest:'صدر', mu_back:'ضهر', mu_shoulders:'كتف', mu_legs:'رجل',
+      appName:'Gym Log', target:'الهدف الأسبوعي', repeatAll:'زي آخر تمرينة', nMach:'{n} أجهزة', oneMach:'جهاز واحد', repeated:'اتنسخ {n} جهاز على النهارده', bodyW:'وزن الجسم', failure:'لحد الفشل', notePh:'ملاحظة (اختياري)', renameMachine:'غيّر اسم الجهاز', deleteMachine:'امسح الجهاز', deleteMachineQ:'تمسح {n} وسجلّه؟', renameGym:'غيّر اسم الجيم', deleteGym:'امسح الجيم', deleteGymQ:'تمسح {n} وكل سجلّاته؟', dateLbl:'التاريخ', max:'الحد الأقصى', repsLow:'عدّات', addToDay:'ضيف سيتات لليوم ده', delSess:'امسح التمرين', delSessQ:'تمسح التمرين ده كله؟', exportBtn:'صدّر نسخة احتياطية', importBtn:'استورد نسخة احتياطية', localNote:'بياناتك محفوظة في المتصفح ده. سجّل دخول عشان تتزامن على كل أجهزتك، أو صدّر نسخة احتياطية.', impOk:'النسخة اتاستوردت', impBad:'الملف ده مش نسخة صالحة', pinNote:'البن هو الخرم اللي بتحط فيه الدبوس في كتلة الأوزان. ده مكان مش وزن.', gotIt:'تمام', all:'الكل', mu_chest:'صدر', mu_back:'ضهر', mu_shoulders:'كتف', mu_legs:'رجل',
       thisWeek:'الأسبوع ده', nSets:'{n} سيت', oneSet:'سيت واحد', addMachine:'+ ضيف جهاز', addMachine2:'ضيف جهاز',
       machSub:'اختار الجهاز بيشغّل إيه وبتحمّله إزاي.', machName:'اسم الجهاز', save:'احفظ', close:'اقفل',
       typePin:'جهاز بدبوس', typeWeight:'أوزان أو حديد حر', nameNeeded:'اكتب اسم للجهاز',
@@ -751,6 +756,7 @@
       el.addEventListener('click', function(){ homeTab = el.getAttribute('data-t'); try { localStorage.setItem('gymlog.tab', homeTab); } catch(e){} renderHome(); });
     });
 
+    paintRepeat(); paintBody();
     var list = state.machines.filter(function(m){ return homeTab==='all' || m.muscle===homeTab; });
     var html = '';
     list.forEach(function(m){
@@ -838,26 +844,68 @@
 
   /* ================= weekly volume (M6) ================= */
   function renderVolume(){
-    var cut = new Date(); cut.setDate(cut.getDate() - 7);
-    var cutoff = dkey(cut);
-    var per = {};
+    var cut = new Date(); cut.setDate(cut.getDate() - 6);
+    var cutoff = dkey(cut), per = {}, any = false;
     state.machines.forEach(function(m){
       var n = 0;
-      sessions(m.id).forEach(function(s){ if(s.d >= cutoff) n += s.sets.length; });
-      if(n) per[m.muscle] = (per[m.muscle] || 0) + n;
+      sessions(m.id).forEach(function(s){ any = true; if(s.d >= cutoff) n += s.sets.length; });
+      per[m.muscle] = (per[m.muscle] || 0) + n;
     });
     var sec = $('volSec');
-    var keys = MUSCLE_ORDER.filter(function(mu){ return per[mu]; });
-    if(!keys.length){ sec.hidden = true; return; }
+    if(!any){ sec.hidden = true; return; }
     sec.hidden = false;
-    var max = Math.max.apply(null, keys.map(function(k){ return per[k]; }));
+    var tg = state.target || 10;
+    $('tgtBtn').textContent = t('target') + ': ' + t('nSets',{n:tg});
+    var keys = MUSCLE_ORDER.filter(function(mu){ return per[mu] != null; });
     $('volRows').innerHTML = keys.map(function(k){
-      var pct = Math.round(per[k] / max * 100);
+      var pct = Math.min(100, Math.round(per[k] / tg * 100));
       return '<div class="vrow"><span class="vn">' + ML(k) + '</span>' +
         '<span class="vbar"><span class="vfill" style="width:' + pct + '%"></span></span>' +
-        '<span class="vc">' + t('nSets',{n:per[k]}) + '</span></div>';
+        '<span class="vc">' + per[k] + ' / ' + tg + '</span></div>';
     }).join('');
   }
+  $('tgtBtn').onclick = function(){
+    var v = parseInt(window.prompt(t('target'), String(state.target || 10)), 10);
+    if(v > 0 && v < 100){ state.target = v; save(); renderVolume(); }
+  };
+
+  /* ================= repeat last workout + body weight ================= */
+  function lastWorkoutDate(){
+    var best = null;
+    state.machines.forEach(function(m){ sessions(m.id).forEach(function(s){ if(s.d < today() && (!best || s.d > best)) best = s.d; }); });
+    return best;
+  }
+  function paintRepeat(){
+    var b = $('repeatAll'), d = lastWorkoutDate();
+    if(!d){ b.hidden = true; return; }
+    var n = state.machines.filter(function(m){ return sessions(m.id).some(function(s){ return s.d === d; }); }).length;
+    b.hidden = false;
+    b.textContent = t('repeatAll') + ' \u00b7 ' + fmtDate(d) + ' \u00b7 ' + (n === 1 ? t('oneMach') : t('nMach',{n:n}));
+    b.onclick = function(){
+      var done = 0;
+      state.machines.forEach(function(m){
+        var src = sessions(m.id).filter(function(s){ return s.d === d; })[0];
+        if(!src || todaySession(m.id)) return;
+        var arr = state.logs[key(m.id)] || (state.logs[key(m.id)] = []);
+        arr.push({d:today(), sets:src.sets.map(copySet)}); done++;
+      });
+      save(); renderHome(); toast(t('repeated',{n:done}));
+    };
+  }
+  function paintBody(){
+    var a = state.body || [], b = $('bodyBtn');
+    var last = a[a.length-1];
+    b.textContent = t('bodyW') + (last ? ': ' + fmtN(last.kg) + ' ' + t('kg') + ' \u00b7 ' + fmtDate(last.d) : '');
+    $('bodyList').textContent = a.slice(-6,-1).reverse().map(function(x){ return fmtN(x.kg) + ' ' + t('kg') + ' (' + fmtDate(x.d) + ')'; }).join('  \u00b7  ');
+  }
+  $('bodyBtn').onclick = function(){
+    var v = parseFloat(String(window.prompt(t('bodyW') + ' (' + t('kg') + ')', '') || '').replace(',', '.'));
+    if(!(v > 20 && v < 400)) return;
+    var a = state.body || (state.body = []);
+    var i = a.findIndex(function(x){ return x.d === today(); });
+    if(i >= 0) a[i].kg = v; else a.push({d:today(), kg:v});
+    save(); paintBody();
+  };
 
   /* ================= rest timer (M2) ================= */
   var rest = { left:90, dur:90, run:false, tick:null, end:0, done:false, lock:null };
@@ -886,8 +934,8 @@
       b.type = 'button';
       b.textContent = fmtSec(sec);
       b.onclick = function(){
-        m.rest = sec; rest.dur = sec; rest.left = sec; rest.done = false;
-        if(rest.run) rest.end = Date.now() + sec*1000;
+        m.rest = sec; rest.dur = sec;
+        if(!rest.run){ rest.left = sec; rest.done = false; }
         save(); renderRest(m);
       };
       box.appendChild(b);
@@ -902,6 +950,11 @@
     renderRest(m);
     toast(t('restOver'));
     try { if(navigator.vibrate) navigator.vibrate([200,80,200,80,200]); } catch(e){}
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext, ac = new AC();
+      [0,0.28,0.56].forEach(function(dl){ var o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; g.gain.value = 0.18; o.connect(g); g.connect(ac.destination); o.start(ac.currentTime+dl); o.stop(ac.currentTime+dl+0.16); });
+      setTimeout(function(){ ac.close(); }, 1200);
+    } catch(e){}
   }
   function tickRest(m){
     rest.left = Math.max(0, Math.ceil((rest.end - Date.now())/1000));
