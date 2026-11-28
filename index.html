@@ -844,6 +844,7 @@ if(typeof module !== 'undefined') module.exports = GLCore;
       email:'Email', pass:'Password (min 6)', createAccount:'Create account', signOut:'Sign out', language:'Language',
       enterCreds:'Enter email and a password of 6+ characters', signingIn:'Signing in...', creating:'Creating account...',
       confirmFirst:'Confirm your email first (check your inbox)', wrongCreds:'Wrong email or password',
+      google:'Continue with Google', or:'or', forgot:'Forgot password?', resetSent:'If that email has an account, a reset link is on its way. Check your inbox.', needEmail:'Type your email above first', newPassTitle:'Set a new password', newPass:'New password (min 6)', savePass:'Save password', passSaved:'Password updated', resetFail:'That reset link expired. Ask for a new one.',
       checkEmail:'Check your email to confirm, then sign in.', signedIn:'Signed in', signedOut:'Signed out',
       synced:'Synced {t}', syncedCloud:'Synced from cloud', offlineSync:'Offline, will sync later', restOk:'Rest done',
       srWeight:'Weight {n} kilograms', srPin:'Pin {n}'
@@ -870,6 +871,7 @@ if(typeof module !== 'undefined') module.exports = GLCore;
       email:'الإيميل', pass:'الباسورد (6 حروف على الأقل)', createAccount:'حساب جديد', signOut:'خروج', language:'اللغة',
       enterCreds:'اكتب الإيميل وباسورد 6 حروف على الأقل', signingIn:'بنسجّل دخولك...', creating:'بنعمل الحساب...',
       confirmFirst:'أكّد الإيميل الأول (بص في الإنبوكس)', wrongCreds:'الإيميل أو الباسورد غلط',
+      google:'كمّل بجوجل', or:'أو', forgot:'نسيت الباسورد؟', resetSent:'لو الإيميل ده عليه حساب، هيوصلك لينك تغيير الباسورد. بص في الإنبوكس.', needEmail:'اكتب الإيميل فوق الأول', newPassTitle:'حط باسورد جديد', newPass:'الباسورد الجديد (6 حروف على الأقل)', savePass:'احفظ الباسورد', passSaved:'الباسورد اتغيّر', resetFail:'لينك التغيير خلص. اطلب واحد جديد.',
       checkEmail:'بص على إيميلك وأكّد، وبعدين سجّل دخول.', signedIn:'تم تسجيل الدخول', signedOut:'تم تسجيل الخروج',
       synced:'اتزامن {t}', syncedCloud:'اتزامن من السيرفر', offlineSync:'مفيش نت، هيتزامن بعدين', restOk:'الراحة خلصت',
       srWeight:'الوزن {n} كيلو', srPin:'الدبوس {n}'
@@ -2319,12 +2321,21 @@ html[dir=rtl] .tabs.moreS.moreE{-webkit-mask-image:linear-gradient(to left,trans
   <button class="sec" id="langEn" type="button">English</button>
   <button class="sec" id="langAr" type="button">عربي</button>
  </div>
+ <div id="authReset" hidden>
+  <h3 style="margin:0 0 8px;font-size:16px" data-i18n="newPassTitle">Set a new password</h3>
+  <input id="authNewPass" type="password" data-i18n-ph="newPass" autocomplete="new-password">
+  <div id="authResetMsg" class="msg" aria-live="polite"></div>
+  <button class="pri" id="authNewSave" type="button" data-i18n="savePass">Save password</button>
+ </div>
  <div id="authForm">
+  <button class="sec" id="authGoogle" type="button" data-i18n="google" style="margin-bottom:10px">Continue with Google</button>
+  <div style="text-align:center;font-size:12.5px;color:#A9AFBB;margin:0 0 8px" data-i18n="or">or</div>
   <input id="authEmail" type="email" data-i18n-ph="email" autocomplete="email">
   <input id="authPass" type="password" data-i18n-ph="pass" autocomplete="current-password">
   <div id="authMsg" class="msg" aria-live="polite"></div>
   <button class="pri" id="authIn" type="button" data-i18n="signIn">Sign in</button>
   <button class="sec" id="authUp" type="button" data-i18n="createAccount">Create account</button>
+  <button class="sec" id="authForgot" type="button" data-i18n="forgot" style="margin-top:8px;border:0;background:none;text-decoration:underline;min-height:44px">Forgot password?</button>
  </div>
  <div id="authOut" hidden>
   <div id="authWho" style="margin:0 0 12px;font-size:14px"></div>
@@ -2418,12 +2429,20 @@ html[dir=rtl] .tabs.moreS.moreE{-webkit-mask-image:linear-gradient(to left,trans
   /* ---- photos in private storage: bucket machine-photos, path <uid>/<machineId>.jpg ---- */
   function b2blob(d){ var p=d.split(','), b=atob(p[1]), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return new Blob([u],{type:'image/jpeg'}); }
   function blob2d(bl){ return new Promise(function(res,rej){ var f=new FileReader(); f.onload=function(){res(f.result);}; f.onerror=rej; f.readAsDataURL(bl); }); }
-  function sto(t,method,id,opt){
-    opt=opt||{}; var h={apikey:KEY,Authorization:'Bearer '+t};
-    if(opt.body){ h['Content-Type']='image/jpeg'; h['x-upsert']='true'; }
-    var base=opt.read?'/storage/v1/object/authenticated/machine-photos/':'/storage/v1/object/machine-photos/';
-    return fetch(URL_+base+auth.uid+'/'+encodeURIComponent(id)+'.jpg',{method:method,headers:h,body:opt.body});
-  }
+  /* PhotoStore: the ONLY place that knows where photos live (now Supabase Storage). To move to R2 or anywhere else, replace this object; put/get/del keep the same shapes. */
+  var PhotoStore=(function(){
+    function call(t,method,id,body,read){
+      var h={apikey:KEY,Authorization:'Bearer '+t};
+      if(body){ h['Content-Type']='image/jpeg'; h['x-upsert']='true'; }
+      var base=read?'/storage/v1/object/authenticated/machine-photos/':'/storage/v1/object/machine-photos/';
+      return fetch(URL_+base+auth.uid+'/'+encodeURIComponent(id)+'.jpg',{method:method,headers:h,body:body});
+    }
+    return {
+      put:function(t,id,blob){ return call(t,'PUT',id,blob).then(function(r){ return r.ok; }); },
+      get:function(t,id){ return call(t,'GET',id,null,1).then(function(r){ return r.ok?r.blob():null; }); },
+      del:function(t,id){ return call(t,'DELETE',id).then(function(r){ return r.ok||r.status===404; }); }
+    };
+  })();
   var phBusy=false;
   function syncPhotos(){
     if(!auth||phBusy) return Promise.resolve();
@@ -2435,13 +2454,13 @@ html[dir=rtl] .tabs.moreS.moreE{-webkit-mask-image:linear-gradient(to left,trans
         var data=localStorage.getItem('gymlog.ph.'+id), have=localStorage.getItem('gymlog.phv.'+id), up=localStorage.getItem('gymlog.phu.'+id);
         if(custom){
           if(data&&have===m.photo){
-            if(up!==m.photo) jobs.push(sto(t,'PUT',id,{body:b2blob(data)}).then(function(r){ if(r.ok) localStorage.setItem('gymlog.phu.'+id,m.photo); }));
+            if(up!==m.photo) jobs.push(PhotoStore.put(t,id,b2blob(data)).then(function(ok){ if(ok) localStorage.setItem('gymlog.phu.'+id,m.photo); }));
           } else {
-            jobs.push(sto(t,'GET',id,{read:1}).then(function(r){ if(!r.ok) return; return r.blob().then(blob2d).then(function(d){
+            jobs.push(PhotoStore.get(t,id).then(function(bl){ if(!bl) return; return blob2d(bl).then(function(d){
               localStorage.setItem('gymlog.ph.'+id,d); localStorage.setItem('gymlog.phv.'+id,m.photo); localStorage.setItem('gymlog.phu.'+id,m.photo); redraw=true; }); }));
           }
         } else if(up){
-          jobs.push(sto(t,'DELETE',id).then(function(r){ if(r.ok||r.status===404){ ['ph','phv','phu'].forEach(function(p){ localStorage.removeItem('gymlog.'+p+'.'+id); }); } }));
+          jobs.push(PhotoStore.del(t,id).then(function(ok){ if(ok){ ['ph','phv','phu'].forEach(function(p){ localStorage.removeItem('gymlog.'+p+'.'+id); }); } }));
         }
       });
       var del=(st.meta&&st.meta.del)||{}, ids={}; st.machines.forEach(function(m){ ids[m.id]=1; });
@@ -2449,7 +2468,7 @@ html[dir=rtl] .tabs.moreS.moreE{-webkit-mask-image:linear-gradient(to left,trans
         var k=localStorage.key(i); if(!k||k.indexOf('gymlog.phu.')!==0) continue;
         var id2=k.slice(11);
         if(!ids[id2] && del['m:'+id2] && Date.now()-del['m:'+id2]>30000){
-          (function(id3){ jobs.push(sto(t,'DELETE',id3).then(function(r){ if(r.ok||r.status===404){ ['ph','phv','phu'].forEach(function(p){ localStorage.removeItem('gymlog.'+p+'.'+id3); }); } })); })(id2);
+          (function(id3){ jobs.push(PhotoStore.del(t,id3).then(function(ok){ if(ok){ ['ph','phv','phu'].forEach(function(p){ localStorage.removeItem('gymlog.'+p+'.'+id3); }); } })); })(id2);
         }
       }
       return Promise.all(jobs.map(function(j){ return j.catch(function(){}); }));
@@ -2478,6 +2497,33 @@ html[dir=rtl] .tabs.moreS.moreE{-webkit-mask-image:linear-gradient(to left,trans
     }).catch(function(e){$('authMsg').textContent=e.message;});
   };
   $('authSignOut').onclick=function(){auth=null;lss(AK,null);lss(SK,null);status('local');ui();$('authBox').hidden=true;window.__gl.toast(T('signedOut'));};
+  var REDIR=location.origin+location.pathname;
+  $('authGoogle').onclick=function(){ location.href=URL_+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(REDIR); };
+  $('authForgot').onclick=function(){
+    var em=$('authEmail').value.trim(); if(!em){msg('needEmail');return;}
+    req('/auth/v1/recover?redirect_to='+encodeURIComponent(REDIR),{method:'POST',body:{email:em}}).then(function(){msg('resetSent',true);}).catch(function(e){$('authMsg').textContent=e.message;});
+  };
+  function rmsg(k,good){ $('authResetMsg').textContent=k?T(k):''; $('authResetMsg').style.color=good?'#D6FF3C':'#FFB4AE'; }
+  var recTok=null;
+  $('authNewSave').onclick=function(){
+    var pw=$('authNewPass').value; if(pw.length<6){rmsg('enterCreds');return;}
+    req('/auth/v1/user',{method:'PUT',tok:recTok,body:{password:pw}}).then(function(){
+      $('authReset').hidden=true; $('authNewPass').value=''; recTok=null; ui(); $('authBox').hidden=true; window.__gl.toast(T('passSaved'));
+    }).catch(function(e){rmsg(/same|different/i.test(e.message)?null:'resetFail'); if(/same|different/i.test(e.message)) $('authResetMsg').textContent=e.message;});
+  };
+  /* return from Google sign-in or a reset email: tokens arrive in the URL hash */
+  (function(){
+    var h=location.hash||''; if(h.indexOf('access_token=')<0&&h.indexOf('error=')<0) return;
+    var q={}; h.replace(/^#/,'').split('&').forEach(function(kv){var i=kv.indexOf('='); if(i>0) q[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '));});
+    try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+    if(!q.access_token){ $('authBox').hidden=false; $('authForm').hidden=false; $('authMsg').textContent=q.error_description||q.error; return; }
+    req('/auth/v1/user',{tok:q.access_token}).then(function(u){
+      setSession({access_token:q.access_token,refresh_token:q.refresh_token,expires_in:+q.expires_in||3600,user:u});
+      ui();
+      if(q.type==='recovery'){ recTok=q.access_token; $('authForm').hidden=true; $('authOut').hidden=true; $('authReset').hidden=false; rmsg(''); $('authBox').hidden=false; }
+      return syncNow().then(function(){ if(q.type!=='recovery') window.__gl.toast(T('signedIn')); });
+    }).catch(function(){ $('authBox').hidden=false; $('authMsg').textContent=T('resetFail'); });
+  })();
   window.addEventListener('online',function(){ if(auth) syncNow(); });
   document.addEventListener('visibilitychange',function(){ if(auth&&!document.hidden) syncNow(); });
   ui(); status(auth?(lsg('gymlog.dirty')?'pending':'syncing'):'local');
