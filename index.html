@@ -190,6 +190,13 @@
   #toast.show{opacity:1;transform:translate(-50%,0)}
   [hidden]{display:none !important}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0A0E13">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gym Log">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 </head>
 <body>
 <div class="wrap" id="wrap">
@@ -824,6 +831,13 @@
 
   render();
 })();
+</script>
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
 </script>
 </body>
 </html>
