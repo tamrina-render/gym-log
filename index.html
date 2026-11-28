@@ -248,6 +248,7 @@
   .setrow .desc{font-size:15px}
   /* hero capped */
   .hero.photo{height:200px}
+  .hero.photo.art{height:232px}
   .hero .hin{position:relative}
   .hero.photo.cover .hin img.photo{height:200px;object-fit:cover}
   .hero .tag{inset-inline-start:14px;left:auto}
@@ -716,7 +717,7 @@
       if(m.photo){
         ph = '<img class="cover" src="'+photoSrc(m)+'" alt="'+esc(m.name)+'">';
       } else {
-        ph = '<div class="nphoto"><span class="nm">'+esc(m.name)+'</span><span class="ap">'+t('addPhoto')+'</span></div>';
+        ph = '<div class="nphoto"><span class="ap">'+t('addPhoto')+'</span></div>';
       }
       var badge = '';
       var b = last ? bestSet(last) : null;
@@ -985,9 +986,9 @@
     var h = $('hero');
     if(m.photo){
       var hasArt = !!(m.pin && m.kind === 'pin');
-      h.className = 'hero photo' + (hasArt ? '' : ' cover');
+      h.className = 'hero photo' + (hasArt ? ' art' : ' cover');
       h.innerHTML =
-        '<div class="hin"'+(hasArt ? ' style="margin-top:-45%"' : '')+'><img class="photo" src="'+photoSrc(m)+'" alt="'+esc(m.name)+'">'+
+        '<div class="hin"'+(hasArt ? ' style="margin-top:-8%"' : '')+'><img class="photo" src="'+photoSrc(m)+'" alt="'+esc(m.name)+'">'+
         (hasArt ? '<svg id="art" class="ov" viewBox="0 0 900 900" preserveAspectRatio="none"></svg>' : '')+'</div>'+
         '<div class="tag"><span class="n">'+esc(m.name)+'</span><span class="m">'+ML(m.muscle)+'</span></div>';
       if(hasArt){
@@ -1399,4 +1400,4 @@ if('serviceWorker' in navigator){
 }
 </script>
 </body>
-        </html>
+  </html>
