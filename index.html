@@ -392,7 +392,7 @@
   <div id="view-home">
     <button class="syncpill local" id="syncPill" type="button"><i></i><span></span></button>
     <section class="today" id="todaySec">
-      <div class="th"><h2 id="todayTitle"></h2><span class="streak" id="streak" hidden></span></div>
+      <button type="button" class="th" id="todayTog" aria-expanded="false"><h2 id="todayTitle"></h2><span class="streak" id="streak" hidden></span><span class="chev2" aria-hidden="true"></span></button>
       <div class="rchips" id="rchips"></div>
       <div id="rlist"></div>
     </section>
@@ -1940,6 +1940,9 @@ if(typeof module !== 'undefined') module.exports = GLCore;
     l.forEach(function(r){ ch += '<button type="button" class="rc'+(act && act.id === r.id ? ' on' : '')+'" data-r="'+esc(r.id)+'">'+esc(r.name)+'</button>'; });
     ch += '<button type="button" class="rc ed" id="rEdit">'+t('rEdit')+'</button>';
     $('rchips').innerHTML = ch;
+    var open = lsGet('gymlog.todayOpen') === '1';
+    sec.classList.toggle('closed', !open);
+    $('todayTog').setAttribute('aria-expanded', open ? 'true' : 'false');
     var body = '';
     if(act){
       var ms = act.ms.map(machine).filter(Boolean), dn = 0;
@@ -1992,6 +1995,7 @@ if(typeof module !== 'undefined') module.exports = GLCore;
     });
   }
 
+  $('todayTog').onclick = function(){ lsSet('gymlog.todayOpen', lsGet('gymlog.todayOpen') === '1' ? '0' : '1'); paintToday(); };
   /* ---- plate math ---- */
   var PLATES = {kg:[25, 20, 15, 10, 5, 2.5, 1.25], lb:[45, 35, 25, 10, 5, 2.5]};
   function plateCalc(target, bar, u){
@@ -2290,6 +2294,12 @@ html[dir=rtl] .tabs.moreS.moreE{-webkit-mask-image:linear-gradient(to left,trans
 .a2{padding:10px 12px;margin-bottom:8px;border-radius:10px;background:#1E2127;font-size:14px;line-height:1.5}
 .a2.first{border:1px solid #D6FF3C}
 
+.today .th{width:100%;min-height:44px;margin:-6px 0 0;padding:0;background:none;border:0;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.today .th h2{flex:1}
+.today .chev2{flex:none;width:10px;height:10px;border-inline-end:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 6px 3px;transition:transform .15s}
+.today:not(.closed) .chev2{transform:rotate(-135deg);margin-top:6px}
+.today.closed .rchips,.today.closed #rlist{display:none}
+
 .modal{position:fixed;inset:0;z-index:50;background:rgba(8,9,11,.82);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
 .modal[hidden]{display:none}
 .modal .card{width:100%;max-width:340px;background:#16181D;border:1px solid #24272E;border-radius:18px;padding:22px;color:#F4F5F7}
@@ -2488,4 +2498,4 @@ if('serviceWorker' in navigator){
 <script src="assets-6.js" async onload="window.__glImgs&&window.__glImgs()"></script>
 <script src="assets-7.js" async onload="window.__glImgs&&window.__glImgs()"></script>
 </body>
-</html>
+        </html>
