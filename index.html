@@ -117,6 +117,11 @@
   .datepick label{font-size:13px;color:var(--muted);font-weight:700}
   .datepick input{min-height:44px;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:0 10px;font:inherit;color-scheme:dark}
   .step:disabled{opacity:.35}
+  .modal .card.wide{max-width:420px}
+  .htabs{display:flex;gap:8px;margin:6px 0 12px}
+  .htabs button{flex:1;min-height:44px;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit;font-weight:700}
+  .htabs button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  #histBody{max-height:52vh;overflow:auto;margin-bottom:6px}
   .vh{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .vh button{min-height:44px;padding:0 12px;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit;font-size:13px;font-weight:700}
   .blist{font-size:12.5px;margin-top:8px;color:var(--muted)}
@@ -381,7 +386,7 @@
     <button class="sameagain" id="repeatAll" type="button" hidden></button>
     <div class="pinnote" id="pinNote" hidden><span data-i18n="pinNote"></span><button id="pinNoteOk" type="button" data-i18n="gotIt">Got it</button></div>
     <div class="grid" id="grid"></div>
-    <div class="foot"><div data-i18n="localNote"></div><div class="row"><button id="bodyBtn" type="button"></button></div><div id="bodyList" class="blist"></div><div class="row"><button id="expBtn" type="button" data-i18n="exportBtn">Export backup</button><button id="impBtn" type="button" data-i18n="importBtn">Import backup</button><input id="impFile" type="file" accept="application/json,.json" hidden></div></div>
+    <div class="foot"><div data-i18n="localNote"></div><div class="row"><button id="histBtn" type="button" data-i18n="history">History</button><button id="bodyBtn" type="button"></button></div><div id="bodyList" class="blist"></div><div class="row"><button id="expBtn" type="button" data-i18n="exportBtn">Export backup</button><button id="impBtn" type="button" data-i18n="importBtn">Import backup</button><input id="impFile" type="file" accept="application/json,.json" hidden></div></div>
     <button class="addbtn" id="addMachine" type="button" data-i18n="addMachine">+ Add machine</button>
   </div>
 
@@ -470,6 +475,13 @@
   <div id="mMsg" class="msg"></div>
   <button class="pri" id="mSave" type="button" data-i18n="save">Save</button>
   <button class="sec" id="mClose" type="button" data-i18n="close">Close</button>
+</div></div>
+
+<div class="modal" id="histBox" hidden><div class="card wide">
+  <h2 data-i18n="history">History</h2>
+  <div class="htabs"><button type="button" id="hwk" class="on" data-i18n="weeks">Weeks</button><button type="button" id="hpr" data-i18n="prTimeline">Personal records</button></div>
+  <div id="histBody"></div>
+  <button class="sec" id="histClose" type="button" data-i18n="close">Close</button>
 </div></div>
 
 <div class="modal" id="sessBox" hidden><div class="card">
@@ -618,7 +630,7 @@
   /* ================= strings (one table for every word the UI shows) ================= */
   var I18N = {
     en:{
-      appName:'Gym Log', target:'Weekly target', repeatAll:'Same as last workout', nMach:'{n} machines', oneMach:'1 machine', repeated:'Copied {n} machines to today', bodyW:'Body weight', failure:'Failure', notePh:'Note (optional)', renameMachine:'Rename', deleteMachine:'Delete machine', deleteMachineQ:'Delete {n} and its log?', renameGym:'Rename gym', deleteGym:'Delete gym', deleteGymQ:'Delete {n} and all its logs?', dateLbl:'Date', max:'max', repsLow:'reps', addToDay:'Add sets to this day', delSess:'Delete session', delSessQ:'Delete this whole session?', exportBtn:'Export backup', importBtn:'Import backup', localNote:'Your data is saved in this browser. Sign in to sync it across devices, or export a backup.', impOk:'Backup imported', impBad:'That file is not a valid backup', pinNote:'Pin = the hole you put the pin in on the weight stack. It is a position, not a weight.', gotIt:'Got it', all:'All', mu_chest:'Chest', mu_back:'Back', mu_shoulders:'Shoulders', mu_legs:'Legs', mu_arms:'Arms', catCustom:'Custom machine',
+      appName:'Gym Log', history:'History', weeks:'Weeks', prTimeline:'Personal records', weekOf:'Week of {d}', oneDay:'1 day', nDays:'{n} days', volume:'Volume', noPrs:'No records yet. Beat an earlier session to set one.', target:'Weekly target', repeatAll:'Same as last workout', nMach:'{n} machines', oneMach:'1 machine', repeated:'Copied {n} machines to today', bodyW:'Body weight', failure:'Failure', notePh:'Note (optional)', renameMachine:'Rename', deleteMachine:'Delete machine', deleteMachineQ:'Delete {n} and its log?', renameGym:'Rename gym', deleteGym:'Delete gym', deleteGymQ:'Delete {n} and all its logs?', dateLbl:'Date', max:'max', repsLow:'reps', addToDay:'Add sets to this day', delSess:'Delete session', delSessQ:'Delete this whole session?', exportBtn:'Export backup', importBtn:'Import backup', localNote:'Your data is saved in this browser. Sign in to sync it across devices, or export a backup.', impOk:'Backup imported', impBad:'That file is not a valid backup', pinNote:'Pin = the hole you put the pin in on the weight stack. It is a position, not a weight.', gotIt:'Got it', all:'All', mu_chest:'Chest', mu_back:'Back', mu_shoulders:'Shoulders', mu_legs:'Legs', mu_arms:'Arms', catCustom:'Custom machine',
       thisWeek:'This week', nSets:'{n} sets', oneSet:'1 set', addMachine:'+ Add machine', addMachine2:'Add machine',
       machSub:'Pick what it trains and how you load it.', machName:'Machine name', save:'Save', close:'Close',
       typePin:'Pin stack machine', typeWeight:'Plates or free weight', nameNeeded:'Give it a name',
@@ -644,7 +656,7 @@
       srWeight:'Weight {n} kilograms', srPin:'Pin {n}'
     },
     ar:{
-      appName:'Gym Log', target:'الهدف الأسبوعي', repeatAll:'زي آخر تمرينة', nMach:'{n} أجهزة', oneMach:'جهاز واحد', repeated:'اتنسخ {n} جهاز على النهارده', bodyW:'وزن الجسم', failure:'لحد الفشل', notePh:'ملاحظة (اختياري)', renameMachine:'غيّر اسم الجهاز', deleteMachine:'امسح الجهاز', deleteMachineQ:'تمسح {n} وسجلّه؟', renameGym:'غيّر اسم الجيم', deleteGym:'امسح الجيم', deleteGymQ:'تمسح {n} وكل سجلّاته؟', dateLbl:'التاريخ', max:'الحد الأقصى', repsLow:'عدّات', addToDay:'ضيف سيتات لليوم ده', delSess:'امسح التمرين', delSessQ:'تمسح التمرين ده كله؟', exportBtn:'صدّر نسخة احتياطية', importBtn:'استورد نسخة احتياطية', localNote:'بياناتك محفوظة في المتصفح ده. سجّل دخول عشان تتزامن على كل أجهزتك، أو صدّر نسخة احتياطية.', impOk:'النسخة اتاستوردت', impBad:'الملف ده مش نسخة صالحة', pinNote:'البن هو الخرم اللي بتحط فيه الدبوس في كتلة الأوزان. ده مكان مش وزن.', gotIt:'تمام', all:'الكل', mu_chest:'صدر', mu_back:'ضهر', mu_shoulders:'كتف', mu_legs:'رجل', mu_arms:'دراعات', catCustom:'جهاز تاني',
+      appName:'Gym Log', history:'السجل الكامل', weeks:'الأسابيع', prTimeline:'الأرقام القياسية', weekOf:'أسبوع {d}', oneDay:'يوم واحد', nDays:'{n} أيام', volume:'الحجم', noPrs:'لسه مفيش أرقام قياسية. اكسر تمرينة قديمة عشان تسجل رقم.', target:'الهدف الأسبوعي', repeatAll:'زي آخر تمرينة', nMach:'{n} أجهزة', oneMach:'جهاز واحد', repeated:'اتنسخ {n} جهاز على النهارده', bodyW:'وزن الجسم', failure:'لحد الفشل', notePh:'ملاحظة (اختياري)', renameMachine:'غيّر اسم الجهاز', deleteMachine:'امسح الجهاز', deleteMachineQ:'تمسح {n} وسجلّه؟', renameGym:'غيّر اسم الجيم', deleteGym:'امسح الجيم', deleteGymQ:'تمسح {n} وكل سجلّاته؟', dateLbl:'التاريخ', max:'الحد الأقصى', repsLow:'عدّات', addToDay:'ضيف سيتات لليوم ده', delSess:'امسح التمرين', delSessQ:'تمسح التمرين ده كله؟', exportBtn:'صدّر نسخة احتياطية', importBtn:'استورد نسخة احتياطية', localNote:'بياناتك محفوظة في المتصفح ده. سجّل دخول عشان تتزامن على كل أجهزتك، أو صدّر نسخة احتياطية.', impOk:'النسخة اتاستوردت', impBad:'الملف ده مش نسخة صالحة', pinNote:'البن هو الخرم اللي بتحط فيه الدبوس في كتلة الأوزان. ده مكان مش وزن.', gotIt:'تمام', all:'الكل', mu_chest:'صدر', mu_back:'ضهر', mu_shoulders:'كتف', mu_legs:'رجل', mu_arms:'دراعات', catCustom:'جهاز تاني',
       thisWeek:'الأسبوع ده', nSets:'{n} سيت', oneSet:'سيت واحد', addMachine:'+ ضيف جهاز', addMachine2:'ضيف جهاز',
       machSub:'اختار الجهاز بيشغّل إيه وبتحمّله إزاي.', machName:'اسم الجهاز', save:'احفظ', close:'اقفل',
       typePin:'جهاز بدبوس', typeWeight:'أوزان أو حديد حر', nameNeeded:'اكتب اسم للجهاز',
@@ -877,13 +889,57 @@
       var pct = Math.min(100, Math.round(per[k] / tg * 100));
       return '<div class="vrow"><span class="vn">' + ML(k) + '</span>' +
         '<span class="vbar"><span class="vfill" style="width:' + pct + '%"></span></span>' +
-        '<span class="vc">' + per[k] + ' / ' + tg + '</span></div>';
+        '<span class="vc"><bdi dir="ltr">' + per[k] + ' / ' + tg + '</bdi></span></div>';
     }).join('');
   }
   $('tgtBtn').onclick = function(){
     var v = parseInt(window.prompt(t('target'), String(state.target || 10)), 10);
     if(v > 0 && v < 100){ state.target = v; save(); renderVolume(); }
   };
+
+  /* ================= history screen ================= */
+  function weekStart(k){ var d = parseKey(k), w = (d.getDay() + 6) % 7; d.setDate(d.getDate() - w); return dkey(d); }
+  function histWeeks(){
+    var wk = {};
+    state.machines.forEach(function(m){
+      sessions(m.id).forEach(function(s){
+        var w = weekStart(s.d), o = wk[w] || (wk[w] = {sets:0, days:{}, mach:0, vol:0});
+        o.sets += s.sets.length; o.days[s.d] = 1; o.mach++;
+        s.sets.forEach(function(x){ o.vol += sv(x) * x.r; });
+      });
+    });
+    return Object.keys(wk).sort().reverse().slice(0, 12).map(function(w){
+      var o = wk[w];
+      return '<div class="hrow2"><div class="top"><span class="d">' + t('weekOf',{d:fmtDate(w)}) + '</span></div><div class="chips">' +
+        '<span class="chip">' + (Object.keys(o.days).length === 1 ? t('oneDay') : t('nDays',{n:Object.keys(o.days).length})) + '</span>' +
+        '<span class="chip">' + t('nSets',{n:o.sets}) + '</span><span class="chip">' + (o.mach === 1 ? t('oneMach') : t('nMach',{n:o.mach})) + '</span>' +
+        '<span class="chip">' + t('volume') + ' ' + fmtN(o.vol) + '</span></div></div>';
+    }).join('') || '<div class="empty">' + t('histEmpty') + '</div>';
+  }
+  function histPRs(){
+    var out = [];
+    state.machines.forEach(function(m){
+      var best = null;
+      sessions(m.id).forEach(function(s){
+        var b = null; s.sets.forEach(function(x){ if(!b || vol(x) > vol(b)) b = x; });
+        if(!b) return;
+        if(best != null && vol(b) > vol(best)) out.push({d:s.d, n:m.name, txt:valTxt(m,b) + ' \u00d7 ' + b.r});
+        if(best == null || vol(b) > vol(best)) best = b;
+      });
+    });
+    out.sort(function(a,b){ return a.d < b.d ? 1 : a.d > b.d ? -1 : 0; });
+    return out.slice(0, 30).map(function(o){
+      return '<div class="hrow2"><div class="top"><span class="d">' + esc(o.n) + '</span><span class="dl up">' + fmtDate(o.d) + '</span></div><div class="chips"><span class="chip">' + o.txt + '</span></div></div>';
+    }).join('') || '<div class="empty">' + t('noPrs') + '</div>';
+  }
+  function showHist(which){
+    $('hwk').classList.toggle('on', which === 'w'); $('hpr').classList.toggle('on', which === 'p');
+    $('histBody').innerHTML = which === 'w' ? histWeeks() : histPRs();
+  }
+  $('histBtn').onclick = function(){ showHist('w'); $('histBox').hidden = false; };
+  $('hwk').onclick = function(){ showHist('w'); };
+  $('hpr').onclick = function(){ showHist('p'); };
+  $('histClose').onclick = function(){ $('histBox').hidden = true; };
 
   /* ================= repeat last workout + body weight ================= */
   function lastWorkoutDate(){
@@ -1462,7 +1518,7 @@
     Object.keys(state.logs).forEach(function(k){ if(k.split(':')[0] === gid) delete state.logs[k]; });
     state.currentGym = state.gyms[0].id; save(); $('gymMenu').hidden = true; render();
   };
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ $('gymMenu').hidden = true; $('sessBox').hidden = true; $('machBox').hidden = true; } });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ $('gymMenu').hidden = true; $('sessBox').hidden = true; $('machBox').hidden = true; $('histBox').hidden = true; } });
   window.__gl = { get:function(){ return state; }, replace:function(st){ state = st; if(st && st.lang && st.lang !== LANG){ LANG = st.lang; try{ localStorage.setItem('gymlog.lang', LANG); }catch(e){} applyStatic(); } try{ if(store) store.setItem(KEY2, JSON.stringify(state)); }catch(e){} render(); }, toast:toast, t:t, setLang:setLang, lang:function(){ return LANG; } };
 
   /* demo seeding for screenshots: ?demo=1 */
@@ -1623,4 +1679,4 @@ if('serviceWorker' in navigator){
 <script src="assets-3.js" async onload="window.__glImgs&&window.__glImgs()"></script>
 <script src="assets-4.js" async onload="window.__glImgs&&window.__glImgs()"></script>
 </body>
-    </html>
+  </html>
