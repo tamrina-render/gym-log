@@ -153,6 +153,36 @@
     color:var(--muted);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
   .addbtn:active{background:var(--card)}
 
+  /* rest timer */
+  .rest{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+  .restbig{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:13px 14px;
+    display:flex;align-items:baseline;justify-content:center;gap:10px;cursor:pointer;font:inherit;color:var(--text)}
+  .restbig span{font-size:34px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .restbig small{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .restbig.run{border-color:rgba(201,250,75,.5);background:rgba(201,250,75,.08)}
+  .restbig.run span{color:var(--accent)}
+  .rpresets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  .rpre{height:38px;border-radius:11px;background:var(--card2);border:1px solid var(--line);color:var(--muted);
+    font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+  .rpre.on{color:var(--accent);border-color:rgba(201,250,75,.45);background:rgba(201,250,75,.08)}
+
+  /* gym switcher */
+  .hright{display:flex;align-items:center;gap:10px}
+  .gymchip{max-width:110px;height:30px;padding:0 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);
+    color:var(--muted);font:inherit;font-size:12px;font-weight:800;cursor:pointer;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gymmenu{position:fixed;top:58px;right:14px;z-index:8;min-width:210px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:6px;box-shadow:0 14px 36px rgba(0,0,0,.55)}
+  .gymopt{display:flex;width:100%;padding:10px 12px;border:0;background:transparent;color:var(--text);font:inherit;
+    font-size:13.5px;font-weight:700;border-radius:9px;cursor:pointer;text-align:left}
+  .gymopt.on{color:var(--accent)}
+  .gymopt:active{background:var(--card2)}
+  .gymadd{display:flex;gap:6px;padding:8px 4px 3px;border-top:1px solid var(--line);margin-top:4px}
+  .gymadd input{flex:1;min-width:0;background:var(--card2);border:1px solid var(--line);border-radius:9px;
+    color:var(--text);font:inherit;font-size:13px;padding:8px 10px}
+  .gymadd button{background:var(--accent);color:var(--accent-ink);border:0;border-radius:9px;font:inherit;
+    font-size:13px;font-weight:800;padding:0 14px;cursor:pointer}
+
   /* toast */
   #toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,14px);
     background:#EAF1F8;color:#0A0E13;font-size:14px;font-weight:800;padding:11px 16px;
@@ -173,9 +203,18 @@
       Gym Log
     </div>
     <div class="hright">
+      <button class="gymchip" id="gymChip" type="button">My Gym</button>
       <div class="date" id="date"></div>
     </div>
   </header>
+
+  <div class="gymmenu" id="gymMenu" hidden>
+    <div id="gymList"></div>
+    <div class="gymadd">
+      <input id="gymName" type="text" placeholder="New gym name" maxlength="24" autocomplete="off">
+      <button id="gymAdd" type="button">Add</button>
+    </div>
+  </div>
 
   <!-- ============ HOME ============ -->
   <div id="view-home">
@@ -213,6 +252,12 @@
       <div class="reps" id="reps"></div>
       <div class="sets" id="sets"></div>
       <button class="addset" id="addSet" type="button">Pick pin + reps to add a set</button>
+    </section>
+
+    <section class="rest">
+      <div class="ctl-head"><span class="t">Rest timer</span><span class="h">saved per machine</span></div>
+      <button class="restbig" id="restBig" type="button"><span id="restTime">1:30</span><small id="restState">tap to start</small></button>
+      <div class="rpresets" id="rpresets"></div>
     </section>
 
     <section class="hist">
@@ -384,6 +429,7 @@
     $('view-machine').hidden = !isMachine;
     $('savebar').hidden = !isMachine;
     $('wrap').classList.toggle('home', !isMachine);
+    $('gymChip').textContent = gym().name;
     if(isMachine) renderMachine(machine(route.mid));
     else renderHome();
     window.scrollTo(0,0);
@@ -433,6 +479,85 @@
     $('grid').innerHTML = html;
     Array.prototype.forEach.call(document.querySelectorAll('.tile[data-mid]'), function(el){
       el.addEventListener('click', function(){ go('#/m/'+encodeURIComponent(el.getAttribute('data-mid'))); });
+    });
+  }
+
+  /* ================= rest timer (M2) ================= */
+  var rest = { left:90, dur:90, run:false, tick:null };
+
+  function fmtSec(s){ var m = Math.floor(s/60), ss = s%60; return m + ':' + (ss<10?'0':'') + ss; }
+
+  function renderRest(m){
+    $('restTime').textContent = fmtSec(rest.left);
+    $('restBig').classList.toggle('run', rest.run);
+    $('restState').textContent = rest.run ? 'resting - tap to pause' : (rest.left < rest.dur ? 'paused - tap to resume' : 'tap to start');
+    var box = $('rpresets'); box.innerHTML = '';
+    [60,90,120,180].forEach(function(sec){
+      var b = document.createElement('button');
+      b.className = 'rpre' + (sec === rest.dur ? ' on' : '');
+      b.type = 'button';
+      b.textContent = fmtSec(sec);
+      b.onclick = function(){
+        m.rest = sec; rest.dur = sec; rest.left = sec;
+        save(); renderRest(m);
+      };
+      box.appendChild(b);
+    });
+  }
+
+  function restToggle(m){
+    if(rest.run){
+      rest.run = false;
+      if(rest.tick){ clearInterval(rest.tick); rest.tick = null; }
+    } else {
+      if(rest.left <= 0) rest.left = rest.dur;
+      rest.run = true;
+      if(rest.tick) clearInterval(rest.tick);
+      rest.tick = setInterval(function(){
+        rest.left--;
+        if(rest.left <= 0){
+          rest.run = false;
+          clearInterval(rest.tick); rest.tick = null;
+          rest.left = rest.dur;
+          renderRest(m);
+          toast('Rest over - next set');
+          try { if(navigator.vibrate) navigator.vibrate([120,60,120]); } catch(e){}
+        } else {
+          $('restTime').textContent = fmtSec(rest.left);
+        }
+      }, 1000);
+    }
+    renderRest(m);
+  }
+
+  function restInit(m){
+    if(rest.tick){ clearInterval(rest.tick); rest.tick = null; }
+    rest.run = false;
+    rest.dur = m.rest || 90;
+    rest.left = rest.dur;
+  }
+
+  function restRestart(m){
+    rest.left = rest.dur;
+    if(rest.run){ $('restTime').textContent = fmtSec(rest.left); }
+    else restToggle(m);
+  }
+
+  /* ================= gym switcher (M3) ================= */
+  function renderGymMenu(){
+    var html = '';
+    state.gyms.forEach(function(g){
+      html += '<button class="gymopt'+(g.id===state.currentGym?' on':'')+'" data-g="'+g.id+'" type="button">'+esc(g.name)+(g.id===state.currentGym?' &#10003;':'')+'</button>';
+    });
+    $('gymList').innerHTML = html;
+    Array.prototype.forEach.call(document.querySelectorAll('.gymopt'), function(el){
+      el.addEventListener('click', function(){
+        state.currentGym = el.getAttribute('data-g');
+        save();
+        $('gymMenu').hidden = true;
+        render();
+        toast('Switched to ' + gym().name);
+      });
     });
   }
 
@@ -514,9 +639,13 @@
     $('addSet').onclick = function(){
       if(draft.v == null || draft.r == null) return;
       draft.sets.push({v:draft.v, r:draft.r});
+      restRestart(m);
       paintMachine(m);
     };
     $('save').onclick = function(){ saveSession(m); };
+    restInit(m);
+    renderRest(m);
+    $('restBig').onclick = function(){ restToggle(m); };
     paintMachine(m);
   }
 
@@ -651,6 +780,26 @@
 
   /* ================= boot ================= */
   $('brandHome').onclick = function(){ go('#/'); };
+  $('gymChip').onclick = function(e){
+    e.stopPropagation();
+    renderGymMenu();
+    $('gymMenu').hidden = !$('gymMenu').hidden;
+  };
+  $('gymAdd').onclick = function(){
+    var v = $('gymName').value.trim();
+    if(!v) return;
+    var g = {id:'g'+Date.now(), name:v};
+    state.gyms.push(g); state.currentGym = g.id;
+    $('gymName').value = '';
+    save();
+    $('gymMenu').hidden = true;
+    render();
+    toast('Added ' + v);
+  };
+  document.addEventListener('click', function(e){
+    var menu = $('gymMenu');
+    if(!menu.hidden && !menu.contains(e.target) && e.target !== $('gymChip')) menu.hidden = true;
+  });
   $('backHome').onclick = function(){ go('#/'); };
   $('date').textContent = new Date().toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'});
 
