@@ -343,6 +343,14 @@
   .langrow{display:flex;gap:8px;margin:0 0 12px}
   .langrow button{flex:1;min-height:44px;margin:0 !important}
   .langrow button.on{background:var(--accent) !important;color:var(--accent-ink) !important}
+  .tile .tlast{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4}
+  .tile .tlast .ago{display:block}
+  .tile.re{cursor:default}
+  .mvrow{display:flex;gap:8px;padding:0 10px 10px}
+  .mvrow button{flex:1;min-height:44px;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit;font-size:22px;font-weight:800;cursor:pointer}
+  .mvrow button:disabled{opacity:.3}
+  .reobar{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid rgba(214,255,60,.4);font-size:13.5px;line-height:1.4}
+  .reobar button{min-height:44px;padding:0 16px;border-radius:11px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:800;flex:none;cursor:pointer}
   [hidden]{display:none !important}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -385,8 +393,9 @@
     </section>
     <button class="sameagain" id="repeatAll" type="button" hidden></button>
     <div class="pinnote" id="pinNote" hidden><span data-i18n="pinNote"></span><button id="pinNoteOk" type="button" data-i18n="gotIt">Got it</button></div>
+    <div class="reobar" id="reoBar" hidden><span data-i18n="reorderHint"></span><button id="reoDone" type="button" data-i18n="reorderDone">Done</button></div>
     <div class="grid" id="grid"></div>
-    <div class="foot"><div data-i18n="localNote"></div><div class="row"><button id="histBtn" type="button" data-i18n="history">History</button><button id="bodyBtn" type="button"></button></div><div id="bodyList" class="blist"></div><div class="row"><button id="expBtn" type="button" data-i18n="exportBtn">Export backup</button><button id="impBtn" type="button" data-i18n="importBtn">Import backup</button><input id="impFile" type="file" accept="application/json,.json" hidden></div></div>
+    <div class="foot"><div data-i18n="localNote"></div><div class="row"><button id="histBtn" type="button" data-i18n="history">History</button><button id="bodyBtn" type="button"></button></div><div id="bodyList" class="blist"></div><div class="row"><button id="unitBtn" type="button"></button><button id="reoBtn" type="button" data-i18n="reorder">Reorder machines</button></div><div class="row"><button id="expBtn" type="button" data-i18n="exportBtn">Export backup</button><button id="impBtn" type="button" data-i18n="importBtn">Import backup</button><input id="impFile" type="file" accept="application/json,.json" hidden></div></div>
     <button class="addbtn" id="addMachine" type="button" data-i18n="addMachine">+ Add machine</button>
   </div>
 
@@ -510,7 +519,13 @@
     ['assisted-pullup','Assisted Pull-up','back','pin'],['iso-row-high','Iso Row (high)','back','weight'],['iso-row-low','Iso Row (low)','back','weight'],
     ['seated-cable-row','Seated Cable Row','back','pin'],['tbar-row','T-Bar Row','back','weight'],['straight-arm-pulldown','Straight-arm Pulldown','back','pin'],
     ['pullover','Pullover','back','pin'],['back-extension','Back Extension','back','weight'],['shoulder-press-plate','Shoulder Press (plate)','shoulders','weight'],
-    ['lateral-raise','Lateral Raise','shoulders','pin'],['hack-squat','Hack Squat','legs','weight'],['preacher-curl','Preacher Curl','arms','pin'],['triceps-pushdown','Triceps Pushdown','arms','pin']
+    ['lateral-raise','Lateral Raise','shoulders','pin'],['hack-squat','Hack Squat','legs','weight'],['preacher-curl','Preacher Curl','arms','pin'],['triceps-pushdown','Triceps Pushdown','arms','pin'],
+    ['leg-extension','Leg Extension','legs','pin'],['cable-biceps','Cable Biceps Curl','arms','pin'],['triceps-ext','Triceps Extension','arms','pin'],
+    ['seated-leg-curl','Seated Leg Curl','legs','pin'],['lying-leg-curl','Lying Leg Curl','legs','pin'],['standing-leg-curl','Standing Leg Curl','legs','pin'],
+    ['hip-abductor','Hip Abductor','legs','pin'],['hip-adductor','Hip Adductor','legs','pin'],['glute-drive','Glute Drive','legs','weight'],
+    ['seated-calf-raise','Seated Calf Raise','legs','weight'],['standing-calf-raise','Standing Calf Raise','legs','weight'],['belt-squat','Belt Squat','legs','weight'],
+    ['pendulum-squat','Pendulum Squat','legs','weight'],['ab-crunch','Ab Crunch','core','pin'],['rotary-torso','Rotary Torso','core','pin'],
+    ['captains-chair','Captain\'s Chair','core','weight'],['cable-crunch','Cable Crunch','core','pin']
   ].map(function(a){ return {id:a[0], name:a[1], muscle:a[2], kind:a[3]}; });
   var BADGES = {
     chest: 'data:image/png;base64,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',
@@ -630,15 +645,15 @@
   /* ================= strings (one table for every word the UI shows) ================= */
   var I18N = {
     en:{
-      appName:'Gym Log', history:'History', weeks:'Weeks', prTimeline:'Personal records', weekOf:'Week of {d}', oneDay:'1 day', nDays:'{n} days', volume:'Volume', noPrs:'No records yet. Beat an earlier session to set one.', target:'Weekly target', repeatAll:'Same as last workout', nMach:'{n} machines', oneMach:'1 machine', repeated:'Copied {n} machines to today', bodyW:'Body weight', failure:'Failure', notePh:'Note (optional)', renameMachine:'Rename', deleteMachine:'Delete machine', deleteMachineQ:'Delete {n} and its log?', renameGym:'Rename gym', deleteGym:'Delete gym', deleteGymQ:'Delete {n} and all its logs?', dateLbl:'Date', max:'max', repsLow:'reps', addToDay:'Add sets to this day', delSess:'Delete session', delSessQ:'Delete this whole session?', exportBtn:'Export backup', importBtn:'Import backup', localNote:'Your data is saved in this browser. Sign in to sync it across devices, or export a backup.', impOk:'Backup imported', impBad:'That file is not a valid backup', pinNote:'Pin = the hole you put the pin in on the weight stack. It is a position, not a weight.', gotIt:'Got it', all:'All', mu_chest:'Chest', mu_back:'Back', mu_shoulders:'Shoulders', mu_legs:'Legs', mu_arms:'Arms', catCustom:'Custom machine',
+      appName:'Gym Log', history:'History', weeks:'Weeks', prTimeline:'Personal records', weekOf:'Week of {d}', oneDay:'1 day', nDays:'{n} days', volume:'Volume', noPrs:'No records yet. Beat an earlier session to set one.', target:'Weekly target', repeatAll:'Same as last workout', nMach:'{n} machines', oneMach:'1 machine', repeated:'Copied {n} machines to today', bodyW:'Body weight', failure:'Failure', notePh:'Note (optional)', renameMachine:'Rename', deleteMachine:'Delete machine', deleteMachineQ:'Delete {n} and its log?', renameGym:'Rename gym', deleteGym:'Delete gym', deleteGymQ:'Delete {n} and all its logs?', dateLbl:'Date', max:'max', repsLow:'reps', addToDay:'Add sets to this day', delSess:'Delete session', delSessQ:'Delete this whole session?', exportBtn:'Export backup', importBtn:'Import backup', localNote:'Your data is saved in this browser. Sign in to sync it across devices, or export a backup.', impOk:'Backup imported', impBad:'That file is not a valid backup', pinNote:'Pin = the hole you put the pin in on the weight stack. It is a position, not a weight.', gotIt:'Got it', all:'All', mu_chest:'Chest', mu_back:'Back', mu_shoulders:'Shoulders', mu_legs:'Legs', mu_arms:'Arms', mu_core:'Core', catCustom:'Custom machine',
       thisWeek:'This week', nSets:'{n} sets', oneSet:'1 set', addMachine:'+ Add machine', addMachine2:'Add machine',
       machSub:'Pick what it trains and how you load it.', machName:'Machine name', save:'Save', close:'Close',
       typePin:'Pin stack machine', typeWeight:'Plates or free weight', nameNeeded:'Give it a name',
       notLogged:'Not logged yet', machines:'Machines', lastTime:'Last time', today:'Today', nothingYet:'Nothing yet',
       addFirst:'Add your first set below', firstSession:'First session', sameAgain:'Same again', sameAgainSub:'{w} · {n}',
-      weight:'Weight', kg:'kg', pin:'Pin', holdFaster:'Hold + or - to go faster', pinPos:'Pin position', optional:'optional',
+      weight:'Weight', kg:'kg', lb:'lb', unitsLbl:'Units', reorder:'Reorder machines', reorderDone:'Done', reorderHint:'Use the arrows to move machines. Tap Done when finished.', moveEarlier:'Move earlier', moveLater:'Move later', pin:'Pin', holdFaster:'Hold + or - to go faster', pinPos:'Pin position', optional:'optional',
       tapPlate:'or tap the plate on the photo', reps:'Reps', addSet:'+ Add set', setWeightFirst:'Set a weight to add a set',
-      setSaved:'Set {n} saved', removeSet:'Remove set', lower:'Lower', higher:'Higher', weightIn:'Weight in kg',
+      setSaved:'Set {n} saved', removeSet:'Remove set', lower:'Lower', higher:'Higher', weightIn:'Weight',
       rest:'Rest timer', restSaved:'saved per machine', tapStart:'tap to start', resting:'resting - tap to pause',
       paused:'paused - tap to resume', restDone:'Rest done - tap to restart', restOver:'Rest over - next set',
       yourLog:'Your log', histEmpty:'No sessions yet. Log your first set.', progress:'Progress',
@@ -656,15 +671,15 @@
       srWeight:'Weight {n} kilograms', srPin:'Pin {n}'
     },
     ar:{
-      appName:'Gym Log', history:'السجل الكامل', weeks:'الأسابيع', prTimeline:'الأرقام القياسية', weekOf:'أسبوع {d}', oneDay:'يوم واحد', nDays:'{n} أيام', volume:'الحجم', noPrs:'لسه مفيش أرقام قياسية. اكسر تمرينة قديمة عشان تسجل رقم.', target:'الهدف الأسبوعي', repeatAll:'زي آخر تمرينة', nMach:'{n} أجهزة', oneMach:'جهاز واحد', repeated:'اتنسخ {n} جهاز على النهارده', bodyW:'وزن الجسم', failure:'لحد الفشل', notePh:'ملاحظة (اختياري)', renameMachine:'غيّر اسم الجهاز', deleteMachine:'امسح الجهاز', deleteMachineQ:'تمسح {n} وسجلّه؟', renameGym:'غيّر اسم الجيم', deleteGym:'امسح الجيم', deleteGymQ:'تمسح {n} وكل سجلّاته؟', dateLbl:'التاريخ', max:'الحد الأقصى', repsLow:'عدّات', addToDay:'ضيف سيتات لليوم ده', delSess:'امسح التمرين', delSessQ:'تمسح التمرين ده كله؟', exportBtn:'صدّر نسخة احتياطية', importBtn:'استورد نسخة احتياطية', localNote:'بياناتك محفوظة في المتصفح ده. سجّل دخول عشان تتزامن على كل أجهزتك، أو صدّر نسخة احتياطية.', impOk:'النسخة اتاستوردت', impBad:'الملف ده مش نسخة صالحة', pinNote:'البن هو الخرم اللي بتحط فيه الدبوس في كتلة الأوزان. ده مكان مش وزن.', gotIt:'تمام', all:'الكل', mu_chest:'صدر', mu_back:'ضهر', mu_shoulders:'كتف', mu_legs:'رجل', mu_arms:'دراعات', catCustom:'جهاز تاني',
+      appName:'Gym Log', history:'السجل الكامل', weeks:'الأسابيع', prTimeline:'الأرقام القياسية', weekOf:'أسبوع {d}', oneDay:'يوم واحد', nDays:'{n} أيام', volume:'الحجم', noPrs:'لسه مفيش أرقام قياسية. اكسر تمرينة قديمة عشان تسجل رقم.', target:'الهدف الأسبوعي', repeatAll:'زي آخر تمرينة', nMach:'{n} أجهزة', oneMach:'جهاز واحد', repeated:'اتنسخ {n} جهاز على النهارده', bodyW:'وزن الجسم', failure:'لحد الفشل', notePh:'ملاحظة (اختياري)', renameMachine:'غيّر اسم الجهاز', deleteMachine:'امسح الجهاز', deleteMachineQ:'تمسح {n} وسجلّه؟', renameGym:'غيّر اسم الجيم', deleteGym:'امسح الجيم', deleteGymQ:'تمسح {n} وكل سجلّاته؟', dateLbl:'التاريخ', max:'الحد الأقصى', repsLow:'عدّات', addToDay:'ضيف سيتات لليوم ده', delSess:'امسح التمرين', delSessQ:'تمسح التمرين ده كله؟', exportBtn:'صدّر نسخة احتياطية', importBtn:'استورد نسخة احتياطية', localNote:'بياناتك محفوظة في المتصفح ده. سجّل دخول عشان تتزامن على كل أجهزتك، أو صدّر نسخة احتياطية.', impOk:'النسخة اتاستوردت', impBad:'الملف ده مش نسخة صالحة', pinNote:'البن هو الخرم اللي بتحط فيه الدبوس في كتلة الأوزان. ده مكان مش وزن.', gotIt:'تمام', all:'الكل', mu_chest:'صدر', mu_back:'ضهر', mu_shoulders:'كتف', mu_legs:'رجل', mu_arms:'دراعات', mu_core:'بطن', catCustom:'جهاز تاني',
       thisWeek:'الأسبوع ده', nSets:'{n} سيت', oneSet:'سيت واحد', addMachine:'+ ضيف جهاز', addMachine2:'ضيف جهاز',
       machSub:'اختار الجهاز بيشغّل إيه وبتحمّله إزاي.', machName:'اسم الجهاز', save:'احفظ', close:'اقفل',
       typePin:'جهاز بدبوس', typeWeight:'أوزان أو حديد حر', nameNeeded:'اكتب اسم للجهاز',
       notLogged:'لسه متسجلش', machines:'الأجهزة', lastTime:'آخر مرة', today:'النهاردة', nothingYet:'لسه مفيش',
       addFirst:'سجّل أول سيت تحت', firstSession:'أول تمرينة', sameAgain:'زي المرة اللي فاتت', sameAgainSub:'{w} · {n}',
-      weight:'الوزن', kg:'كجم', pin:'دبوس', holdFaster:'دوس مطوّل على + أو - عشان تزيد أسرع', pinPos:'مكان الدبوس', optional:'اختياري',
+      weight:'الوزن', kg:'كجم', lb:'رطل', unitsLbl:'الوحدة', reorder:'رتّب الأجهزة', reorderDone:'تمام', reorderHint:'استخدم الأسهم عشان تحرّك الأجهزة. دوس تمام لما تخلّص.', moveEarlier:'قدّم', moveLater:'أخّر', pin:'دبوس', holdFaster:'دوس مطوّل على + أو - عشان تزيد أسرع', pinPos:'مكان الدبوس', optional:'اختياري',
       tapPlate:'أو دوس على الشريحة في الصورة', reps:'العدّات', addSet:'+ ضيف سيت', setWeightFirst:'حدد الوزن الأول عشان تضيف سيت',
-      setSaved:'السيت {n} اتسجل', removeSet:'امسح السيت', lower:'أقل', higher:'أكتر', weightIn:'الوزن بالكيلو',
+      setSaved:'السيت {n} اتسجل', removeSet:'امسح السيت', lower:'أقل', higher:'أكتر', weightIn:'الوزن',
       rest:'وقت الراحة', restSaved:'متسجل لكل جهاز', tapStart:'دوس عشان تبدأ', resting:'بتاخد راحة - دوس عشان توقّف',
       paused:'واقف - دوس عشان تكمّل', restDone:'الراحة خلصت - دوس عشان تبدأ تاني', restOver:'الراحة خلصت - السيت الجاي',
       yourLog:'السجل بتاعك', histEmpty:'لسه مفيش تمارين. سجّل أول سيت.', progress:'التقدم',
@@ -683,7 +698,9 @@
     }
   };
   var LANG = 'en';
+  function unit(){ return (typeof state !== 'undefined' && state && state.unit === 'lb') ? 'lb' : 'kg'; }
   function t(k, v){
+    if(k === 'kg' && unit() === 'lb') k = 'lb';
     var s = (I18N[LANG] && I18N[LANG][k] != null) ? I18N[LANG][k] : (I18N.en[k] != null ? I18N.en[k] : k);
     if(v && v.n === 1){ if(k === 'nSets' && I18N[LANG].oneSet) return I18N[LANG].oneSet; if(k === 'nMach' && I18N[LANG].oneMach) return I18N[LANG].oneMach; }
     if(v){ Object.keys(v).forEach(function(n){ s = s.split('{'+n+'}').join(v[n]); }); }
@@ -718,6 +735,9 @@
     if(window.__glLang) window.__glLang();
   }
   function fmtN(n){ return String(Math.round(n*100)/100); }
+  function fw(x){ return fmtN(unit() === 'lb' ? Math.round(x*2.20462*10)/10 : x); }
+  function toKg(x){ return unit() === 'lb' ? Math.round(x/2.20462*1000)/1000 : x; }
+  function fwu(m, x){ return unitOf(m,x) === 'kg' ? fw(sv(x)) : fmtN(sv(x)); }
   function sv(s){ return s.w != null ? s.w : s.v; }
   function unitOf(m, s){ return (m.kind === 'weight' || s.w != null) ? 'kg' : 'pin'; }
   function iso(x){ return '\u2068' + x + '\u2069'; }
@@ -725,10 +745,10 @@
     var rr = bold ? '<b>'+r+'</b>' : String(r);
     return LANG === 'ar' ? iso(a) + ' \u00b7 ' + iso(rr + ' ' + t('repsLow')) : a + ' \u00d7 ' + rr;
   }
-  function valTxt(m, s){ return unitOf(m,s) === 'kg' ? fmtN(sv(s))+' '+t('kg') : t('pin')+' '+s.v; }
+  function valTxt(m, s){ return unitOf(m,s) === 'kg' ? fw(sv(s))+' '+t('kg') : t('pin')+' '+s.v; }
   function setDesc(m, s){
     var kgv = unitOf(m,s) === 'kg';
-    var main = kgv ? '<span>'+fmtN(sv(s))+'</span> '+t('kg') : t('pin')+' <span>'+s.v+'</span>';
+    var main = kgv ? '<span>'+fw(sv(s))+'</span> '+t('kg') : t('pin')+' <span>'+s.v+'</span>';
     var extra = (kgv && m.kind === 'pin' && s.v != null) ? ' <small class="pn">'+t('pin')+' '+s.v+'</small>' : '';
     var fl = s.f ? ' <small class="pn">'+t('failure')+'</small>' : '';
     var nt = s.n ? ' <small class="pn">&ldquo;'+esc(s.n)+'&rdquo;</small>' : '';
@@ -739,7 +759,7 @@
     if(!b) return '';
     return iso(t('nSets',{n:s.sets.length})) + ' &middot; ' + setTxt('<b>'+valTxt(m,b)+'</b>', b.r, true);
   }
-  var MUSCLE_ORDER = ['chest','back','shoulders','arms','legs'];
+  var MUSCLE_ORDER = ['chest','back','shoulders','arms','legs','core'];
   var MUSCLE_LABEL = {chest:'Chest', back:'Back', shoulders:'Shoulders', legs:'Legs'};
   var MUSCLE_GLYPH = {
     chest:'<path d="M4 20V9l4-3 4 3v11M12 20V9l4-3 4 3v11M4 20h16"/>',
@@ -789,10 +809,11 @@
       el.addEventListener('click', function(){ homeTab = el.getAttribute('data-t'); try { localStorage.setItem('gymlog.tab', homeTab); } catch(e){} renderHome(); });
     });
 
-    paintRepeat(); paintBody();
+    paintRepeat(); paintBody(); paintUnit();
     var list = state.machines.filter(function(m){ return homeTab==='all' || m.muscle===homeTab; });
     var html = '';
-    list.forEach(function(m){
+    $('reoBar').hidden = !reorderMode;
+    list.forEach(function(m, li){
       var last = lastSession(m.id);
       var ph;
       if(photoSrc(m)){
@@ -802,13 +823,21 @@
       }
       var badge = '';
       var b = last ? bestSet(last) : null;
-      if(b) badge = '<div class="tb">'+fmtN(sv(b))+' <small>'+(unitOf(m,b)==='kg'?t('kg'):t('pin'))+'</small></div>';
+      if(b) badge = '<div class="tb">'+fwu(m,b)+' <small>'+(unitOf(m,b)==='kg'?t('kg'):t('pin'))+'</small></div>';
       var sub;
       if(last){
         sub = '<div class="tlast">'+(b ? setTxt('<b>'+valTxt(m,b)+'</b>', b.r)+' ' : '')+
-              '<span class="ago">&middot; '+iso(whenLabel(last.d))+'</span></div>';
+              '<span class="ago">'+iso(whenLabel(last.d))+'</span></div>';
       } else {
         sub = '<div class="tnever">'+t('notLogged')+'</div>';
+      }
+      if(reorderMode){
+        var al = LANG === 'ar' ? ['\u203a','\u2039'] : ['\u2039','\u203a'];
+        html += '<div class="tile re"><div class="ph'+(photoSrc(m)?'':' np')+'">'+ph+badge+'</div>'+
+                '<div class="tinfo"><div class="tname">'+esc(m.name)+'</div></div>'+
+                '<div class="mvrow"><button type="button" data-mv="-1" data-mid="'+m.id+'" aria-label="'+t('moveEarlier')+'"'+(li===0?' disabled':'')+'>'+al[0]+'</button>'+
+                '<button type="button" data-mv="1" data-mid="'+m.id+'" aria-label="'+t('moveLater')+'"'+(li===list.length-1?' disabled':'')+'>'+al[1]+'</button></div></div>';
+        return;
       }
       html += '<button class="tile" data-mid="'+m.id+'" type="button"><div class="ph'+(photoSrc(m)?'':' np')+'">'+ph+badge+'</div>'+
               '<div class="tinfo"><div class="tname">'+esc(m.name)+'</div>'+sub+'</div></button>';
@@ -817,8 +846,24 @@
     Array.prototype.forEach.call(document.querySelectorAll('.tile[data-mid]'), function(el){
       el.addEventListener('click', function(){ go('#/m/'+encodeURIComponent(el.getAttribute('data-mid'))); });
     });
+    Array.prototype.forEach.call(document.querySelectorAll('.mvrow button'), function(el){
+      el.addEventListener('click', function(){
+        var id = el.getAttribute('data-mid'), dir = +el.getAttribute('data-mv');
+        var vis = state.machines.filter(function(m){ return homeTab==='all' || m.muscle===homeTab; });
+        var i = vis.findIndex(function(m){ return m.id === id; }), j = i + dir;
+        if(i < 0 || j < 0 || j >= vis.length) return;
+        var a = state.machines.indexOf(vis[i]), b = state.machines.indexOf(vis[j]);
+        var tmp = state.machines[a]; state.machines[a] = state.machines[b]; state.machines[b] = tmp;
+        save(); var y = window.scrollY; renderHome(); window.scrollTo(0, y);
+      });
+    });
     renderVolume();
   }
+  var reorderMode = false;
+  function paintUnit(){ $('unitBtn').textContent = t('unitsLbl') + ': ' + t('kg'); }
+  $('unitBtn').onclick = function(){ state.unit = unit() === 'lb' ? 'kg' : 'lb'; save(); applyStatic(); paintUnit(); render(); };
+  $('reoBtn').onclick = function(){ reorderMode = true; renderHome(); window.scrollTo(0,0); };
+  $('reoDone').onclick = function(){ reorderMode = false; renderHome(); };
 
   /* ================= PR + progress (M5) ================= */
   function vol(x){ return sv(x) * x.r; }
@@ -852,6 +897,7 @@
     svg.style.display = '';
     var rtl = LANG === 'ar';
     var vals = arr.map(function(s){ return s.sets.reduce(function(a,x){ return a + sv(x)*x.r; }, 0); });
+    var cv = arr.every(function(s){ return s.sets.every(function(x){ return unitOf(m,x) === 'kg'; }); });
     var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
     if(mx === mn){ mx += 1; mn = Math.max(0, mn - 1); }
     var W = 340, H = 150, L = 38, R = 8, T = 14, B = 26;
@@ -862,8 +908,8 @@
     var anchor = rtl ? 'start' : 'end', ax = rtl ? W - L + 6 : L - 6;
     var g = '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(mx)+'" y2="'+Y(mx)+'" stroke="#24272E"/>'+
             '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(mn)+'" y2="'+Y(mn)+'" stroke="#24272E"/>'+
-            '<text x="'+ax+'" y="'+(Y(mx)+4)+'" text-anchor="'+anchor+'" font-size="11" fill="#A9AFBB">'+fmtN(mx)+'</text>'+
-            '<text x="'+ax+'" y="'+(Y(mn)+4)+'" text-anchor="'+anchor+'" font-size="11" fill="#A9AFBB">'+fmtN(mn)+'</text>';
+            '<text x="'+ax+'" y="'+(Y(mx)+4)+'" text-anchor="'+anchor+'" font-size="11" fill="#A9AFBB">'+(cv?fw:fmtN)(mx)+'</text>'+
+            '<text x="'+ax+'" y="'+(Y(mn)+4)+'" text-anchor="'+anchor+'" font-size="11" fill="#A9AFBB">'+(cv?fw:fmtN)(mn)+'</text>';
     g += '<polyline points="'+pts.join(' ')+'" fill="none" stroke="#D6FF3C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
     vals.forEach(function(v,i){
       g += '<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="'+(v===Math.max.apply(null,vals)?5:3.5)+'" fill="'+(i===vals.length-1||v===Math.max.apply(null,vals)?'#D6FF3C':'#0E0F12')+'" stroke="#D6FF3C" stroke-width="2"/>';
@@ -918,7 +964,7 @@
       return '<div class="hrow2"><div class="top"><span class="d">' + t('weekOf',{d:fmtDate(w)}) + '</span></div><div class="chips">' +
         '<span class="chip">' + (Object.keys(o.days).length === 1 ? t('oneDay') : t('nDays',{n:Object.keys(o.days).length})) + '</span>' +
         '<span class="chip">' + t('nSets',{n:o.sets}) + '</span><span class="chip">' + (o.mach === 1 ? t('oneMach') : t('nMach',{n:o.mach})) + '</span>' +
-        '<span class="chip">' + t('volume') + ' ' + fmtN(o.vol) + '</span></div></div>';
+        '<span class="chip">' + t('volume') + ' ' + fw(o.vol) + '</span></div></div>';
     }).join('') || '<div class="empty">' + t('histEmpty') + '</div>';
   }
   function histPRs(){
@@ -972,11 +1018,11 @@
   function paintBody(){
     var a = state.body || [], b = $('bodyBtn');
     var last = a[a.length-1];
-    b.textContent = t('bodyW') + (last ? ': ' + fmtN(last.kg) + ' ' + t('kg') + ' \u00b7 ' + fmtDate(last.d) : '');
-    $('bodyList').textContent = a.slice(-6,-1).reverse().map(function(x){ return fmtN(x.kg) + ' ' + t('kg') + ' (' + fmtDate(x.d) + ')'; }).join('  \u00b7  ');
+    b.textContent = t('bodyW') + (last ? ': ' + fw(last.kg) + ' ' + t('kg') + ' \u00b7 ' + fmtDate(last.d) : '');
+    $('bodyList').textContent = a.slice(-6,-1).reverse().map(function(x){ return fw(x.kg) + ' ' + t('kg') + ' (' + fmtDate(x.d) + ')'; }).join('  \u00b7  ');
   }
   $('bodyBtn').onclick = function(){
-    var v = parseFloat(String(window.prompt(t('bodyW') + ' (' + t('kg') + ')', '') || '').replace(',', '.'));
+    var v = toKg(parseFloat(String(window.prompt(t('bodyW') + ' (' + t('kg') + ')', '') || '').replace(',', '.')));
     if(!(v > 20 && v < 400)) return;
     var a = state.body || (state.body = []);
     var i = a.findIndex(function(x){ return x.d === today(); });
@@ -1198,9 +1244,14 @@
   }
 
   function stepW(m, d){
-    var step = m.step || 2.5;
     var cur = draft.w == null ? 0 : draft.w;
-    draft.w = Math.max(0, Math.min(500, Math.round((cur + d*step)*100)/100));
+    if(unit() === 'lb'){
+      var dc = Math.round(cur*2.20462*10)/10;
+      draft.w = Math.max(0, Math.min(500, toKg(Math.round((dc + d*5)*10)/10)));
+    } else {
+      var step = m.step || 2.5;
+      draft.w = Math.max(0, Math.min(500, Math.round((cur + d*step)*100)/100));
+    }
     if(draft.r == null) draft.r = 10;
     writeDraft(m); paintMachine(m);
   }
@@ -1256,7 +1307,7 @@
     var wv = $('wVal');
     wv.onchange = function(){
       var n = parseFloat(String(wv.value).replace(',', '.'));
-      draft.w = isNaN(n) ? null : Math.max(0, Math.min(500, n));
+      draft.w = isNaN(n) ? null : Math.max(0, Math.min(500, toKg(n)));
       writeDraft(m); paintMachine(m);
     };
     wv.onfocus = function(){ try { wv.select(); } catch(e){} };
@@ -1278,7 +1329,7 @@
     var differs = sd && (sd.w !== draft.w || sd.v !== draft.v || sd.r !== draft.r) && sd.w != null;
     bar.hidden = !differs;
     if(differs){
-      $('draftTxt').textContent = t('unfinished',{x: setTxt(fmtN(sd.w)+' '+t('kg'), sd.r)+(sd.v!=null?' \u00b7 '+iso(t('pin')+' '+sd.v):'')});
+      $('draftTxt').textContent = t('unfinished',{x: setTxt(fw(sd.w)+' '+t('kg'), sd.r)+(sd.v!=null?' \u00b7 '+iso(t('pin')+' '+sd.v):'')});
       $('draftResume').onclick = function(){ draft.w = sd.w; draft.v = sd.v; draft.r = sd.r; bar.hidden = true; paintMachine(m); };
       $('draftDiscard').onclick = function(){ clearDraft(m); bar.hidden = true; };
     }
@@ -1300,11 +1351,11 @@
     }
     if(tx && draft.v != null && m.kind === 'pin') tx.textContent = String(draft.v);
     var wv = $('wVal');
-    if(document.activeElement !== wv) wv.value = draft.w == null ? '' : fmtN(draft.w);
+    if(document.activeElement !== wv) wv.value = draft.w == null ? '' : fw(draft.w);
     var pmax = m.maxPin || 20;
     $('pVal').textContent = draft.v == null ? '-' : String(draft.v) + (draft.v >= pmax ? ' \u00b7 ' + t('max') : '');
     $('pplus').disabled = draft.v != null && draft.v >= pmax;
-    if(draft.w != null) sr(t('srWeight',{n:fmtN(draft.w)}));
+    if(draft.w != null) sr(t('srWeight',{n:fw(draft.w)}));
     /* reps */
     var box = $('reps'); box.innerHTML = '';
     [6,8,10,12,15].forEach(function(r){
@@ -1338,7 +1389,7 @@
     btn.disabled = !ready;
     btn.classList.toggle('done', !ready);
     btn.textContent = ready
-      ? t('addSet') + ' \u00b7 ' + setTxt(draft.w != null ? fmtN(draft.w) + ' ' + t('kg') : t('pin') + ' ' + draft.v, draft.r == null ? 10 : draft.r)
+      ? t('addSet') + ' \u00b7 ' + setTxt(draft.w != null ? fw(draft.w) + ' ' + t('kg') : t('pin') + ' ' + draft.v, draft.r == null ? 10 : draft.r)
       : t('setWeightFirst');
     paintLast(m);
     paintAgain(m);
@@ -1366,7 +1417,7 @@
     }
     var b = bestSet(last);
     $('lastK').textContent = t('lastTime');
-    $('lastV').innerHTML = '<bdi>' + setTxt(unitOf(m,b)==='kg' ? '<span>'+fmtN(sv(b))+'</span> '+t('kg') : t('pin')+' <span>'+b.v+'</span>', b.r) +
+    $('lastV').innerHTML = '<bdi>' + setTxt(unitOf(m,b)==='kg' ? '<span>'+fw(sv(b))+'</span> '+t('kg') : t('pin')+' <span>'+b.v+'</span>', b.r) +
       ' &middot; ' + iso(t('nSets',{n:last.sets.length})) + '</bdi>';
     $('lastWhen').textContent = whenLabel(last.d) + ' \u00b7 ' + fmtDate(last.d);
   }
@@ -1383,10 +1434,10 @@
       var dl = '';
       if(prev && b && unitOf(m,b) === unitOf(m,prev)){
         var dv = Math.round((sv(b) - sv(prev))*100)/100;
-        if(dv > 0) dl = '<span class="dl up">+'+fmtN(dv)+' '+(unitOf(m,b)==='kg'?t('kg'):t('pin'))+'</span>';
-        else if(dv < 0) dl = '<span class="dl">'+fmtN(dv)+' '+(unitOf(m,b)==='kg'?t('kg'):t('pin'))+'</span>';
+        if(dv > 0) dl = '<span class="dl up">+'+(unitOf(m,b)==='kg'?fw(dv):fmtN(dv))+' '+(unitOf(m,b)==='kg'?t('kg'):t('pin'))+'</span>';
+        else if(dv < 0) dl = '<span class="dl">'+(unitOf(m,b)==='kg'?fw(dv):fmtN(dv))+' '+(unitOf(m,b)==='kg'?t('kg'):t('pin'))+'</span>';
       }
-      var chips = s.sets.map(function(x){ return '<span class="chip">'+(unitOf(m,x)==='kg'?fmtN(sv(x))+' '+t('kg'):t('pin')+' '+x.v)+' &times; '+x.r+'</span>'; }).join('');
+      var chips = s.sets.map(function(x){ return '<span class="chip">'+(unitOf(m,x)==='kg'?fw(sv(x))+' '+t('kg'):t('pin')+' '+x.v)+' &times; '+x.r+'</span>'; }).join('');
       html += '<div class="hrow2" role="button" tabindex="0" data-d="'+s.d+'"><div class="top"><span class="d">'+(s.d === today() ? t('today') : fmtDate(s.d))+'</span>'+dl+'</div><div class="chips">'+chips+'</div></div>';
     });
     $('hist').innerHTML = html;
@@ -1684,5 +1735,8 @@ if('serviceWorker' in navigator){
 <script src="assets-2.js" async onload="window.__glImgs&&window.__glImgs()"></script>
 <script src="assets-3.js" async onload="window.__glImgs&&window.__glImgs()"></script>
 <script src="assets-4.js" async onload="window.__glImgs&&window.__glImgs()"></script>
+<script src="assets-5.js" async onload="window.__glImgs&&window.__glImgs()"></script>
+<script src="assets-6.js" async onload="window.__glImgs&&window.__glImgs()"></script>
+<script src="assets-7.js" async onload="window.__glImgs&&window.__glImgs()"></script>
 </body>
-      </html>
+  </html>
