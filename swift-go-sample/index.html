@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swift GO Car Rental | Wedding &amp; Executive Cars, Cairo</title>
+<meta name="description" content="Wedding cars, limousines, Mercedes and VIP rides in Cairo. Airport transfers and corporate cars. Book on WhatsApp.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top"><img src="img/logo.jpg" alt="Swift GO"></a>
+  <nav>
+    <a href="#services" data-i="n_services">Services</a>
+    <a href="#fleet" data-i="n_fleet">Fleet</a>
+    <a href="#book" data-i="n_book">Book</a>
+    <a href="#reviews" data-i="n_reviews">Reviews</a>
+    <a href="#contact" data-i="n_contact">Contact</a>
+  </nav>
+  <button id="lang" class="lang" aria-label="language">عربي</button>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-img" style="background-image:url(img/c09.jpg)"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-in">
+    <p class="kicker" data-i="h_kicker">Wedding &amp; Executive Cars · Cairo</p>
+    <h1 data-i="h_title">Your day deserves the best choice</h1>
+    <p class="sub" data-i="h_sub">Limousines, Mercedes and VIP cars for weddings, airport transfers and corporate events. Decorated and ready.</p>
+    <div class="cta">
+      <a class="btn" href="#book" data-i="h_cta1">Check availability</a>
+      <a class="btn ghost" href="https://wa.me/201204485521" data-i="h_cta2">WhatsApp us</a>
+    </div>
+    <ul class="trust">
+      <li data-i="t1">Chauffeur included</li>
+      <li data-i="t2">Flower decoration</li>
+      <li data-i="t3">InstaPay &amp; e-wallet</li>
+    </ul>
+  </div>
+</section>
+
+<section class="strip">
+  <div><b>1,500+</b><span data-i="s1">Instagram family</span></div>
+  <div><b>Heliopolis</b><span data-i="s2">Office near Cairo Airport</span></div>
+  <div><b>24/7</b><span data-i="s3">WhatsApp bookings</span></div>
+</section>
+
+<section id="services" class="sec">
+  <h2 data-i="sv_h">What we do</h2>
+  <div class="cards4">
+    <a class="svc" href="#fleet" data-f="wedding"><img src="img/c33.jpg" alt=""><div><h3 data-i="sv1">Wedding cars</h3><p data-i="sv1p">Decorated cars for the bride and groom, the zaffa and the photo shoot.</p></div></a>
+    <a class="svc" href="#fleet" data-f="limo"><img src="img/c13.jpg" alt=""><div><h3 data-i="sv2">Limousines</h3><p data-i="sv2p">Cadillac and Chrysler limos for weddings, birthdays, graduations.</p></div></a>
+    <a class="svc" href="#fleet" data-f="vip"><img src="img/c14.jpg" alt=""><div><h3 data-i="sv3">VIP &amp; airport</h3><p data-i="sv3p">Meet and greet at the airport, VIP rides with a professional driver.</p></div></a>
+    <a class="svc" href="#fleet" data-f="corp"><img src="img/c18.jpg" alt=""><div><h3 data-i="sv4">Corporate</h3><p data-i="sv4p">Executive cars for events, delegations and monthly contracts.</p></div></a>
+  </div>
+</section>
+
+<section id="fleet" class="sec dark">
+  <h2 data-i="fl_h">Our fleet</h2>
+  <div class="filters" id="filters">
+    <button class="on" data-f="all" data-i="f_all">All</button>
+    <button data-f="wedding" data-i="f_wed">Wedding</button>
+    <button data-f="limo" data-i="f_limo">Limousine</button>
+    <button data-f="vip" data-i="f_vip">VIP &amp; SUV</button>
+    <button data-f="corp" data-i="f_corp">Corporate</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note" data-i="fl_note">Sample listing. Final cars, photos and prices are set by Swift GO.</p>
+</section>
+
+<section class="sec">
+  <h2 data-i="pk_h">Packages</h2>
+  <div class="pk">
+    <div class="p"><h3 data-i="pk1">Wedding</h3><p class="pr" data-i="pr">Ask for today's offer</p><ul><li data-i="pk1a">Decorated car with flowers</li><li data-i="pk1b">Chauffeur</li><li data-i="pk1c">Photo shoot time</li></ul><a class="btn sm" href="#book" data-i="pk_btn">Request</a></div>
+    <div class="p hot"><h3 data-i="pk2">Limousine night</h3><p class="pr" data-i="pr2">Ask for today's offer</p><ul><li data-i="pk2a">Cadillac or Chrysler limo</li><li data-i="pk2b">Birthday, graduation, party</li><li data-i="pk2c">Chauffeur</li></ul><a class="btn sm" href="#book" data-i="pk_btn2">Request</a></div>
+    <div class="p"><h3 data-i="pk3">Airport &amp; corporate</h3><p class="pr" data-i="pr3">Ask for today's offer</p><ul><li data-i="pk3a">Airport meet and greet</li><li data-i="pk3b">Executive Mercedes</li><li data-i="pk3c">Monthly contracts</li></ul><a class="btn sm" href="#book" data-i="pk_btn3">Request</a></div>
+  </div>
+</section>
+
+<section id="book" class="sec dark">
+  <h2 data-i="bk_h">Request a booking</h2>
+  <p class="lead" data-i="bk_p">Fill this in. It opens WhatsApp with your request ready to send.</p>
+  <form id="form" class="form">
+    <label><span data-i="l_name">Name</span><input name="name" required></label>
+    <label><span data-i="l_phone">Phone</span><input name="phone" type="tel" required></label>
+    <label><span data-i="l_type">Occasion</span>
+      <select name="type"><option value="Wedding" data-i="o1">Wedding</option><option value="Limousine" data-i="o2">Limousine night</option><option value="Airport transfer" data-i="o3">Airport transfer</option><option value="Corporate" data-i="o4">Corporate</option></select></label>
+    <label><span data-i="l_date">Date</span><input name="date" type="date" required></label>
+    <label><span data-i="l_car">Car</span><select name="car" id="carSel"></select></label>
+    <label><span data-i="l_pick">Pickup place</span><input name="pick"></label>
+    <label class="chk"><input type="checkbox" name="deco" checked><span data-i="l_deco">Flower decoration</span></label>
+    <button class="btn" type="submit" data-i="bk_btn">Send on WhatsApp</button>
+  </form>
+</section>
+
+<section id="gallery" class="sec">
+  <h2 data-i="g_h">Real moments</h2>
+  <div class="gal">
+    <img src="img/c39.jpg" alt=""><img src="img/c38.jpg" alt=""><img src="img/c01.jpg" alt=""><img src="img/c44.jpg" alt=""><img src="img/c11.jpg" alt=""><img src="img/c43.jpg" alt="">
+  </div>
+</section>
+
+<section id="reviews" class="sec dark">
+  <h2 data-i="rv_h">What clients say</h2>
+  <div class="rv">
+    <blockquote data-i="rv1">Sample review. Real client reviews from the Instagram highlight go here.<cite>Client name</cite></blockquote>
+    <blockquote data-i="rv2">Sample review. Add a short quote with a wedding photo.<cite>Client name</cite></blockquote>
+  </div>
+</section>
+
+<section id="faq" class="sec">
+  <h2 data-i="q_h">Good to know</h2>
+  <details><summary data-i="q1">How do I pay?</summary><p data-i="q1a">InstaPay, e-wallet, or visit our office.</p></details>
+  <details><summary data-i="q2">How do I book?</summary><p data-i="q2a">Send the form, call, or message us on WhatsApp. We confirm the car and the price.</p></details>
+  <details><summary data-i="q3">Is the car decorated?</summary><p data-i="q3a">Yes, flower decoration is available for weddings.</p></details>
+</section>
+
+<section id="contact" class="sec dark contact">
+  <div>
+    <h2 data-i="c_h">Visit or call</h2>
+    <p>📍 <span data-i="addr">4 Khaled Ibn El Walid St., Sheraton Heliopolis, next to El Sadeek Mosque, Cairo</span></p>
+    <p>📞 <a href="tel:+201204485521" dir="ltr">01204485521</a></p>
+    <p>📷 <a href="https://www.instagram.com/swift_go_car_rental/">@swift_go_car_rental</a></p>
+    <a class="btn" href="https://wa.me/201204485521" data-i="h_cta2">WhatsApp us</a>
+  </div>
+  <iframe title="map" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=31.3700%2C30.1010%2C31.4000%2C30.1180&amp;layer=mapnik"></iframe>
+</section>
+
+<footer>© Swift GO Car Rental · <span data-i="foot">Sample design, not the final site</span></footer>
+<a class="wa" href="https://wa.me/201204485521" aria-label="WhatsApp">WhatsApp</a>
+<script src="app.js"></script>
+</body>
+</html>
