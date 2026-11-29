@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLIO — Premium Car Care at Your Doorstep</title>
+<style>
+  :root{
+    --lime:#E7FC55;
+    --lime-dim:#c8e33f;
+    --char:#2B2B2B;
+    --char2:#1f1f1f;
+    --char3:#383838;
+    --ink:#f4f4f4;
+    --muted:#a9a9a9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    background:var(--char2);color:var(--ink);
+    max-width:430px;margin:0 auto;min-height:100vh;
+    box-shadow:0 0 60px rgba(0,0,0,.6);
+  }
+  .demo-ribbon{
+    position:fixed;top:14px;right:-42px;z-index:99;
+    background:var(--lime);color:#111;font-weight:800;font-size:11px;
+    letter-spacing:2px;padding:5px 48px;transform:rotate(38deg);
+    box-shadow:0 2px 8px rgba(0,0,0,.4);
+  }
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(31,31,31,.92);backdrop-filter:blur(10px);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 18px;border-bottom:1px solid var(--char3);
+  }
+  .wordmark{
+    font-style:italic;font-weight:900;font-size:26px;letter-spacing:1px;
+    color:var(--lime);transform:skewX(-8deg);
+  }
+  .wordmark span{color:var(--ink);font-size:11px;font-style:normal;font-weight:600;letter-spacing:3px;display:block;transform:skewX(0)}
+  .head-phone{
+    color:var(--lime);text-decoration:none;font-weight:700;font-size:14px;
+    border:1.5px solid var(--lime);border-radius:20px;padding:6px 14px;
+  }
+  .hero{
+    padding:44px 24px 36px;text-align:center;position:relative;overflow:hidden;
+    background:
+      radial-gradient(600px 300px at 80% -10%, rgba(231,252,85,.14), transparent 60%),
+      radial-gradient(400px 240px at 0% 110%, rgba(231,252,85,.08), transparent 60%),
+      var(--char2);
+  }
+  .hero .bubble{
+    width:64px;height:64px;border-radius:50%;margin:0 auto 18px;
+    background:var(--lime);display:flex;align-items:center;justify-content:center;
+    font-size:30px;box-shadow:0 0 40px rgba(231,252,85,.45);
+  }
+  .hero h1{font-size:30px;line-height:1.2;font-weight:900}
+  .hero h1 em{color:var(--lime);font-style:normal}
+  .hero .ar{direction:rtl;font-size:17px;color:var(--muted);margin-top:10px}
+  .hero .tag{margin-top:16px;font-size:12px;letter-spacing:4px;color:var(--lime);font-weight:800}
+  .cta-row{display:flex;gap:12px;margin-top:26px}
+  .btn{
+    flex:1;border:none;border-radius:14px;padding:16px 10px;font-size:15px;font-weight:800;
+    cursor:pointer;transition:transform .15s;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-lime{background:var(--lime);color:#151515}
+  .btn-ghost{background:transparent;color:var(--lime);border:2px solid var(--lime)}
+  .stats{display:flex;justify-content:center;gap:26px;margin-top:30px}
+  .stats div{text-align:center}
+  .stats b{display:block;font-size:19px;color:var(--lime)}
+  .stats small{color:var(--muted);font-size:11px}
+  section{padding:34px 20px}
+  .sec-title{font-size:13px;letter-spacing:3px;color:var(--lime);font-weight:800;margin-bottom:6px}
+  .sec-head{font-size:24px;font-weight:900;margin-bottom:20px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .card{
+    background:var(--char);border:1px solid var(--char3);border-radius:16px;
+    padding:16px 14px;cursor:pointer;transition:border-color .2s, transform .15s;
+  }
+  .card:active{transform:scale(.98)}
+  .card.sel{border-color:var(--lime);box-shadow:0 0 0 1.5px var(--lime), 0 0 24px rgba(231,252,85,.18)}
+  .card .ic{font-size:22px}
+  .card h3{font-size:15px;margin:8px 0 4px;color:var(--lime)}
+  .card p{font-size:11.5px;color:var(--muted);line-height:1.45}
+  .card .tag2{display:inline-block;margin-top:8px;font-size:10px;font-weight:800;letter-spacing:1px;color:#151515;background:var(--lime);border-radius:6px;padding:2px 7px}
+  .extras{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    background:var(--char);border:1px solid var(--char3);color:var(--ink);
+    font-size:12px;border-radius:20px;padding:8px 13px;cursor:pointer;
+  }
+  .chip.sel{background:var(--lime);color:#151515;border-color:var(--lime);font-weight:700}
+  label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:16px 0 6px;letter-spacing:.5px}
+  input,select,textarea{
+    width:100%;background:var(--char);border:1.5px solid var(--char3);border-radius:12px;
+    color:var(--ink);font-size:15px;padding:13px 14px;outline:none;
+  }
+  input:focus,select:focus{border-color:var(--lime)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .slot{
+    background:var(--char);border:1.5px solid var(--char3);border-radius:10px;
+    text-align:center;padding:10px 4px;font-size:13px;font-weight:700;cursor:pointer;
+  }
+  .slot.sel{background:var(--lime);color:#151515;border-color:var(--lime)}
+  .summary{
+    background:var(--char);border:1.5px solid var(--lime);border-radius:16px;
+    padding:18px;margin-top:24px;
+  }
+  .summary h4{color:var(--lime);font-size:13px;letter-spacing:2px;margin-bottom:12px}
+  .summary .row{display:flex;justify-content:space-between;font-size:13.5px;padding:6px 0;border-bottom:1px dashed var(--char3)}
+  .summary .row:last-child{border:none}
+  .summary .row b{color:var(--lime);text-align:right}
+  .note{
+    margin-top:14px;background:rgba(231,252,85,.08);border:1px solid rgba(231,252,85,.3);
+    border-radius:12px;padding:12px 14px;font-size:12px;color:#dfe8b0;line-height:1.6;
+  }
+  .note b{color:var(--lime)}
+  .plans{display:flex;flex-direction:column;gap:16px}
+  .plan{
+    background:var(--char);border:1.5px solid var(--char3);border-radius:20px;
+    padding:24px 20px;position:relative;overflow:hidden;
+  }
+  .plan.hot{border-color:var(--lime);box-shadow:0 0 34px rgba(231,252,85,.16)}
+  .plan .flag{position:absolute;top:16px;right:-34px;background:var(--lime);color:#111;font-size:10px;font-weight:900;letter-spacing:2px;padding:4px 40px;transform:rotate(38deg)}
+  .plan h3{font-size:20px;color:var(--lime)}
+  .plan .price{font-size:34px;font-weight:900;margin:10px 0 2px}
+  .plan .price small{font-size:14px;color:var(--muted);font-weight:600}
+  .plan ul{list-style:none;margin:14px 0 18px}
+  .plan li{font-size:13.5px;padding:5px 0;color:#d5d5d5}
+  .plan li::before{content:"✓ ";color:var(--lime);font-weight:900}
+  .plan .save{font-size:12px;color:var(--lime);font-weight:700}
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .info{background:var(--char);border-radius:14px;padding:16px;border:1px solid var(--char3)}
+  .info h5{font-size:11px;letter-spacing:2px;color:var(--lime);margin-bottom:8px}
+  .info p{font-size:12.5px;color:#cfcfcf;line-height:1.7}
+  footer{background:#191919;padding:30px 22px 40px;text-align:center;border-top:1px solid var(--char3)}
+  footer .wordmark{font-size:30px}
+  footer p{color:var(--muted);font-size:12px;margin-top:12px;line-height:1.8}
+  footer a{color:var(--lime);text-decoration:none}
+  .success{display:none;text-align:center;padding:60px 24px}
+  .success .ok{
+    width:84px;height:84px;border-radius:50%;background:var(--lime);margin:0 auto 22px;
+    display:flex;align-items:center;justify-content:center;font-size:40px;color:#111;
+    box-shadow:0 0 50px rgba(231,252,85,.5);
+  }
+  .success h2{font-size:24px}
+  .success p{color:var(--muted);font-size:14px;margin-top:12px;line-height:1.7}
+  .success .ar2{direction:rtl}
+  .wide-btn{width:100%;margin-top:24px}
+  .stepdots{display:flex;gap:6px;justify-content:center;margin-bottom:22px}
+  .stepdots i{width:26px;height:4px;border-radius:2px;background:var(--char3)}
+  .stepdots i.on{background:var(--lime)}
+</style>
+</head>
+<body>
+<div class="demo-ribbon">DEMO</div>
+
+<header>
+  <div class="wordmark">GLIO<span>CAR CARE</span></div>
+  <a class="head-phone" href="tel:01201010156">0120 101 0156</a>
+</header>
+
+<div class="hero">
+  <div class="bubble"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="2"><circle cx="9" cy="13" r="5"/><circle cx="17" cy="8" r="2.6"/><circle cx="18" cy="15" r="1.6"/></svg></div>
+  <h1>Premium car wash,<br><em>at your doorstep.</em></h1>
+  <p class="ar">غسيل وعناية فاخرة بعربيتك لحد باب بيتك</p>
+  <p class="tag">STAY PARKED. STAY FRESH.</p>
+  <div class="cta-row">
+    <button class="btn btn-lime" onclick="go('booking')">Book a Wash</button>
+    <button class="btn btn-ghost" onclick="go('plans')">Monthly Plans</button>
+  </div>
+  <div class="stats">
+    <div><b>6</b><small>Areas served</small></div>
+    <div><b>7d</b><small>A week</small></div>
+    <div><b>0km</b><small>You drive</small></div>
+  </div>
+</div>
+
+<section id="services">
+  <p class="sec-title">OUR PACKAGES</p>
+  <h2 class="sec-head">Choose your wash</h2>
+  <div class="cards" id="pkgCards"></div>
+  <p class="sec-title" style="margin-top:30px">EXTRA SERVICES</p>
+  <div class="extras" id="extraChips"></div>
+</section>
+
+<section id="booking">
+  <p class="sec-title">BOOKING</p>
+  <h2 class="sec-head">Book your slot</h2>
+  <div class="stepdots"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+
+  <label>SELECTED PACKAGE</label>
+  <select id="fPkg"></select>
+
+  <label>PREFERRED DATE (book at least 1 day ahead)</label>
+  <input type="date" id="fDate">
+
+  <label>PREFERRED TIME — van available daily 11:00 AM – 8:30 PM</label>
+  <div class="slots" id="slotGrid"></div>
+
+  <label>LOCATION</label>
+  <select id="fLoc">
+    <option>New Cairo</option><option>Madinaty</option><option>El Shorouk City</option>
+    <option>Mostakbal City</option><option>El Rehab City</option><option>Obour</option>
+  </select>
+
+  <div class="two">
+    <div><label>NAME</label><input id="fName" placeholder="Your name"></div>
+    <div><label>PHONE</label><input id="fPhone" placeholder="01xxxxxxxxx" inputmode="tel"></div>
+  </div>
+  <div class="two">
+    <div><label>CAR BRAND</label><input id="fBrand" placeholder="e.g. BMW"></div>
+    <div><label>CAR COLOR</label><input id="fColor" placeholder="e.g. Black"></div>
+  </div>
+  <label>PLATE NUMBER</label>
+  <input id="fPlate" placeholder="e.g. 123 ن ق هـ">
+
+  <div class="summary">
+    <h4>BOOKING SUMMARY</h4>
+    <div class="row"><span>Package</span><b id="sPkg">—</b></div>
+    <div class="row"><span>Extras</span><b id="sExtras">—</b></div>
+    <div class="row"><span>Date</span><b id="sDate">—</b></div>
+    <div class="row"><span>Time</span><b id="sTime">—</b></div>
+    <div class="row"><span>Location</span><b id="sLoc">New Cairo</b></div>
+  </div>
+
+  <div class="note">
+    <b>Our policy:</b> we operate on a first-come, first-served basis and reservations are
+    <b>confirmed upon payment</b>. Appointments must be booked at least one day in advance.
+  </div>
+
+  <button class="btn btn-lime wide-btn" onclick="confirmBooking()">Confirm Booking</button>
+</section>
+
+<section id="plans">
+  <p class="sec-title">MONTHLY PLANS — باقات شهرية</p>
+  <h2 class="sec-head">Never think about washing again</h2>
+  <div class="plans">
+    <div class="plan">
+      <h3>GLIO ESSENTIAL</h3>
+      <div class="price">EGP 1,190 <small>/ month</small></div>
+      <ul>
+        <li>4 × Regular wash (one per week)</li>
+        <li>Priority same-week slots</li>
+        <li>WhatsApp reminders before each visit</li>
+      </ul>
+      <p class="save">Indicative demo pricing</p>
+      <button class="btn btn-ghost wide-btn" onclick="subPlan('GLIO ESSENTIAL')">Subscribe</button>
+    </div>
+    <div class="plan hot">
+      <div class="flag">POPULAR</div>
+      <h3>GLIO PLUS</h3>
+      <div class="price">EGP 2,490 <small>/ month</small></div>
+      <ul>
+        <li>4 × Interior Express</li>
+        <li>1 × Interior Deluxe</li>
+        <li>Free headlights restoration (once)</li>
+        <li>Flexible rescheduling up to 2 hrs before</li>
+      </ul>
+      <p class="save">Indicative demo pricing</p>
+      <button class="btn btn-lime wide-btn" onclick="subPlan('GLIO PLUS')">Subscribe</button>
+    </div>
+    <div class="plan">
+      <h3>GLIO ELITE</h3>
+      <div class="price">EGP 4,990 <small>/ month</small></div>
+      <ul>
+        <li>Weekly Interior Express</li>
+        <li>1 × Full Detailing Elite per month</li>
+        <li>Wax coat exterior included</li>
+        <li>Dedicated van time slot, your day your hour</li>
+      </ul>
+      <p class="save">Indicative demo pricing</p>
+      <button class="btn btn-ghost wide-btn" onclick="subPlan('GLIO ELITE')">Subscribe</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="sec-title">INFO</p>
+  <div class="info-grid">
+    <div class="info"><h5>WORKING HOURS</h5><p>Daily<br>11:00 AM – 8:30 PM</p></div>
+    <div class="info"><h5>WE COVER</h5><p>New Cairo · Madinaty · El Shorouk · Mostakbal · El Rehab · Obour</p></div>
+    <div class="info"><h5>CONTACT</h5><p>0120 101 0156<br>Gliocarcare@gmail.com</p></div>
+    <div class="info"><h5>POLICY</h5><p>Book 1 day ahead · confirmed upon payment</p></div>
+  </div>
+</section>
+
+<div class="success" id="successBox">
+  <div class="ok">✓</div>
+  <h2 id="sucTitle">Booking received!</h2>
+  <p id="sucBody"></p>
+  <p class="ar2">هنوصلك تأكيد على واتساب بعد إتمام الدفع</p>
+  <button class="btn btn-ghost wide-btn" onclick="backHome()">Back to home</button>
+</div>
+
+<footer>
+  <div class="wordmark">GLIO</div>
+  <p>STAY PARKED. STAY FRESH.<br>
+  Premium Car Wash &amp; Car Care Delivery — we come to your doorstep.<br>
+  TEL <a href="tel:01201010156">0120 101 0156</a> ·
+  MAIL <a href="mailto:Gliocarcare@gmail.com">Gliocarcare@gmail.com</a><br>
+  IG <a href="https://www.instagram.com/glio_eg/">@glio_eg</a><br><br>
+  <span style="font-size:10px;letter-spacing:2px;color:#666">DEMO CONCEPT — NOT AN OFFICIAL GLIO PRODUCT</span></p>
+</footer>
+
+<script>
+const ICONS={
+ car:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E7FC55" stroke-width="2"><path d="M3 13l1.5-5A2 2 0 0 1 6.4 6.5h11.2a2 2 0 0 1 1.9 1.5L21 13v5h-2.5M3 13v5h2.5M3 13h18M8 18h8"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>',
+ bolt:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E7FC55" stroke-width="2"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>',
+ sponge:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E7FC55" stroke-width="2"><rect x="4" y="9" width="16" height="9" rx="3"/><circle cx="8" cy="5" r="1.4"/><circle cx="13" cy="4" r="1.8"/><circle cx="17.5" cy="5.5" r="1.2"/></svg>',
+ spark:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E7FC55" stroke-width="2"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 2-6z"/></svg>',
+ gem:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E7FC55" stroke-width="2"><path d="M7 4h10l4 6-9 11L3 10l4-6z"/><path d="M3 10h18M12 21L8 10l2-6M12 21l4-11-2-6"/></svg>',
+ crown:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E7FC55" stroke-width="2"><path d="M3 18l-1-9 5.5 4L12 6l4.5 7L22 9l-1 9H3z"/></svg>'
+};
+const PKGS=[
+ {id:'Regular',icon:'car',desc:'Regular interior + exterior wash'},
+ {id:'Express',icon:'bolt',desc:'Interior chemical car care + regular exterior wash'},
+ {id:'Detailing',icon:'sponge',desc:'Interior detailing cleaning, wheels detailing + regular exterior wash'},
+ {id:'Deluxe',icon:'spark',desc:'Interior chemical car care & detailing + regular exterior wash'},
+ {id:'Premium',icon:'gem',desc:'Full exterior polishing + wax coating'},
+ {id:'Elite',icon:'crown',desc:'Interior chemical car care & detailing + exterior full polishing & wax coating'},
+];
+const EXTRAS=['Engine cleaning','Trunk cleaning','Rims detailing','Interior polishing','Headlights restoration · 30 min','Interior chemical car care · 3–4 hrs','Interior detailing · 3–4 hrs','Wax coat exterior · 1 hr','Polishing full exterior · 3 hrs'];
+const SLOTS=['11:00 AM','12:30 PM','2:00 PM','3:30 PM','5:00 PM','6:30 PM'];
+let extras=new Set(), slot=null;
+
+const pkgCards=document.getElementById('pkgCards');
+PKGS.forEach((p,i)=>{
+  const d=document.createElement('div');d.className='card'+(i===0?' sel':'');
+  d.innerHTML=`<div class="ic">${ICONS[p.icon]}</div><h3>${p.id}</h3><p>${p.desc}</p>${i===5?'<span class="tag2">FULL DETAILING</span>':''}`;
+  d.onclick=()=>{document.querySelectorAll('.card').forEach(c=>c.classList.remove('sel'));d.classList.add('sel');
+    document.getElementById('fPkg').value=p.id;sync();};
+  pkgCards.appendChild(d);
+});
+const fPkg=document.getElementById('fPkg');
+PKGS.forEach(p=>{const o=document.createElement('option');o.textContent=p.id;fPkg.appendChild(o)});
+fPkg.onchange=()=>{document.querySelectorAll('.card').forEach((c,i)=>c.classList.toggle('sel',PKGS[i].id===fPkg.value));sync()};
+
+const ex=document.getElementById('extraChips');
+EXTRAS.forEach(e=>{
+  const c=document.createElement('div');c.className='chip';c.textContent=e;
+  c.onclick=()=>{c.classList.toggle('sel');c.classList.contains('sel')?extras.add(e):extras.delete(e);sync()};
+  ex.appendChild(c);
+});
+
+const sg=document.getElementById('slotGrid');
+SLOTS.forEach(s=>{
+  const d=document.createElement('div');d.className='slot';d.textContent=s;
+  d.onclick=()=>{document.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));d.classList.add('sel');slot=s;sync()};
+  sg.appendChild(d);
+});
+
+const d=document.getElementById('fDate');
+const t=new Date();t.setDate(t.getDate()+1);
+d.min=t.toISOString().split('T')[0];d.value=d.min;
+['fDate','fLoc'].forEach(id=>document.getElementById(id).onchange=sync);
+
+function sync(){
+  document.getElementById('sPkg').textContent=fPkg.value;
+  document.getElementById('sExtras').textContent=extras.size?[...extras].join(' + '):'None';
+  document.getElementById('sDate').textContent=document.getElementById('fDate').value||'—';
+  document.getElementById('sTime').textContent=slot||'—';
+  document.getElementById('sLoc').textContent=document.getElementById('fLoc').value;
+}
+sync();
+if(location.hash==='#success')confirmBooking();
+
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function confirmBooking(){
+  const name=document.getElementById('fName').value||'there';
+  showSuccess('Booking received!',
+   `Thanks ${name}! Your <b style="color:var(--lime)">${fPkg.value}</b> is requested for
+    <b style="color:var(--lime)">${document.getElementById('fDate').value}</b> at
+    <b style="color:var(--lime)">${slot||'—'}</b> in ${document.getElementById('fLoc').value}.
+    <br><br>Your slot is held — the reservation is confirmed once payment is completed.`);
+}
+function subPlan(p){
+  showSuccess(`${p} activated!`,
+   `Welcome to the <b style="color:var(--lime)">${p}</b> family.
+    Your first visit is ready to schedule — pick any day, the van comes to you.
+    <br><br>(Demo flow — subscription payment would complete here.)`);
+}
+function showSuccess(t,b){
+  document.getElementById('sucTitle').textContent=t;
+  document.getElementById('sucBody').innerHTML=b;
+  document.querySelectorAll('section,header,.hero,footer').forEach(e=>e.style.display='none');
+  const s=document.getElementById('successBox');s.style.display='block';window.scrollTo(0,0);
+}
+function backHome(){
+  document.getElementById('successBox').style.display='none';
+  document.querySelector('header').style.display='flex';
+  document.querySelector('.hero').style.display='block';
+  document.querySelectorAll('section').forEach(e=>e.style.display='block');
+  document.querySelector('footer').style.display='block';
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
